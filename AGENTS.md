@@ -33,6 +33,6 @@ Follow the [repository guidance](standards/repositories.md) to locate the assign
 
 Give agents working in other checkouts the absolute paths to this file, their assigned role and the applicable standards. Share only the local details needed for the assignment. Keep private business information out of shared instructions and other repositories.
 
-For code, read the full [engineering standards](standards/engineering.md) and the target repository's instructions. Apply the engineering workflow only to code work. Business discussion, marketing copy, planning and role maintenance do not need development branches, tests or pull requests. Use section 13 for GitHub project and issue tracking where applicable.
+For code, read the full [engineering standards](standards/engineering.md), the language, runtime and framework guides that apply under section 2, and the target repository's instructions. Apply the engineering workflow only to code work. Business discussion, marketing copy, planning and role maintenance do not need development branches, tests or pull requests. Use section 13 for GitHub project and issue tracking where applicable.
 
 Keep secrets and restricted information out of business records. Report actual results, outstanding decisions and verification gaps. Distinguish a proposal, an approved action and a verified outcome.

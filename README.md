@@ -50,7 +50,11 @@ The CFO reports $80 available and a $20 shortfall. Marketing can propose a small
 
 Keep product work in the repositories that own it. The [repository guide](standards/repositories.md) explains how to verify the right checkout and coordinate changes across projects.
 
-Maintain the shared [engineering standards](standards/engineering.md) here. Engineering agents read them alongside the target repository’s instructions. When assigning work in another checkout, pass the absolute paths to this repository’s `AGENTS.md`, the assigned role and the applicable standards.
+### Engineering standards
+
+Start with the [shared engineering standards](standards/engineering.md). Read the applicable companion guides listed in section 2 alongside the target repository’s instructions. For example, a C# backend on .NET uses the [C#](standards/languages/csharp.md) and [.NET](standards/frameworks/dotnet.md) guides. A C# mobile app built with MAUI also uses the [.NET MAUI guide](standards/frameworks/dotnet-maui.md).
+
+To add a language, create a Markdown file in `standards/languages/` and link it in section 2 with a description of when it applies. Keep general principles in `engineering.md`. When assigning work in another checkout, pass the absolute paths to this repository’s `AGENTS.md`, the assigned role, the shared standards and the applicable guides.
 
 ### Starting directly in a product repository
 
@@ -64,4 +68,4 @@ To use the same [engineering standards](standards/engineering.md) when you start
 
 Add the following instruction to each applicable file. Replace the example path with the absolute path on your machine and update it if you move this checkout.
 
-> Before writing, testing, reviewing or integrating code, read `/path/to/checkout/standards/engineering.md` in full and follow it alongside the product repository’s instructions. Give each engineering agent the same absolute path.
+> Before writing, testing, reviewing or integrating code, read `/path/to/checkout/standards/engineering.md` in full. Read the applicable companion guides linked in section 2 and follow them alongside the product repository’s instructions. Give each engineering agent the absolute paths to the shared standards and applicable guides.

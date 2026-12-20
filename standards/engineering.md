@@ -1,6 +1,6 @@
 # Company-Wide Engineering and Agent Instructions
 
-**Version:** 0.12
+**Version:** 0.13
 
 ## Scope and Applicability
 
@@ -31,27 +31,26 @@
 - Follow the error-handling and crash-prevention requirements in Section 11 for all code written or modified.
 - Follow the applicable security requirements in Section 12 for all code written or modified.
 
-## 2. C# Conventions
+## 2. Selecting Companion Guides
 
-### 2.1. Formatting
+Before writing, modifying, testing, reviewing or integrating code, identify the affected languages, runtimes and frameworks from the target files and project configuration. Read this file in full, the target repository's applicable instructions and **every matching guide** below. Resolve the links from this file's directory, even when working in another checkout.
 
-- Use actual tab characters for indentation, as configured in `.editorconfig`.
-- If a C# file being modified uses spaces for indentation, correct the indentation to tabs.
-- Do not replace spaces used for alignment or contained within string literals.
-- File-reading tools may display tabs visually as spaces. Always use actual tab characters when editing `*.cs` files.
-- If a string match or file edit fails, verify the raw whitespace before retrying.
-- Place opening braces on new lines (`csharp_new_line_before_open_brace = all`).
-- Respect the remaining formatting rules defined in `.editorconfig`.
+| When the task involves | Read alongside these shared standards |
+| --- | --- |
+| C# source or tests, including `.cs` files | [C# conventions](languages/csharp.md) |
+| .NET projects, including libraries and tests | [.NET runtime conventions](frameworks/dotnet.md) |
+| .NET MAUI applications, including XAML | [.NET MAUI development](frameworks/dotnet-maui.md) and [.NET runtime conventions](frameworks/dotnet.md) |
 
-### 2.2. Naming and Declaration
+### 2.1. Applying the guides
 
-- Prefer `var` for implicit local variable declarations where supported.
-- Prefix interfaces with `I` (e.g., `IEventsDB`).
-- Use PascalCase for types and non-field members.
-- Follow established project conventions for field names, local variables, and parameters.
-- Use descriptive names that clearly communicate purpose.
-- Avoid unnecessary abbreviations and ambiguous identifiers.
-- Suffix asynchronous methods with `Async`, except where framework contracts require otherwise.
+- Combine matching guides. A C# backend on .NET uses the C# and .NET guides. A C# MAUI app also uses the MAUI guide. In a mixed project, apply each rule only to the code it covers. Skip guides unrelated to the task.
+- For a language without a guide, follow the shared principles and the target project's conventions. Use descriptive names, avoid ambiguous abbreviations and respect the project's formatting configuration.
+- Give each implementation agent and independent reviewer the absolute paths to this file and the guides relevant to its assignment. Each agent reads them directly. Recheck the selection if the scope changes.
+- If a listed guide is needed but inaccessible, report the missing path and continue unaffected work. Surface material conflicts before making the affected change.
+
+### 2.2. Adding a guide
+
+Keep language rules in `languages/` and runtime or framework rules in `frameworks/` next to this file. Add a row above with the scope and a relative link. Keep shared requirements here so a new guide only needs to describe the conventions specific to its technology.
 
 ## 3. Architecture and Design
 
@@ -86,85 +85,35 @@ All implementations must adhere to the following:
 - Ensure singleton services are thread-safe when accessed concurrently.
 - Do not inject shorter-lived dependencies into longer-lived services in a manner that violates dependency lifetimes.
 
-## 4. .NET MAUI Development
+## 4. User Interface Architecture
 
-When working with .NET MAUI applications, always follow established MVVM best practices.
+For work involving a user interface, follow the project's presentation architecture and the applicable guides in section 2.
 
-### 4.1. Views
-
-- Views are responsible for presentation and user interface behavior.
-- Keep business logic out of XAML code-behind.
-- Use data binding for communication between views and view models.
-- Use commands for user-triggered operations where appropriate.
-- Use compiled bindings with `x:DataType` where applicable.
-- Limit code-behind to behavior that is inherently specific to the view.
-- Never perform blocking or computationally expensive application processing within views.
-- Maintain responsive user interactions, navigation, scrolling, and animations.
-
-### 4.2. View Models
-
-- View models are responsible for presentation state and presentation logic.
-- Keep view models independent of concrete views and UI controls.
-- Use dependency injection to access services.
-- Avoid placing business logic in view models that belongs in application or domain services.
-- Properly implement property change notifications.
-- Use asynchronous commands for asynchronous operations.
-- Prevent unintended concurrent or duplicate command execution.
-- Handle loading, error, and empty states appropriately.
-- Ensure view models can be independently unit tested without requiring the user interface.
-- Keep expensive computations and blocking operations out of UI-thread execution paths.
-- Support cancellation of long-running operations where appropriate.
-- Properly handle asynchronous exceptions.
-- Ensure background operations do not improperly update inactive or disposed views.
-- Use dependency-injected dispatching abstractions where appropriate to maintain testability.
-
-### 4.3. Services and Models
-
-- Keep business logic within appropriate services or domain components.
-- Separate data access, presentation, and business logic.
-- Abstract platform-specific functionality behind appropriate interfaces.
-- Keep models independent of views.
-- Prefer existing project-approved MVVM libraries and patterns rather than introducing competing implementations.
-- Services must not unnecessarily depend on the UI thread.
-- Services must not directly manipulate UI controls.
-- Use asynchronous APIs for I/O-bound operations.
-- Ensure services intended for concurrent access are thread-safe.
-
-### 4.4. UI Thread Responsibilities
-
-- Reserve the main UI thread for UI-related operations and lightweight presentation logic.
-- Never perform blocking or long-running operations on the main UI thread.
-- Execute computationally expensive processing on background threads.
-- Perform I/O operations asynchronously without blocking the UI thread.
-- Marshal execution back to the UI thread only when required.
-- Ensure UI-bound collections and application state are updated safely.
-- Follow all applicable requirements in Section 5.
+- Keep business rules and data access separate from presentation. Isolate platform-specific behavior behind appropriate interfaces.
+- Keep presentation state and logic testable independently of concrete controls. Follow established MVVM boundaries where that pattern applies.
+- Keep blocking work and expensive processing off the UI thread. Apply section 5 to scheduling, cancellation and safe state updates.
 
 ## 5. Asynchronous Programming and Thread Management
 
 ### 5.1. General Asynchronous Programming
 
-- Prefer `async/await` whenever operations can be performed asynchronously.
+- Prefer the language's native asynchronous constructs when operations can run asynchronously.
 - Use asynchronous programming throughout the entire call chain rather than mixing synchronous and asynchronous implementations.
 - Use native asynchronous APIs whenever available.
 - Use asynchronous operations for database access, network requests, file operations, and other I/O-bound activities.
-- Offload CPU-intensive operations when needed to protect UI responsiveness or satisfy an explicit execution policy, using `Task.Run` or an appropriate bounded scheduler.
-- CPU-intensive work already executing on an appropriate background worker may execute synchronously there. Do not add nested `Task.Run`, extra threads, or asynchronous wrappers without a demonstrated need.
-- Do not unnecessarily wrap naturally asynchronous I/O operations in `Task.Run`.
+- Offload CPU-intensive work to an appropriate worker or bounded scheduler when needed for responsiveness or an explicit execution policy.
+- CPU-intensive work already on an appropriate worker may run synchronously there. Avoid nested scheduling, extra threads and asynchronous wrappers without a demonstrated need.
+- Avoid wrapping naturally asynchronous I/O in extra background work.
 - Avoid blocking threads while waiting for asynchronous operations.
-- Do not use `.Result`, `.Wait()`, or `.GetAwaiter().GetResult()` to synchronously wait for asynchronous operations.
-- Avoid `async void` except where required by event handlers or framework contracts.
-- Prefer returning `Task` or `Task<T>` from asynchronous methods.
-- Suffix asynchronous methods with `Async`, except where framework contracts require otherwise.
-- Properly await asynchronous operations and handle their exceptions.
+- Use a return type that lets callers observe asynchronous completion and failure where the calling contract allows it.
+- Observe completion and handle failures. Give operations that outlive their caller an explicit owner as described in section 11.
 - Avoid unmanaged fire-and-forget operations.
-- Do not use `Thread.Sleep` in asynchronous workflows. Use `Task.Delay` instead.
+- Use non-blocking delays in asynchronous workflows.
 - Do not introduce asynchronous methods that provide no meaningful asynchronous behavior without justification.
 
 ### 5.2. Cancellation and Resource Management
 
-- Support `CancellationToken` for long-running and cancellable operations.
-- Propagate cancellation tokens throughout asynchronous call chains where supported.
+- Support cancellation for long-running and cancellable operations. Propagate cancellation throughout the call chain where supported.
 - Handle cancellation gracefully.
 - Do not treat normal operation cancellation as an application error.
 - Properly dispose of resources used by asynchronous operations.
@@ -182,7 +131,7 @@ When working with .NET MAUI applications, always follow established MVVM best pr
 ### 5.3. Concurrent and Parallel Execution
 
 - Execute independent asynchronous operations concurrently when doing so improves performance.
-- Prefer `Task.WhenAll` when multiple independent asynchronous operations must complete.
+- Use the platform's concurrency primitives to coordinate independent operations and observe all their results and failures.
 - Do not execute independent operations sequentially without a valid reason.
 - Ensure concurrent operations do not introduce race conditions, data corruption, or inconsistent application state.
 - Respect resource limitations, database connection limits, API rate limits, and service restrictions.
@@ -191,40 +140,15 @@ When working with .NET MAUI applications, always follow established MVVM best pr
 - Do not assume that asynchronous execution automatically provides parallel execution or thread safety.
 - Prefer appropriate task-based concurrency mechanisms over manually creating and managing threads.
 
-### 5.4. .NET MAUI UI Thread Requirements
+### 5.4. UI Thread Requirements
 
-Maintaining a responsive user interface is a mandatory architectural requirement.
+- Reserve the UI thread for UI work and lightweight presentation logic. Asynchronous execution alone does not move CPU-intensive work off that thread.
+- Use the platform's dispatch mechanism for UI-bound state and controls. Avoid unnecessary thread switches.
+- Keep navigation, scrolling, animations and interactions responsive during background work.
 
-The main UI thread must be reserved for UI-related operations and lightweight presentation logic.
+### 5.5. Asynchronous Commands
 
-- Never perform blocking or long-running operations on the main UI thread.
-- Execute CPU-intensive processing on background threads.
-- Perform database operations asynchronously.
-- Perform network requests asynchronously.
-- Perform file operations asynchronously.
-- Perform expensive data transformations, parsing, serialization, calculations, and other computational workloads outside the UI thread.
-- Use background execution for synchronous non-UI operations that could block the UI thread.
-- Do not block the UI thread while waiting for background operations to complete.
-- Minimize the amount of work performed on the UI thread.
-- Only marshal execution back to the UI thread when required for UI updates or framework-specific operations.
-- Use appropriate MAUI dispatching mechanisms, such as `MainThread.InvokeOnMainThreadAsync` or `IDispatcher`, when UI-thread access is required.
-- Ensure UI-bound collections and state are updated safely on the appropriate thread.
-- Avoid unnecessary switching between background threads and the UI thread.
-- Ensure navigation, animations, scrolling, and user interactions remain responsive during background operations.
-- Do not assume that using `async/await` automatically moves CPU-intensive processing away from the UI thread.
-
-### 5.5. MAUI Asynchronous Command Requirements
-
-- Use asynchronous commands for operations involving services, databases, network requests, or long-running processing.
-- Maintain appropriate loading and busy states.
-- Prevent unintended duplicate command execution.
-- Support cancellation of long-running operations where appropriate.
-- Properly handle exceptions raised by asynchronous commands.
-- Ensure loading and busy states are restored after success, failure, or cancellation.
-- Do not allow background operations to improperly update disposed or inactive views.
-- Keep thread-management and dispatching concerns appropriately abstracted to maintain MVVM separation and unit testability.
-- Use existing dependency-injected dispatching abstractions where available.
-- Ensure view models remain independently unit testable without requiring the MAUI UI runtime.
+Where an interface uses asynchronous commands, prevent unintended duplicate execution, handle failures and support cancellation where appropriate. Restore busy state on every outcome. Ensure work that finishes late cannot update an inactive or disposed view or overwrite a newer operation's state.
 
 ### 5.6. Service and Library Requirements
 
@@ -232,8 +156,7 @@ The main UI thread must be reserved for UI-related operations and lightweight pr
 - Services must not directly manipulate UI controls.
 - Keep business logic and data access independent of UI-thread requirements.
 - Avoid unnecessarily capturing the UI synchronization context within application services and libraries.
-- Use `ConfigureAwait(false)` where appropriate in context-independent library and service code.
-- Do not use `ConfigureAwait(false)` indiscriminately in code that requires subsequent UI-thread access.
+- Use the runtime's scheduling controls where appropriate. Preserve the correct execution context when subsequent work requires UI access.
 - Ensure services intended for concurrent use are thread-safe.
 - Do not share non-thread-safe dependencies across concurrent operations.
 
@@ -387,8 +310,8 @@ Review against:
 - SOLID principles.
 - DRY principles.
 - Dependency injection best practices.
-- C# coding and formatting conventions.
-- MVVM best practices when applicable.
+- Coding, formatting and testing requirements in every guide selected under section 2.
+- Applicable presentation architecture and framework conventions.
 - Separation of concerns.
 - Existing architectural patterns.
 - Error handling.
@@ -439,8 +362,8 @@ The reviewing agent must specifically inspect applicable implementations for:
 - Blocking calls on the main UI thread.
 - CPU-intensive operations executed on the UI thread.
 - Improper synchronization context handling.
-- Missing `await` statements.
-- Unnecessary use of `Task.Run`.
+- Asynchronous operations whose completion or failures go unobserved.
+- Unnecessary offloading or nested scheduling.
 - Unnecessary thread creation.
 - Unmanaged fire-and-forget tasks.
 - Deadlock potential.
@@ -523,7 +446,7 @@ For new or changed behavior, follow this development cycle using unit tests, or 
 
 1. **Red:** Write tests that define the required behavior. Execute the tests and verify that they fail for the expected reason.
 2. **Green:** Implement the functionality required to satisfy the requirements and pass the tests.
-3. **Refactor:** Improve the implementation to ensure compliance with SOLID, DRY, dependency injection, MVVM, asynchronous programming, and established coding standards.
+3. **Refactor** the implementation to meet SOLID, DRY, dependency injection, applicable architecture, asynchronous programming and coding standards.
 4. **Validate:** Execute the tests again to ensure that refactoring has not introduced regressions.
 
 Repeat this cycle as necessary throughout implementation.
@@ -571,7 +494,7 @@ Tests must cover applicable scenarios involving:
 - Non-cooperative operations that never finish: use deterministic test doubles and controllable time to verify prompt caller completion, bounded outstanding work, and cleanup ownership without arbitrary delays or leaking real resources.
 - Superseded operations completing out of order without overwriting newer state or busy status.
 
-Asynchronous unit tests must return `Task` and properly await the operations being tested.
+Asynchronous tests must use a completion mechanism the test runner observes. Wait for the tested operations to finish and ensure their failures reach the runner.
 
 Avoid timing-dependent tests and arbitrary delays. Prefer deterministic synchronization mechanisms.
 
@@ -626,13 +549,13 @@ A requested code change is complete only when all applicable requirements below 
 
 - All applicable user requirements have been implemented.
 - Acceptance criteria have been satisfied.
-- Coding standards have been satisfied.
+- The shared coding standards and all applicable guides selected under section 2 have been satisfied.
 - SOLID and DRY principles have been followed.
 - Dependency injection requirements have been satisfied.
-- Applicable architectural and MVVM standards have been followed.
+- Applicable architectural and framework requirements have been followed.
 - Applicable asynchronous programming standards have been followed.
 - Applicable thread-management and thread-safety requirements have been satisfied.
-- No blocking or computationally expensive processing has been introduced onto the MAUI UI thread.
+- No blocking or computationally expensive processing has been introduced on the UI thread.
 - No unnecessary complexity or duplicated functionality has been introduced.
 - Applicable exception boundaries, safe recovery, diagnostics, and crash-prevention requirements in Section 11 have been satisfied.
 - Applicable security requirements in Section 12 have been satisfied.
@@ -712,12 +635,12 @@ Never claim that work, testing, or reviews were performed when they were not.
 ### 11.2. Asynchronous and Background Exceptions
 
 - Await asynchronous operations or give them an explicit lifecycle owner that observes completion, handles faults, and performs cleanup. Discarding a task does not handle its exceptions.
-- Handle exceptions inside required `async void` event handlers so faults cannot escape to the UI synchronization context.
+- Handle faults within asynchronous event handlers when the caller cannot observe their failures.
 - Ensure asynchronous commands have an explicit exception-handling policy; do not assume the command framework automatically handles failures safely.
 - Supervise background workers, scheduled work, callbacks, and timers. Define whether a failed operation stops, retries, or resumes, and prevent repeated failures from creating uncontrolled restart loops.
 - When running concurrent operations, observe all task failures and coordinate cancellation and cleanup of related work as appropriate.
-- Treat `OperationCanceledException` as normal cancellation only when it corresponds to the intended cancellation of that operation; do not hide unrelated failures as cancellation.
-- Restore loading and busy states and release resources in `finally`, `using`, or `await using` as appropriate after success, failure, or cancellation.
+- Treat cancellation as expected only when it belongs to the operation being cancelled. Preserve unrelated failures.
+- Restore loading and busy states and release resources after success, failure or cancellation using the language's cleanup mechanisms.
 - Keep recovery, logging, and error notification non-blocking where supported, and marshal UI state changes through the established dispatching abstraction.
 
 ### 11.3. Recovery, Diagnostics, and User Feedback
@@ -726,7 +649,7 @@ Never claim that work, testing, or reviews were performed when they were not.
 - Retry only failures classified as transient, with bounded attempts, appropriate backoff, and cancellation support. Retry side-effecting operations only when duplicate effects are prevented.
 - Show clear, actionable failure messages through the established presentation mechanism. Keep technical details, credentials, personal data, and stack traces out of user-facing messages.
 - Use existing dependency-injected logging and error-reporting services. Record the original exception, stack trace, relevant operation context, and correlation identifiers where available without exposing secrets or sensitive data.
-- Preserve the original stack trace when rethrowing; in C#, use `throw;` rather than `throw ex;`. Preserve the original exception as the inner exception when translation is necessary.
+- Preserve the original stack trace when rethrowing. When translating errors, retain the original failure as the cause.
 - Ensure failures in logging, cleanup, or error notification do not replace the original failure or cause an additional unhandled exception. Provide a minimal, safe fallback where feasible.
 - Use platform-supported global exception hooks as a final diagnostic safety net where applicable. They do not replace local boundary handling, and observing an unhandled exception does not guarantee that the process can continue safely.
 
@@ -815,6 +738,11 @@ These naming and traceability rules apply to code implementation PRs. They do no
 - Do not claim the tracking workflow is complete until required remote updates have been verified. Keep technical implementation status distinct from outstanding tracking, publication, review, or integration steps.
 
 ## Revision History
+
+### Version 0.13
+
+- Separated C# conventions, .NET runtime behavior and .NET MAUI requirements into companion guides.
+- Added guide selection for mixed projects, delegated implementation and independent review. Preserved the shared section numbers and the planning workflow in section 13.
 
 ### Version 0.12
 

@@ -11,7 +11,7 @@ Resolve links and junctions. If a path leads outside the approved workspace, ver
 ## Give each agent a precise assignment
 
 - The COO names the absolute checkout path, target branch or issue, responsible lead, owned files or components, dependencies, expected checks and approval boundaries. Give agents the absolute paths to the shared instructions, role and standards so they can find them from the target checkout.
-- Read the applicable instructions from the target root through the directories being changed, including any `AGENTS.override.md`, `AGENTS.md` and build guidance. Follow local conventions alongside the [engineering standards](engineering.md). Surface consequential conflicts before the affected change.
+- Read the applicable instructions from the target root through the directories being changed, including any `AGENTS.override.md`, `AGENTS.md` and build guidance. For code, read the [engineering standards](engineering.md) in full and follow the applicable companion guides in section 2 alongside local conventions. Resolve guide links relative to `engineering.md`. Surface consequential conflicts before the affected change.
 - Inspect the branch, worktree, outstanding changes, integration target and deployment triggers in **each** repository. Run `git status --short --branch` from the verified checkout. Never assume the current shell points at the product.
 - Keep product code and deployments in their owning repositories. Use this repository for shared instructions. Never nest or copy another repository here just to gain write access. If access is missing, continue read-only analysis and other authorized work. Report the exact target and missing capability to the COO.
 

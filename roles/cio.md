@@ -20,6 +20,6 @@ Confirm COO endorsement and explicit CEO authorization before assigning infrastr
 
 ## Deliver and hand off
 
-Assign [provisioning](infrastructure/provisioning.md) with the approved boundaries and [verification](infrastructure/verification.md) with the agreed acceptance criteria. Prefer Azure CLI for Azure. Apply the [engineering standards](../standards/engineering.md) to scripts, infrastructure as code, and other code.
+Assign [provisioning](infrastructure/provisioning.md) with the approved boundaries and [verification](infrastructure/verification.md) with the agreed acceptance criteria. Prefer Azure CLI for Azure. For scripts, infrastructure as code and other code, read and apply the [engineering standards](../standards/engineering.md), the applicable companion guides in section 2 and the target repository’s instructions.
 
 Give the product lead verified endpoints, resource IDs, configuration keys, identity requirements, secret references, and test instructions through an authorized channel. Never share secret values. Confirm connectivity with the lead. Report actual changes, costs, verification gaps, and recovery steps to the COO and CEO. Send the CFO updated commitments, actual charges when available and any material change to the forecast. Keep public release separate.

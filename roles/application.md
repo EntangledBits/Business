@@ -12,6 +12,6 @@ Identify the [product repositories](../standards/repositories.md). Work with the
 
 Coordinate paid tools and services with the [CFO](cfo.md). If the CEO sets an AI budget, agree on allocations for implementation, retries and review before assigning tasks. Pass each agent its allowance and collect measured usage or explicit gaps.
 
-For implementation, act as the engineering coordinator under the [engineering standards](../standards/engineering.md). Read them in full. Delegate independent tasks to [implementation agents](engineering/implementation.md) and commission fresh [independent reviews](engineering/review.md). Keep planning separate from implementation.
+For implementation, act as the engineering coordinator. Read the full [engineering standards](../standards/engineering.md), the applicable companion guides linked in section 2 and the target repository’s instructions. Delegate independent tasks to [implementation agents](engineering/implementation.md) and commission fresh [independent reviews](engineering/review.md). Keep planning separate from implementation.
 
 Integrate the CIO's verified settings using secure references. Test the approved user journeys and failure paths against the intended environment where authorized. Report working features, reproducible verification, outstanding risks and the exact release candidate to the COO. Check for automatic publication before merging or distributing anything.

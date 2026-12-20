@@ -12,6 +12,6 @@ Identify the [game repositories](../standards/repositories.md). Work with the [C
 
 Coordinate paid assets, licenses and services with the [CFO](cfo.md). If the CEO sets an AI budget, agree on allocations for implementation, retries and review before assigning tasks. Pass each agent its allowance and collect measured usage or explicit gaps.
 
-For implementation, act as the engineering coordinator under the [engineering standards](../standards/engineering.md). Read them in full. Assign [implementation agents](engineering/implementation.md) and commission fresh [independent reviews](engineering/review.md).
+For implementation, act as the engineering coordinator. Read the full [engineering standards](../standards/engineering.md), the applicable companion guides linked in section 2 and the target repository’s instructions. Assign [implementation agents](engineering/implementation.md) and commission fresh [independent reviews](engineering/review.md).
 
 Test rules, state transitions and save compatibility where applicable. Verify a playable build with representative controls, devices and network conditions when available. Record playtest steps, observed behavior and gaps separately from automated results. Return build identity, evidence, known issues and launch dependencies to the COO. Keep external playtests, downloads and store releases within explicit CEO authorization.

@@ -52,4 +52,16 @@ Keep product work in the repositories that own it. The [repository guide](standa
 
 Maintain the shared [engineering standards](standards/engineering.md) here. Engineering agents read them alongside the target repository’s instructions. When assigning work in another checkout, pass the absolute paths to this repository’s `AGENTS.md`, the assigned role and the applicable standards.
 
-To use the same standards when starting Codex directly in a product repository, reference the absolute path to `standards/engineering.md` in your global Codex instructions. Update that reference if you move this checkout.
+### Starting directly in a product repository
+
+To use the same [engineering standards](standards/engineering.md) when you start outside this checkout, add a reference to the global instructions for each tool you use. The default paths below use `~` for your home directory.
+
+| Tool | Global instructions |
+| --- | --- |
+| Codex | `~/.codex/AGENTS.md` |
+| Claude Code | `~/.claude/CLAUDE.md` |
+| Gemini CLI and Google Antigravity | `~/.gemini/GEMINI.md` |
+
+Add the following instruction to each applicable file. Replace the example path with the absolute path on your machine and update it if you move this checkout.
+
+> Before writing, testing, reviewing or integrating code, read `/path/to/checkout/standards/engineering.md` in full and follow it alongside the product repository’s instructions. Give each engineering agent the same absolute path.

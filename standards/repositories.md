@@ -1,0 +1,22 @@
+# Working across repositories
+
+## Locate the right checkout
+
+Start with the CEO's brief and the relevant project records. A product and its infrastructure can share one repository or use separate checkouts. Identify the owner of each change before assigning work.
+
+Consult `localshared.md` at the root of this guide for the [local business settings](../README.md#local-business-settings). Resolve relative project paths from the workspace root specified there. If the file is missing or a project is unlisted, use the supplied path or locate the checkout within the approved workspace. Honor standing trust decisions for current and future repositories within their stated scope. Do not infer permission to search every parent folder or to share data between businesses.
+
+Resolve links and junctions. If a path leads outside the approved workspace, verify that the assignment covers the destination separately. Check the Git root, remote identity when available and project documentation. Folder names alone can be misleading. Ask the COO to resolve genuine ambiguity before writing. Keep credentials out of project mappings and reported URLs.
+
+## Give each agent a precise assignment
+
+- The COO names the absolute checkout path, target branch or issue, responsible lead, owned files or components, dependencies, expected checks and approval boundaries. Give agents the absolute paths to the shared instructions, role and standards so they can find them from the target checkout.
+- Read the applicable instructions from the target root through the directories being changed, including any `AGENTS.override.md`, `AGENTS.md` and build guidance. Follow local conventions alongside the [engineering standards](engineering.md). Surface consequential conflicts before the affected change.
+- Inspect the branch, worktree, outstanding changes, integration target and deployment triggers in **each** repository. Run `git status --short --branch` from the verified checkout. Never assume the current shell points at the product.
+- Keep product code and deployments in their owning repositories. Use this repository for shared instructions. Never nest or copy another repository here just to gain write access. If access is missing, continue read-only analysis and other authorized work. Report the exact target and missing capability to the COO.
+
+## Coordinate changes
+
+The CIO owns infrastructure and the delivery lead owns product behavior. When both need one repository, agree on file ownership and one integration coordinator for that repository. Apply the engineering workflow separately to each code repository. Keep credentials, configuration values and sensitive evidence in their approved stores.
+
+For cross-repository work, agree on interfaces, configuration keys, compatibility, order of deployment and rollback before changing either side. Verify each repository and the combined behavior. Return repository-specific links, revisions, checks, remaining dependencies and live effects to the COO. A successful merge in one repository cannot establish completion in the others.

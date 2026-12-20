@@ -1,0 +1,55 @@
+# Business operations with AI agents
+
+You are the CEO and product owner. The initial session acts as your COO, coordinates the departments and brings decisions back to you. You decide what to build, what to spend and what goes public.
+
+## How to start
+
+Open the repository root and start a session. Codex uses [AGENTS.md](AGENTS.md) for the shared rules. Claude Code’s [CLAUDE.md](CLAUDE.md) and Google Gemini’s [GEMINI.md](GEMINI.md) both point to that same file.
+
+If your client doesn’t load project instructions automatically, start with “Read `./AGENTS.md` and act as COO.” For a delegated specialist, use “Read `./AGENTS.md` and your assigned role file, then complete the assigned task.”
+
+Tell the COO which business or brand the work is for, who it serves and how far you want to go. You can start with a single request or plan a new product.
+
+## Local business settings
+
+Use `localshared.md` in the repository root for details that apply to one business or machine. The COO and delegated agents use the same file through [AGENTS.md](AGENTS.md). Keep the shared role definitions and engineering standards in Git.
+
+1. In a new checkout, copy [localshared.example.md](localshared.example.md) to `localshared.md` if a local file does not already exist.
+2. Enter the business name, brands and any workspace boundaries the CEO has approved. Map product names and aliases to their local repository paths and responsible departments.
+3. Update the local paths if you move the repositories. Leave out passwords, tokens, payment details and other secrets.
+
+Git ignores `localshared.md`, so each checkout needs its own copy to reuse these settings. If the file is missing, agents use your brief and verified project records. The example supplies no permissions or defaults.
+
+## Example requests
+
+> Let's plan a two-player puzzle game for phones. I want a playable first level and local multiplayer. Compare that with adding online play. Give me a recommendation on cost before we build anything.
+
+The COO clarifies the first release. Game defines the playable scope, the CIO compares local and hosted options with Game, and Marketing drafts positioning. The CFO combines the cost estimates and shows how each option fits the budget. You receive a private proposal and can authorize the parts you want.
+
+> Draft a WordPress post about our new weekend workshops and two ads for it. Keep them private.
+
+Marketing assigns the post and the ads to separate specialists. It checks the dates and details against the workshop schedule, reviews proposed spending with the CFO and returns the drafts and budget together.
+
+> We have $300 budgeted this month. We've spent $100 and committed another $120 to hosting. Can we afford a $100 ad campaign?
+
+The CFO reports $80 available and a $20 shortfall. Marketing can propose a smaller campaign. You decide whether to spend or change the budget.
+
+## Who owns what
+
+| Role | Responsibility | Specialists |
+| --- | --- | --- |
+| [CEO](roles/ceo.md) | Product direction, spending and public release | Human decision maker |
+| [COO](roles/coo.md) | Scope, assignments, coordination and reporting | Department leads |
+| [CFO](roles/cfo.md) | Cash flow, expenses, budget reviews and optional AI token budgets | Works with the CIO, Marketing and delivery leads |
+| [Marketing](roles/marketing.md) | Positioning, campaigns and editorial work | [Ads](roles/marketing/ad-campaigns.md), [WordPress pages](roles/marketing/wordpress-pages.md), [WordPress posts](roles/marketing/wordpress-posts.md) |
+| [CIO](roles/cio.md) | Infrastructure recommendations, approved changes and secure handoff | [Provisioning](roles/infrastructure/provisioning.md), [Verification](roles/infrastructure/verification.md) |
+| [Application](roles/application.md) | Technical delivery for non-game products | [Implementation](roles/engineering/implementation.md), [Independent review](roles/engineering/review.md) |
+| [Game](roles/game.md) | Gameplay, clients, game services and playable builds | [Implementation](roles/engineering/implementation.md), [Independent review](roles/engineering/review.md) |
+
+## Using this guide with your projects
+
+Keep product work in the repositories that own it. The [repository guide](standards/repositories.md) explains how to verify the right checkout and coordinate changes across projects.
+
+Maintain the shared [engineering standards](standards/engineering.md) here. Engineering agents read them alongside the target repository’s instructions. When assigning work in another checkout, pass the absolute paths to this repository’s `AGENTS.md`, the assigned role and the applicable standards.
+
+To use the same standards when starting Codex directly in a product repository, reference the absolute path to `standards/engineering.md` in your global Codex instructions. Update that reference if you move this checkout.

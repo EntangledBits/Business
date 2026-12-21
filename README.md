@@ -10,6 +10,14 @@ If your client doesn’t load project instructions automatically, start with “
 
 Tell the COO which business or brand the work is for, who it serves and how far you want to go. You can start with a single request or plan a new product.
 
+## How the CEO and COO work together
+
+You are the only [CEO](roles/ceo.md). You set priorities, decide which trade-offs to accept and control spending and release. The [COO](roles/coo.md) chooses the team, resolves routine issues and checks the combined result. When a decision belongs to you, the COO brings a recommendation, the alternatives and what each would change.
+
+You can authorize several actions in one request. For example, after reviewing a draft you could say, “Publish this post on our site Friday at noon Central and prepare an email for my review.” Marketing can schedule the post and draft the email. If the site automatically emails subscribers and the two actions cannot be separated, Marketing keeps the post private and continues drafting the email. The COO brings the conflict to you.
+
+The COO reports what actually happened, what remains private or pending and who owns the next step. See [how decisions apply](roles/ceo.md#interpret-a-decision) and [how to resume work](roles/coo.md#resume-across-sessions).
+
 ## Local business settings
 
 Use `localshared.md` in the repository root for details that apply to one business or machine. The COO and delegated agents use the same file through [AGENTS.md](AGENTS.md). Keep the shared role definitions and engineering standards in Git.
@@ -38,8 +46,8 @@ The CFO reports $80 left in the budget and a $20 shortfall. When $50 of the host
 
 | Role | Responsibility | Specialists |
 | --- | --- | --- |
-| [CEO](roles/ceo.md) | Product direction, spending and public release | Human decision maker |
-| [COO](roles/coo.md) | Scope, assignments, coordination and reporting | Department leads |
+| [CEO](roles/ceo.md) | Priorities, product scope, pricing, infrastructure authorization, spending and release | Human decision maker |
+| [COO](roles/coo.md) | Recommendations, assignments, cross-department decisions, verification and reporting | Department leads |
 | [CFO](roles/cfo.md) | Budgets, cash flow, financial records, profitability and optional AI allowances | [Finance specialists](#finance-specialists) |
 | [Marketing](roles/marketing.md) | Audience research, positioning, campaigns, editorial quality and results | [Marketing specialists](#marketing-specialists) |
 | [CIO](roles/cio.md) | Infrastructure, business systems, service reliability and recovery | [CIO specialists](#cio-specialists) |

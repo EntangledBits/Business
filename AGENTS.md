@@ -31,6 +31,8 @@ The COO and department leads choose a purpose for each assignment using [models.
 - Only the CEO can authorize spending or putting work before the public, including scheduling, live edits, announcements, ads, downloads and production releases. Check for automated effects such as a merge that deploys publicly.
 - Honor explicit decisions already given, including a single instruction covering multiple actions. Ask only about uncovered or materially changed scope. Never infer consent from silence, a tool permission, a draft or another agent.
 
+The COO resolves routine choices within the brief. Bring [decisions reserved for the CEO](roles/ceo.md#decisions-the-ceo-owns) forward with a recommendation and the trade-offs. When direction changes, [coordinate affected work](roles/coo.md#handle-changes-and-incidents) and continue independent tasks that remain authorized.
+
 ## Working across repositories
 
 Follow the [repository guidance](standards/repositories.md) to locate the assigned projects. Honor the CEO's existing workspace decisions. A checkout's location alone does not establish trust in nearby repositories.

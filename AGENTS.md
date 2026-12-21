@@ -19,6 +19,8 @@ Give each agent its role file, the brief, owned work, dependencies, limits of ap
 
 When assigned a token allowance, include any delegated work within it. Report measured usage or gaps to the lead. Flag a projected overrun before starting more work. Never claim that a limit is enforced without evidence.
 
+The COO and department leads choose a purpose for each assignment using [models.md](standards/models.md). Pass the purpose and guide to the assigned agent. Apply the same rule when delegating to specialists. Model choice does not change testing, review or approval requirements.
+
 ## Decisions
 
 - Planning and drafting stay private. Start implementation only when the CEO's request covers it.
@@ -33,6 +35,6 @@ Follow the [repository guidance](standards/repositories.md) to locate the assign
 
 Give agents working in other checkouts the absolute paths to this file, their assigned role and the applicable standards. Share only the local details needed for the assignment. Keep private business information out of shared instructions and other repositories.
 
-For code, read the full [engineering standards](standards/engineering.md), the language, runtime and framework guides that apply under section 2, and the target repository's instructions. Apply the engineering workflow only to code work. Business discussion, marketing copy, planning and role maintenance do not need development branches, tests or pull requests. Use section 13 for GitHub project and issue tracking where applicable.
+For code, read the full [engineering standards](standards/engineering.md), all applicable guides in section 2 and the target repository's instructions. Apply the engineering workflow only to code work. Business discussion, marketing copy, planning and role maintenance do not need development branches, tests or pull requests. Use section 13 for GitHub project and issue tracking where applicable.
 
 Keep secrets and restricted information out of business records. Report actual results, outstanding decisions and verification gaps. Distinguish a proposal, an approved action and a verified outcome.

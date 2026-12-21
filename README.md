@@ -50,6 +50,12 @@ The CFO reports $80 available and a $20 shortfall. Marketing can propose a small
 
 Keep product work in the repositories that own it. The [repository guide](standards/repositories.md) explains how to verify the right checkout and coordinate changes across projects.
 
+### Choosing models
+
+Codex, Claude Code and Gemini agents share [models.md](standards/models.md). Each assignment has a purpose, such as **Routine** for a small fix, **Complex** for a database migration or **Independent review** for reviewing either change. The guide maps each purpose to a model for the active provider.
+
+To change a default or fallback, edit only that guide. The client controls which models are available and whether agents can select them.
+
 ### Engineering standards
 
 Start with the [shared engineering standards](standards/engineering.md). Read the applicable companion guides listed in section 2 alongside the target repository’s instructions. For example, a C# backend on .NET uses the [C#](standards/languages/csharp.md) and [.NET](standards/frameworks/dotnet.md) guides. A C# mobile app built with MAUI also uses the [.NET MAUI guide](standards/frameworks/dotnet-maui.md).

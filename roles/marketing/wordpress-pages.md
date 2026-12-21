@@ -18,6 +18,8 @@ Check the preview on mobile and desktop where available. Follow the primary acti
 
 ## Hand off and verify
 
+For a support form, verify its intended destination with [Customer Support](../support/email-forms.md). Identify any automatic acknowledgment or forwarded copy so Support can avoid duplicate replies.
+
 Give Marketing the preview or proposed copy, target URL, changes, checks and unresolved issues. Call out anything that would prevent a visitor from completing the action. Flag URL changes and affected inbound links before switching destinations.
 
 Publish, edit live content or schedule changes only within CEO authorization. Verify the saved state and timing. When live, check the public URL as a visitor, confirm the offer and follow the primary link again. Tell Marketing which checks passed, failed or remain unverified before dependent promotions run.

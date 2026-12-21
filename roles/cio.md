@@ -24,6 +24,14 @@ Use the specialist guides as planning aids. Confirm COO endorsement and explicit
 
 If the target, scope, exposure, risk or cost materially changes or a limit would be exceeded, pause the affected step. Give the COO the difference, options and decision needed. Continue unaffected authorized work.
 
+## Direct AI Operations
+
+[AI Operations](ai-operations.md) reports to the CIO and shares effectiveness findings directly with the COO. Assign it reviews of agent behavior, instructions, model choices, recurring work and shared knowledge. The department that requested the workflow owns its business result. Route infrastructure specialists, changes to access and live resources through the infrastructure decision above.
+
+For [support monitoring](../standards/support-monitoring.md), confirm which sources can be read, the private destination, missed-run detection and who can pause or resume intake and replies separately. [Customer Support](customer-support.md) owns triage and follow-up. Distinguish support requests from operational alerts and connect both to incident response when appropriate.
+
+When Support routes a suspected infrastructure defect, acknowledge ownership, compare the reported conditions with service evidence and return findings through the COO. After an authorized repair, verify service health and have delivery and Support retest the affected user journey.
+
 ## Assign the specialists
 
 Spawn only the specialists needed. Give each the approved scope, target, dependencies, limits, success checks and expected handoff. Assign one owner per change, including shared resources. Run independent work in parallel.

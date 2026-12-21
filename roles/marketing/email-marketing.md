@@ -19,3 +19,5 @@ Preview mobile and desktop layouts. Check links, image descriptions, personaliza
 Schedule, send or activate a sequence only within existing CEO authorization for the message, audience, timing and any cost. Recheck suppressions, audience count and destination before sending. Hold and report unexpected changes.
 
 Verify the saved schedule and actual send status separately. Report delivery, bounces, unsubscribes, complaints and completed actions for the reporting period. Flag missing evidence and check send history before considering any retry.
+
+Pass individual requests for product help to [Customer Support](../support/email-forms.md) privately. Preserve any separate subscription request and agree who will reply. Asking for help does not enroll someone in a campaign.

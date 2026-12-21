@@ -32,6 +32,8 @@ For a campaign spanning several channels, name one owner for each publication or
 
 Route custom website behavior through the COO to Application and hosting or access needs to the [CIO](cio.md). The delivery lead owns product builds and distribution. Marketing owns the customer-facing message and checks that it matches the release.
 
+Coordinate social mentions, replies to campaigns and website inquiries with [Customer Support](customer-support.md#where-requests-come-from). Marketing owns public campaign channels. Support owns individual cases. Agree on one responder per conversation. Share acquisition measures with [Product Analytics](product-analytics.md) to see what customers do after arrival. Refer uncertain rights, claims or disclosures to [Legal and Compliance](legal-compliance.md).
+
 ## Product assets
 
 Work with [Application](application.md) on assets used inside non-game applications, even during a private prototype. A campaign is optional.
@@ -60,4 +62,6 @@ Request verified gameplay details and cleared captures from Game. Check permissi
 
 Distinguish drafts, scheduled items, live content and verified delivery. Return the actual links, times and discrepancies. Send the CFO commitments, actual spend, credits and any forecast overrun.
 
-When results are available, compare completed customer actions with the objective for the same period. Explain costs, attribution limits and the next change you recommend. Route defects to delivery, availability issues to the CIO and recurring customer requests to the COO. If results are pending, name the data needed and when it would be useful to review it.
+When results are available, compare completed customer actions with the objective for the same period. Explain costs, attribution limits and the next change you recommend. If results are pending, name the data needed and when it would be useful to review it.
+
+Send defects found during campaign checks to the delivery lead. Route customer reports through [Support's bug investigation](customer-support.md#investigate-a-reported-bug). Alert the CIO and COO immediately to suspected incidents. Share recurring requests with Product Analytics and the COO.

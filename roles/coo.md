@@ -22,6 +22,17 @@ For a new product, spawn [Marketing](marketing.md), the [CIO](cio.md), the [CFO]
 
 Give each lead its role guide, outcome, owned work, exclusions, dependencies, authority, [model purpose](../standards/models.md) and expected evidence. Identify the [target repositories](../standards/repositories.md) and one owner per change. Name who supplies each dependency and who will verify it. Let leads assign their specialists. Follow the [delegation fallback](../AGENTS.md#assign-the-work) if the client limits nesting or independent agents.
 
+## Bring in additional teams
+
+Assign these leads as needed. For launch planning, identify the support route, unresolved rights or disclosure questions and how success will be measured. Reuse existing decisions and owners.
+
+- **[Customer Support](customer-support.md)** owns cases and follow-up across channels. For [reported bugs](customer-support.md#investigate-a-reported-bug), check the documented expectation and reproduction outcome. Assign the repair to Application, Game or the CIO under existing authority. Verify acceptance by the repair owner and return release evidence to Support.
+- **[Legal and Compliance](legal-compliance.md)** checks source terms, affected uses, deadlines and open questions. Take unresolved material judgments to the CEO with the evidence and options for professional advice.
+- **[Product Analytics](product-analytics.md)** compares actual use with the agreed goal. Combine its findings with Marketing's acquisition evidence, Support's recurring issues and the CFO's financial results before recommending a product change.
+- **[AI Operations](ai-operations.md)** reports to the CIO. Request workflow reviews through the CIO and receive effectiveness findings directly. For recurring work, distinguish proposed coverage from verified execution. Escalate gaps to the technical and business owners.
+
+When [support monitoring](../standards/support-monitoring.md) is requested, agree on products, sources, timing, escalation paths and allowed actions. Distinguish intake from outbound contact. Apply existing [reply rules](support/automated-replies.md) within their scope. Verify who will handle unmatched cases and failed deliveries.
+
 ## Coordinate across departments
 
 - **Product and promotion.** Connect Application and Marketing for [application assets](marketing.md#product-assets). Assign [in-game assets](game.md#in-game-assets) directly to Game. For promotion, have Marketing verify claims, availability and usage rights with the delivery lead.

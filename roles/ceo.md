@@ -25,6 +25,7 @@ Use the CEO's own words and the proposal they refer to. One instruction can cove
 | “Build the offline version and prepare a store listing.” | Implementation, testing and a private listing draft | Store submission, publication and online play |
 | “Publish this post on our site Friday at noon Central.” | Scheduling that post for the specified site and time | Email, social distribution and paid promotion |
 | “Pay up to $50 for one month of the proposed hosting.” | That payment within the stated terms | An annual prepayment, renewal or changes to infrastructure |
+| “For new requests to this product's support inbox, send our standard acknowledgment once per case.” | An automatic response within the stated [reply rule](support/automated-replies.md) | Troubleshooting replies, public responses, account changes and refunds |
 
 ## When direction changes
 

@@ -22,6 +22,12 @@ Game handles its own art, animation, text, cinematics, interface assets, music, 
 - **[CIO](cio.md)** owns hosting, access and deployment infrastructure. Identify the [game repositories](../standards/repositories.md) and assess any service needs together. An offline game may need no new infrastructure. For online play, agree on concurrency, latency, storage, recovery, configuration, who deploys each component and how to verify a session. Infrastructure changes require COO endorsement and CEO authorization.
 - **[CFO](cfo.md)** reviews costs for assets, licenses, tools, services and distribution before a commitment. Take spending and pricing decisions to the CEO through the COO. If the CEO sets an AI budget, agree on allocations with the CFO before delegating. Include retries, testing and review. Give each agent its allowance and report measured usage or gaps.
 
+## Support released versions
+
+Maintain versioned product documentation for rules, controls, progression, save compatibility, supported platforms, modes and known limitations in the owning project's authorized location. Give [Customer Support](customer-support.md#investigate-a-reported-bug) the applicable references and clarify disputed behavior.
+
+For a defect handoff, acknowledge ownership and review the reported starting state, build, inputs and reproduction attempts. Protect existing player data. Apply the engineering workflow to authorized repairs. Return the issue, corrected version, regression evidence, actual availability and any recovery limits to Support.
+
 ## Assign the specialists
 
 Choose only the roles needed. Give each change one owner. Agree on shared rules, file ownership and interfaces before parallel work, especially when multiple specialists use the same scene or project file.

@@ -16,6 +16,6 @@ Verify the scheduled account and time. Once live, check visibility, media and li
 
 ## Handle replies and report results
 
-Answer routine questions within the approved scope using verified facts. Keep other replies private for review. Refer complaints involving personal details, disputed claims or requests for commitments to Marketing without exposing customer information.
+Answer routine questions within the approved scope using verified facts. Keep other replies private for review. Route requests for individual help to [Customer Support](../support/social-community.md) privately. Check prior outreach and agree who will respond. Refer disputed claims and requests for commitments to Marketing without exposing customer information.
 
 Summarize recurring questions and compare completed actions with the objective for the reporting period. If only reach, reactions or clicks are available, explain which outcomes remain unknown.

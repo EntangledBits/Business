@@ -24,7 +24,8 @@ Use `localshared.md` in the repository root for details that apply to one busine
 
 1. In a new checkout, copy [localshared.example.md](localshared.example.md) to `localshared.md` if a local file does not already exist.
 2. Enter the business name, brands and any workspace boundaries the CEO has approved. Map product names and aliases to their local repository paths and responsible departments.
-3. Update the local paths if you move the repositories. Leave out passwords, tokens, payment details and other secrets.
+3. Optionally identify the private inventory of support sources for each product. Keep actual conversations and cases in their authorized systems.
+4. Update the local paths if you move the repositories. Leave out passwords, tokens, payment details and other secrets.
 
 Git ignores `localshared.md`, so each checkout needs its own copy to reuse these settings. If the file is missing, agents use your brief and verified project records. The example supplies no permissions or defaults.
 
@@ -42,6 +43,10 @@ Marketing assigns the post and ads to specialists. They check the dates against 
 
 The CFO reports $80 left in the budget and a $20 shortfall. When $50 of the hosting bill posts, spending rises to $150 and the remaining commitment falls to $70. The budget still has $80 left. The CFO checks cash availability separately. Marketing can propose a smaller campaign and you decide whether to spend or change the budget.
 
+> A customer emailed us about a bug. Check whether the behavior is documented, try to reproduce it if it still looks wrong and send the findings to the right team.
+
+Support checks the documentation for that version, records the expected behavior and tests a safe example if a defect is suspected. The COO routes the evidence to Application, Game or the CIO. Support keeps the case through verification and follow-up. A standing reply rule can acknowledge the email while the investigation continues.
+
 ## Who owns what
 
 | Role | Responsibility | Specialists |
@@ -53,6 +58,80 @@ The CFO reports $80 left in the budget and a $20 shortfall. When $50 of the host
 | [CIO](roles/cio.md) | Infrastructure, business systems, service reliability and recovery | [CIO specialists](#cio-specialists) |
 | [Application](roles/application.md) | Technical delivery for non-game products | [Application specialists](#application-specialists) |
 | [Game](roles/game.md) | Gameplay, in-game assets, clients, game services and playable builds | [Game specialists](#game-specialists) |
+| [Customer Support](roles/customer-support.md) | Incoming requests, case ownership, investigation and follow-up | [Customer Support specialists](#customer-support-specialists) |
+| [Legal and Compliance](roles/legal-compliance.md) | Agreements, rights, privacy, disclosures and obligations | [Legal and Compliance specialists](#legal-and-compliance-specialists) |
+| [Product Analytics](roles/product-analytics.md) | Adoption, retention, customer feedback and product outcomes | [Product Analytics specialists](#product-analytics-specialists) |
+| [AI Operations](roles/ai-operations.md) | Agent behavior and recurring workflows under the CIO | [AI Operations specialists](#ai-operations-specialists) |
+
+Customer Support, Legal and Compliance, and Product Analytics report to the COO. The CIO directs AI Operations, which also gives the COO findings on agent effectiveness. Involve these teams when their expertise is needed. A new product still has one delivery lead.
+
+### Customer Support specialists
+
+Support owns the case across [all entry points](roles/customer-support.md#where-requests-come-from). One owner coordinates the response even when several teams investigate.
+
+| Work | Specialists |
+| --- | --- |
+| Find new reports and assign work | [Support Monitor](roles/support/monitor.md), [Case intake and triage](roles/support/intake.md) |
+| Handle direct requests and product reports | [Email and web support](roles/support/email-forms.md), [In-product reports](roles/support/product-reports.md) |
+| Review public and community reports | [Store reviews](roles/support/store-reviews.md), [Social and community](roles/support/social-community.md), [Repository reports](roles/support/repository-reports.md) |
+| Investigate a possible bug | [Product documentation review](roles/support/documentation.md), [Technical support](roles/support/troubleshooting.md) |
+| Help with access, purchases and player issues | [Account access and recovery](roles/support/account-access.md), [Purchases and refunds](roles/support/purchases.md), [Player support and safety](roles/support/player-support.md) |
+| Respond and confirm results | [Automated replies](roles/support/automated-replies.md), [Case follow-up](roles/support/follow-up.md), [Help center and FAQs](roles/support/knowledge-base.md) |
+
+#### How support monitoring works
+
+The [activation guide](standards/support-monitoring.md) covers source selection, event triggers or scheduled checks, automatic actions, failure alerts and stopping the workflow. The guides alone do not connect accounts, start monitoring or send messages.
+
+1. Choose sources per product, such as a support inbox, store listings, website forms, social accounts or GitHub Discussions. Define the private queue and escalation route.
+2. Specify which internal actions and [automatic replies](roles/support/automated-replies.md#match-the-case) you authorize. For example, allow one email acknowledgment per new case and keep public replies in draft.
+3. Test with simulated reports, including duplicate submissions, edited reviews and interrupted sends. Verify actual coverage separately after authorized activation.
+
+For [reported bugs](roles/customer-support.md#investigate-a-reported-bug), Support follows the same process regardless of source. Urgent incidents go to the CIO and COO immediately.
+
+```mermaid
+flowchart TD
+    A["Possible bug"] --> B["Check documentation for the affected version"]
+    B --> C{"Does behavior match?"}
+    C -->|Yes| D["Explain the behavior or record feedback"]
+    C -->|Unclear| E["Flag the gap and ask the delivery lead"]
+    E -->|Matches clarified rule| D
+    E -->|Still differs| F
+    E -->|Unresolved| J["Keep open with owner and next check"]
+    C -->|No| F["Attempt safe reproduction"]
+    F --> G["Send evidence and any gaps to the repair owner"]
+    G --> H["Retest the fix and confirm availability"]
+    H --> I["Follow up under the approved reply rules"]
+```
+
+### Legal and Compliance specialists
+
+This team checks the source terms, prepares drafts and flags questions requiring qualified professional advice. You retain authority over commitments and publication.
+
+| Work | Specialists |
+| --- | --- |
+| Review proposed commitments and usage rights | [Contracts and vendor terms](roles/legal/contracts.md), [Intellectual property and licensing](roles/legal/licensing.md) |
+| Check product practices and public statements | [Privacy and data requests](roles/legal/privacy.md), [Policies and disclosures](roles/legal/policies.md) |
+| Track commitments and verify completion | [Obligations and deadlines](roles/legal/obligations.md) |
+
+### Product Analytics specialists
+
+Product Analytics checks what people do after they reach the product. Marketing owns campaign results, Support owns individual cases and the CFO owns financial results. An analysis request alone leaves new tracking and live experiments unapproved.
+
+| Work | Specialists |
+| --- | --- |
+| Define success and check coverage | [Measurement planning](roles/analytics/measurement.md), [Data quality](roles/analytics/data-quality.md) |
+| Understand use and recurring problems | [Adoption and retention](roles/analytics/adoption-retention.md), [Feedback analysis](roles/analytics/feedback.md) |
+| Assess whether a change helped | [Experiments and evaluation](roles/analytics/experiments.md) |
+
+### AI Operations specialists
+
+AI Operations helps the CIO maintain instructions, evaluate models and check recurring workflows. It uses [regression scenarios](roles/ai-operations.md#regression-scenarios) to test whether agents still follow the agreed rules when instructions or tools change.
+
+| Work | Specialists |
+| --- | --- |
+| Maintain role guidance and handoffs | [Agent configuration](roles/ai-operations/configuration.md), [Knowledge management](roles/ai-operations/knowledge.md) |
+| Compare behavior and model choices | [Agent evaluation](roles/ai-operations/agent-evaluation.md), [Model evaluation](roles/ai-operations/model-evaluation.md) |
+| Check recurring work and tool access | [Automation management](roles/ai-operations/automation.md), [Agent security](roles/ai-operations/security.md) |
 
 ### Finance specialists
 

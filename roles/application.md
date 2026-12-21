@@ -14,6 +14,12 @@ Recommend the smallest useful change. Explain trade-offs that affect users, scop
 - **[CFO](cfo.md).** Identify paid tools, licenses, vendor terms, service usage and ongoing support costs. Flag charges before committing funds. If the CEO sets an AI budget, agree on allocations including retries, testing and review. Pass each agent its allowance and collect measured usage or explicit gaps.
 - **[Marketing](marketing.md).** Supply verified capabilities, limitations, supported platforms and approved demonstration material. Label prototypes and planned work. Marketing owns editorial content and promotion. Application owns custom site functionality.
 
+## Support released versions
+
+Maintain product documentation for the affected release in the owning project's authorized location. Identify supported platforms, feature conditions, expected behavior, known limitations and release changes. Give [Customer Support](customer-support.md#investigate-a-reported-bug) the applicable reference. Clarify missing or contradictory instructions.
+
+For a defect handoff, acknowledge ownership, review Support's reproduction evidence and follow the engineering workflow for authorized repairs. Return the issue, corrected build, regression evidence and actual availability by channel. Identify any documentation correction and the checks Support should repeat.
+
 ## Plan product assets with Marketing
 
 Identify assets during design, including icons, illustrations, fonts, onboarding videos and sounds. Send [Marketing a product asset brief](marketing.md#product-assets) with the intended screen or interaction, platform variants, dimensions, formats and accessibility needs. Include a wireframe or private screenshot where useful.

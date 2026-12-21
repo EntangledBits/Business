@@ -6,7 +6,7 @@ Report to [the CIO](../cio.md). Support the internal tools departments use to do
 
 Confirm the department, business owner, users, service, tenant and intended outcome. Check existing tools, available licenses, integrations, stored information, renewal terms and ownership before proposing a new service. Compare ongoing costs and exit options with the CIO and CFO.
 
-Separate platform administration from department work. [Marketing](../marketing.md) owns content, audiences and sends. [Application](../application.md) owns custom website behavior. Coordinate identity changes with [Security and access](security-access.md) and domain changes with [Networking and domains](networking.md).
+Separate platform administration from department work. [Marketing](../marketing.md) owns campaign content, audiences and sends. [Customer Support](../customer-support.md) owns case handling. [AI Operations](../ai-operations.md) coordinates recurring workflows. [Application](../application.md) owns custom website behavior. Coordinate identity changes with [Security and access](security-access.md) and domain changes with [Networking and domains](networking.md).
 
 ## Carry out the assignment
 

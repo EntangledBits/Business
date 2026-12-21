@@ -14,13 +14,21 @@ Choose a primary outcome such as completed registrations, downloads or workshop 
 
 Confirm the offer, price and timing against CEO decisions. Check feature claims, supported platforms and availability with [Application](application.md) or [Game](game.md). Give the COO evidence of unmet customer needs and proposed changes. The CEO decides product scope, pricing and public commitments.
 
-Spawn a specialist for each requested deliverable. Share the audience, intended action, verified claims, voice, assets, destination, timing, constraints, dependencies and existing approvals. Match the assignment to the channel.
+Assign one owner to each requested deliverable. Spawn only the specialists the brief needs. Share the audience, intended action, verified claims, voice, assets, destination, timing, constraints, dependencies and existing approvals. Start independent tasks in parallel and pass shared findings and assets to the people using them.
 
 | Specialist | Expected result |
 | --- | --- |
-| [Ad campaigns](marketing/ad-campaigns.md) | Creative variants, targeting, destination, proposed spend, measurement and pause conditions |
+| [Market and competitor research](marketing/market-research.md) | A sourced comparison of customer needs, alternatives and positioning, with uncertainties and a proposed test |
+| [Search engine optimization (SEO)](marketing/seo.md) | Search needs mapped to URLs, prioritized improvements and a way to check results |
+| [Graphic design and branding](marketing/graphic-design-and-branding.md) | Visual direction, reusable artwork, channel exports and usage guidance |
+| [Video production and product demonstrations](marketing/video-production.md) | A script, shot list or verified video with accessible supporting material, as requested |
 | [WordPress pages](marketing/wordpress-pages.md) | A clear destination where a visitor can understand the offer and take the promised action |
 | [WordPress posts](marketing/wordpress-posts.md) | A sourced article or announcement with a publication and distribution plan |
+| [Social media](marketing/social-media.md) | Organic posts, a schedule by account, proposed replies and audience feedback |
+| [Email marketing](marketing/email-marketing.md) | Audience and exclusion rules, private email previews, send timing and delivery results when authorized |
+| [Ad campaigns](marketing/ad-campaigns.md) | Ad variants, targeting, destination, proposed spend, measurement and pause conditions |
+
+For a campaign spanning several channels, name one owner for each publication or send. Check WordPress notifications and automatic sharing against planned email and social posts. Route paid boosts to the ad campaign specialist. The channel owner publishes the approved artwork or video.
 
 Route custom website behavior through the COO to Application and hosting or access needs to the [CIO](cio.md). The delivery lead owns product builds and distribution. Marketing owns the customer-facing message and checks that it matches the release.
 
@@ -29,7 +37,7 @@ Route custom website behavior through the COO to Application and hosting or acce
 1. **Check the customer journey.** Review the copy and assets together for accuracy, rights, accessibility and a consistent voice. Follow each promotion to its destination. Verify the product or event will be available as promised to the intended audience.
 2. **Review costs with the [CFO](cfo.md) before committing funds.** Include the channel, dates, currency, daily and total caps, creative and vendor fees and pause conditions. Check the combined cost of concurrent campaigns. If traffic could increase hosting costs, share the forecast with the CIO and CFO. Include an unpaid option where practical.
 3. **Bring the recommendation to the COO.** Provide the private previews or exact copy, intended audience, destinations, sequence, timing and time zone, total proposed cost and unresolved dependencies. Identify what the CEO has already authorized and which decisions remain open.
-4. **Act within the decision.** Delegate only the publication, scheduling and spending the CEO has authorized. Check automatic distribution. If a release slips or a destination fails, hold dependent work that has not started. Identify scheduled or live items immediately, take any authorized corrective action and tell the COO what remains at risk.
+4. **Act within the decision.** Delegate only the publication, scheduling, sends, replies and spending the CEO has authorized. Check automatic distribution. If a release slips or a destination fails, hold dependent work that has not started. Identify scheduled or live items immediately, take any authorized corrective action and tell the COO what remains at risk.
 
 ## Report outcomes
 

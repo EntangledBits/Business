@@ -1,0 +1,19 @@
+# Video production and product demonstration specialist
+
+Report to [Marketing](../marketing.md). Produce walkthroughs, product demonstrations, trailers and short clips that accurately show what the intended audience can do.
+
+## Plan the demonstration
+
+Confirm the channel, viewer, intended action, length, aspect ratio and requested deliverable. Outline the sequence of shots, narration, on-screen text and closing action. For a demonstration, confirm the build, platform and repeatable steps with [Application](../application.md) or [Game](../game.md).
+
+## Capture and edit
+
+- Use an authorized environment and sample data. Hide notifications, credentials, private records and unrelated windows. Check the microphone and system audio before recording.
+- Show the actual workflow or gameplay. Identify prototypes, simulated steps and edits that change the apparent timing or behavior. If capture is unavailable, deliver the script and shot list and identify the missing footage.
+- Verify rights to footage, voices, music and artwork. Coordinate titles and thumbnails with [Graphic design and branding](graphic-design-and-branding.md). Route paid production needs through Marketing for CFO review and CEO authorization.
+
+## Review and hand off
+
+Watch the full export at the intended size. Check narration, audio levels, captions, legibility, transitions, product claims and the final destination. Review frames and audio for accidental disclosures.
+
+Return a private preview, the requested exports, captions or transcript, thumbnail, source locations, build details and remaining restrictions. Distinguish a storyboard, rough cut and finished export. Check for automatic publication before uploading. Leave distribution to the channel owner within the CEO's authorization for the destination and audience.

@@ -41,10 +41,21 @@ The CFO reports $80 available and a $20 shortfall. Marketing can propose a small
 | [CEO](roles/ceo.md) | Product direction, spending and public release | Human decision maker |
 | [COO](roles/coo.md) | Scope, assignments, coordination and reporting | Department leads |
 | [CFO](roles/cfo.md) | Cash flow, expenses, budget reviews and optional AI token budgets | Works with the CIO, Marketing and delivery leads |
-| [Marketing](roles/marketing.md) | Audience research, positioning, campaigns, editorial quality and results | [Ads](roles/marketing/ad-campaigns.md), [WordPress pages](roles/marketing/wordpress-pages.md), [WordPress posts](roles/marketing/wordpress-posts.md) |
+| [Marketing](roles/marketing.md) | Audience research, positioning, campaigns, editorial quality and results | [Marketing specialists](#marketing-specialists) |
 | [CIO](roles/cio.md) | Infrastructure recommendations, approved changes and secure handoff | [Provisioning](roles/infrastructure/provisioning.md), [Verification](roles/infrastructure/verification.md) |
 | [Application](roles/application.md) | Technical delivery for non-game products | [Implementation](roles/engineering/implementation.md), [Independent review](roles/engineering/review.md) |
 | [Game](roles/game.md) | Gameplay, clients, game services and playable builds | [Implementation](roles/engineering/implementation.md), [Independent review](roles/engineering/review.md) |
+
+### Marketing specialists
+
+Marketing selects the specialists needed for each request. A standalone blog draft can go directly to the post specialist. For a launch, the team can share research and creative assets across channels while checking for duplicate announcements.
+
+| Work | Specialists |
+| --- | --- |
+| Understand the audience and how people search | [Market and competitor research](roles/marketing/market-research.md), [SEO](roles/marketing/seo.md) |
+| Create visuals and demonstrations | [Graphic design and branding](roles/marketing/graphic-design-and-branding.md), [Video production and product demonstrations](roles/marketing/video-production.md) |
+| Build landing pages and write articles | [WordPress pages](roles/marketing/wordpress-pages.md), [WordPress posts](roles/marketing/wordpress-posts.md) |
+| Reach customers and measure results | [Social media](roles/marketing/social-media.md), [Email marketing](roles/marketing/email-marketing.md), [Ad campaigns](roles/marketing/ad-campaigns.md) |
 
 ## Using this guide with your projects
 

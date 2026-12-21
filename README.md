@@ -42,7 +42,7 @@ The CFO reports $80 available and a $20 shortfall. Marketing can propose a small
 | [COO](roles/coo.md) | Scope, assignments, coordination and reporting | Department leads |
 | [CFO](roles/cfo.md) | Cash flow, expenses, budget reviews and optional AI token budgets | Works with the CIO, Marketing and delivery leads |
 | [Marketing](roles/marketing.md) | Audience research, positioning, campaigns, editorial quality and results | [Marketing specialists](#marketing-specialists) |
-| [CIO](roles/cio.md) | Infrastructure recommendations, approved changes and secure handoff | [Provisioning](roles/infrastructure/provisioning.md), [Verification](roles/infrastructure/verification.md) |
+| [CIO](roles/cio.md) | Infrastructure, business systems, service reliability and recovery | [CIO specialists](#cio-specialists) |
 | [Application](roles/application.md) | Technical delivery for non-game products | [Implementation](roles/engineering/implementation.md), [Independent review](roles/engineering/review.md) |
 | [Game](roles/game.md) | Gameplay, clients, game services and playable builds | [Implementation](roles/engineering/implementation.md), [Independent review](roles/engineering/review.md) |
 
@@ -56,6 +56,20 @@ Marketing selects the specialists needed for each request. A standalone blog dra
 | Create visuals and demonstrations | [Graphic design and branding](roles/marketing/graphic-design-and-branding.md), [Video production and product demonstrations](roles/marketing/video-production.md) |
 | Build landing pages and write articles | [WordPress pages](roles/marketing/wordpress-pages.md), [WordPress posts](roles/marketing/wordpress-posts.md) |
 | Reach customers and measure results | [Social media](roles/marketing/social-media.md), [Email marketing](roles/marketing/email-marketing.md), [Ad campaigns](roles/marketing/ad-campaigns.md) |
+
+### CIO specialists
+
+The CIO works with Application or Game to define the need and check what can be reused. The CFO reviews costs. The COO endorses the proposal and the CEO authorizes the change. The CIO assigns only the specialists needed and returns verified settings and test results to the product team.
+
+| Work | Specialists |
+| --- | --- |
+| Size the workload and compare costs | [Architecture and capacity](roles/infrastructure/architecture.md), [Cost optimization](roles/infrastructure/cost-optimization.md) |
+| Manage accounts, permissions and shared tools | [Security and access](roles/infrastructure/security-access.md), [Business systems](roles/infrastructure/business-systems.md) |
+| Provide hosting and connectivity | [Provisioning](roles/infrastructure/provisioning.md), [Networking and domains](roles/infrastructure/networking.md) |
+| Deploy and check the intended version | [Delivery automation](roles/infrastructure/delivery-automation.md), [Verification](roles/infrastructure/verification.md) |
+| Detect failures and restore service | [Monitoring](roles/infrastructure/monitoring.md), [Incident response](roles/infrastructure/incident-response.md), [Data and recovery](roles/infrastructure/data-recovery.md) |
+
+For example, a private multiplayer test might reuse an existing staging environment. The CIO checks capacity, access and cost with Game and the CFO. After any approved changes, Verification checks the service and Game confirms that players can reconnect and recover a save. The CEO retains the decision to open the game to the public.
 
 ## Using this guide with your projects
 

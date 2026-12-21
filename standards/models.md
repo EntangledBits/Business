@@ -1,6 +1,6 @@
-# Model selection by purpose
+# Model and reasoning effort by purpose
 
-Use this file for model choices across all departments. Choose a purpose for each assignment, including work delegated to a specialist. The same role can use different models for different tasks.
+Choose a model and reasoning effort by purpose for each assignment across all departments, including work delegated to specialists. The same role can use different settings for different tasks.
 
 ## Choose the purpose
 
@@ -12,11 +12,13 @@ Use this file for model choices across all departments. Choose a purpose for eac
 
 Use the active provider unless the user specifies another authorized provider. Find the purpose in the table and select the latest available version of the preferred family within the assignment's permissions and budget. Use the model identifiers offered by the client.
 
-| Purpose | OpenAI | Anthropic | Google |
-| --- | --- | --- | --- |
-| Routine | GPT Sol | Claude Sonnet | Gemini Helium |
-| Complex | GPT Astra | Claude Opus | Gemini Neon |
-| Independent review | GPT Astra | Claude Opus | Gemini Carbon |
+| Purpose | Reasoning effort | OpenAI | Anthropic | Google |
+| --- | --- | --- | --- | --- |
+| Routine | Medium | GPT Sol | Claude Sonnet | Gemini Helium |
+| Complex | High | GPT Astra | Claude Opus | Gemini Neon |
+| Independent review | High | GPT Astra | Claude Opus | Gemini Carbon |
+
+Use the effort in the assignment's row for every provider, including fallback models. The client may call this setting reasoning effort, effort or thinking level. For an independent review, use the review row regardless of the original task's effort.
 
 Google alternatives depend on the client.
 
@@ -25,9 +27,10 @@ Google alternatives depend on the client.
 
 ## Apply the choice
 
-1. Honor explicit user choices within the authorized budget and data boundaries. Model selection grants no permission to spend money, transfer data to another provider or release work.
-2. When assigning an agent, give it the purpose and this file's location. Set the model when the client supports selection. Reassess the purpose if the scope or risk changes.
+1. Honor explicit user choices for model and effort within the authorized budget and data boundaries. Neither setting grants permission to spend money, transfer data to another provider or release work.
+2. Give each agent the purpose and this file's location. Set the model and effort for that assignment wherever the client supports each choice. Reassess both if the scope or risk changes.
 3. If the preferred model is unavailable, use the closest suitable authorized option and disclose the substitution and reason. For an unlisted provider, favor an efficient model for Routine work and a strong reasoning model for Complex work and Independent review.
-4. If the client fixes, inherits or automatically selects a model, report only what it confirms. Mark an unknown selection as unverified. If no suitable independent reviewer is available, report the review as outstanding.
+4. If the requested effort is unavailable, keep the selected model and use the closest supported level within budget. Disclose the substitution and reason.
+5. If the client fixes, inherits or automatically selects either setting, respect that behavior. Report the model and effort separately, marking any setting the client does not confirm as unverified. If no suitable independent reviewer is available, report the review as outstanding.
 
-To update a model family or fallback, edit only this file. Check the model guides for [OpenAI](https://developers.openai.com/codex/models/), [Anthropic](https://code.claude.com/docs/en/model-config) and [Google](https://ai.google.dev/gemini-api/docs/models) against the choices available in your client.
+To update a model family, effort level or fallback, edit only this file. Check the guides for [OpenAI](https://developers.openai.com/codex/models/), [Anthropic](https://code.claude.com/docs/en/model-config), [Google](https://ai.google.dev/gemini-api/docs/models) and [Antigravity thinking levels](https://antigravity.google/docs/models/) against the choices available in your client.

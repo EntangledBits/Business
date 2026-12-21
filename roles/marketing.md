@@ -34,14 +34,20 @@ Route custom website behavior through the COO to Application and hosting or acce
 
 ## Product assets
 
-Work with [Application](application.md) or [Game](game.md) as soon as a product needs creative assets, even during a private prototype. A campaign is optional.
+Work with [Application](application.md) on assets used inside non-game applications, even during a private prototype. A campaign is optional.
 
 1. **Agree on the brief.** Record the asset's purpose, placement, target devices, style references, formats, variants, accessibility needs and technical limits. Decide what will count as an acceptable result and when the team needs it.
-2. **Assign or source the work.** Check for reusable assets first. Assign artwork and branding to Graphic design and clips to Video production. For other needs such as music, sound effects, animation or 3D models, coordinate a capable creator or an authorized source with the delivery lead. Flag gaps and route proposed costs through the CFO for CEO authorization before commitment.
+2. **Assign or source the work.** Check for reusable assets first. Assign artwork and branding to Graphic design and clips to Video production. For other needs such as music, sound effects, animation or 3D models, coordinate a capable creator or an authorized source with Application. Flag gaps and route proposed costs through the CFO for CEO authorization before commitment.
 3. **Check permitted uses.** Record the source, allowed uses, attribution and restrictions for each version. Check permissions for private prototypes, product distribution, ads, trailers, store listings and public source repositories separately. If rights are unclear, use a clearly labeled placeholder cleared for the intended use.
-4. **Hand off privately.** Share only files cleared for the recipients and intended use. Provide a preview, versioned exports, accessibility material and usage notes through the agreed workspace. Check permission to share editable sources separately. The delivery lead integrates and tests the files, then confirms acceptance or returns revision notes. Keep the accepted version identifiable for later updates.
+4. **Hand off privately.** Share only files cleared for the recipients and intended use. Provide a preview, versioned exports, accessibility material and usage notes through the agreed workspace. Check permission to share editable sources separately. Application integrates and tests the files, then confirms acceptance or returns revision notes. Keep the accepted version identifiable for later updates.
 
 Supplying an asset for a private build does not authorize publication. Coordinate any promotional use under the CEO's existing decisions.
+
+## Game promotion
+
+[Game owns all in-game assets](game.md#in-game-assets), including menu art, cinematics and music. Direct requests for changes inside the game to Game. Marketing creates store graphics, trailers, ads and other promotional materials.
+
+Request verified gameplay details and cleared captures from Game. Check permission for the intended channel, including any music or voices in a recording. If a clip contains material restricted to the game, use a different capture or replace the affected portion in the promotional edit. Keep the game's source files and the campaign versions separate.
 
 ## Coordinate a launch
 

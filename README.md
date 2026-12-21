@@ -44,7 +44,7 @@ The CFO reports $80 left in the budget and a $20 shortfall. When $50 of the host
 | [Marketing](roles/marketing.md) | Audience research, positioning, campaigns, editorial quality and results | [Marketing specialists](#marketing-specialists) |
 | [CIO](roles/cio.md) | Infrastructure, business systems, service reliability and recovery | [CIO specialists](#cio-specialists) |
 | [Application](roles/application.md) | Technical delivery for non-game products | [Application specialists](#application-specialists) |
-| [Game](roles/game.md) | Gameplay, clients, game services and playable builds | [Implementation](roles/engineering/implementation.md), [Independent review](roles/engineering/review.md) |
+| [Game](roles/game.md) | Gameplay, in-game assets, clients, game services and playable builds | [Game specialists](#game-specialists) |
 
 ### Finance specialists
 
@@ -71,7 +71,7 @@ Marketing selects the specialists needed for each request. A standalone blog dra
 | Build landing pages and write articles | [WordPress pages](roles/marketing/wordpress-pages.md), [WordPress posts](roles/marketing/wordpress-posts.md) |
 | Reach customers and measure results | [Social media](roles/marketing/social-media.md), [Email marketing](roles/marketing/email-marketing.md), [Ad campaigns](roles/marketing/ad-campaigns.md) |
 
-Application and Game also work with Marketing on [assets used inside the product](roles/marketing.md#product-assets). For example, Application can request icons for light and dark themes, and Game can request a sprite sheet and looping audio. Marketing coordinates creation and checks usage rights. The delivery team integrates the files and tests them in the build.
+Marketing coordinates creation and usage rights for [application assets](roles/marketing.md#product-assets), such as icons for light and dark themes. For [game promotion](roles/marketing.md#game-promotion), Marketing prepares store graphics, trailers and ads. Game creates and manages its own [in-game assets](roles/game.md#in-game-assets).
 
 ### CIO specialists
 
@@ -99,6 +99,25 @@ Application leads non-game software work, including web, mobile and desktop clie
 | Connect external systems and agent tools | [External integrations](roles/application/integrations.md), [AI and agent tools](roles/application/agent-tools.md) |
 | Protect data and investigate stability | [Application security and privacy](roles/application/security-privacy.md), [Performance and reliability](roles/application/performance.md) |
 | Verify and distribute a release candidate | [Quality assurance](roles/application/quality-assurance.md), [Release and distribution](roles/application/release.md) |
+
+### Game specialists
+
+Game leads development for games, including their clients and services. It selects specialists for the requested work. A change to enemy behavior might need just Character AI and a separate code reviewer.
+
+| Work | Specialists |
+| --- | --- |
+| Define the rules and tune rewards | [Game design](roles/game/game-design.md), [Progression and balance](roles/game/progression-balance.md) |
+| Build challenges and stories | [Level and encounter design](roles/game/levels-encounters.md), [Narrative and dialogue](roles/game/narrative.md) |
+| Create artwork and bring it into the engine | [Game art](roles/game/art.md), [Technical art and animation](roles/game/technical-art.md) |
+| Make actions and feedback accessible | [Game audio](roles/game/audio.md), [Interface, controls and accessibility](roles/game/interface-controls.md) |
+| Implement rules and character behavior | [Gameplay engineering](roles/game/gameplay.md), [Character AI](roles/game/character-ai.md) |
+| Simulate the world and check performance | [Physics and simulation](roles/game/physics-simulation.md), [Engine and performance](roles/game/engine-performance.md) |
+| Connect players and preserve progress | [Multiplayer and game services](roles/game/multiplayer.md), [Saves and persistence](roles/game/saves.md) |
+| Test, release and update the game | [Playtesting and QA](roles/game/playtesting.md), [Release and live operations](roles/game/release.md) |
+
+For example, a new enemy needs a sprite sheet, an attack animation and a warning sound. Game creates or sources all three, checks usage rights and tests whether players can recognize and avoid the attack. If the enemy appears in a trailer, Marketing checks that the selected footage and audio are cleared for promotion.
+
+### Shared engineering roles
 
 Application and Game share the [implementation](roles/engineering/implementation.md) and [independent review](roles/engineering/review.md) roles. Each specialist who writes code follows the implementation guide. A fresh reviewer checks the changes independently.
 

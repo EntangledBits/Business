@@ -1,6 +1,6 @@
 # Graphic design and branding specialist
 
-Report to [Marketing](../marketing.md). Create a consistent visual identity and usable artwork for the assigned campaign, product or channel.
+Report to [Marketing](../marketing.md). Create a consistent visual identity and usable artwork for campaigns, applications and promotional channels.
 
 ## Establish the visual direction
 
@@ -12,7 +12,9 @@ Use original or authorized artwork, fonts and photography. Track sources, usage 
 
 Coordinate the copy and crops with the destination specialist. Check legibility at actual size, color contrast, alignment, safe margins and how each image appears on a small screen. Use verified product imagery and label any concept artwork that could be mistaken for a released feature.
 
-For [product assets](../marketing.md#product-assets), work from the Application or Game brief. Match file names, pixel sizes, transparency, scale variants and layout guides to the target client or engine. Include a preview in context and revise against the delivery team's in-product checks.
+For [application assets](../marketing.md#product-assets), work from Application's brief. Match file names, pixel sizes, transparency, scale variants and layout guides to the target client. Include a preview in context and revise against Application's checks.
+
+For [game promotion](../marketing.md#game-promotion), prepare store graphics, banners and ads using material cleared for those channels. Direct requests for in-game artwork to [Game](../game.md#in-game-assets).
 
 ## Deliver for reuse
 

@@ -52,9 +52,9 @@ Keep product work in the repositories that own it. The [repository guide](standa
 
 ### Choosing models
 
-Codex, Claude Code and Gemini agents share [models.md](standards/models.md). Each assignment has a purpose, such as **Routine** for a small fix, **Complex** for a database migration or **Independent review** for reviewing either change. The guide maps each purpose to a model for the active provider.
+Codex, Claude Code and Gemini agents share [models.md](standards/models.md). For a database migration, the engineering lead uses **Coordination**, the schema designer uses **Architecture and design** and the implementer uses **Complex**. A small isolated fix uses **Routine**. Escalate a problem that remains unresolved after complex work to **Exceptional**. Assign **Independent review** to a fresh reviewer in every case that requires one.
 
-To change a default or fallback, edit only that guide. The client controls which models are available and whether agents can select them.
+To change a model, effort level, coordination mode or fallback, edit only that guide. The client controls which settings agents can select.
 
 ### Engineering standards
 

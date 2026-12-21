@@ -1,36 +1,48 @@
 # Model and reasoning effort by purpose
 
-Choose a model and reasoning effort by purpose for each assignment across all departments, including work delegated to specialists. The same role can use different settings for different tasks.
+Choose the model, effort and mode for each assignment across all departments. A specialist's settings depend on the task, even when the coordinator uses a different model or mode.
 
 ## Choose the purpose
 
-- **Routine** covers well-defined, low-risk work, such as formatting a post, summarizing recorded expenses or fixing a typo in a UI.
-- **Complex** covers work that needs substantial reasoning, spans systems or carries material risk, such as comparing infrastructure proposals, reconciling a budget or designing a service. Use this purpose when the difficulty or risk is uncertain.
-- **Independent review** applies when a separate reviewer is required or requested, even for a routine change. The reviewer must be independent of the people or agents who produced the work. Changing models in the same conversation does not satisfy this requirement.
+- **Coordination** applies to the engineering lead dividing work, assigning agents, resolving dependencies and checking the integrated result.
+- **Architecture and design** covers decisions about system boundaries, interfaces, data models and technical trade-offs. Classify implementation of the design separately.
+- **Routine** covers well-defined, low-risk work such as formatting a post, summarizing recorded expenses or fixing a UI typo.
+- **Complex** covers difficult implementation, cross-system changes and consequential analysis such as comparing infrastructure proposals or reconciling a budget. Use this purpose when difficulty or risk is uncertain.
+- **Independent review** applies to every required or requested independent assessment, even for a routine change. Start a separate reviewer with fresh context. A coordinator's progress checks and a model switch in the same conversation cannot satisfy this requirement.
+- **Exceptional** is an escalation for a specific problem that Complex work could not resolve. Give the agent the unresolved question, relevant evidence and what was already tried. Return to the original purpose for the remaining work.
 
 ## Model defaults
 
-Use the active provider unless the user specifies another authorized provider. Find the purpose in the table and select the latest available version of the preferred family within the assignment's permissions and budget. Use the model identifiers offered by the client.
+Use the active provider unless the user specifies another authorized provider. Select the latest available version of the preferred family within the assignment's permissions and budget. Each cell gives the model and effort or mode for that provider.
 
-| Purpose | Reasoning effort | OpenAI | Anthropic | Google |
-| --- | --- | --- | --- | --- |
-| Routine | Medium | GPT Sol | Claude Sonnet | Gemini Helium |
-| Complex | High | GPT Astra | Claude Opus | Gemini Neon |
-| Independent review | High | GPT Astra | Claude Opus | Gemini Carbon |
+| Purpose | OpenAI | Anthropic | Google |
+| --- | --- | --- | --- |
+| Coordination | GPT Astra (Ultra) | Claude Opus (Extra High) + Ultracode | Gemini Carbon (High) + Orchestrator |
+| Architecture and design | GPT Astra (High) | Claude Opus (High) | Gemini Neon (High) |
+| Routine | GPT Sol (Medium) | Claude Sonnet (Medium) | Gemini Helium (Medium) |
+| Complex | GPT Astra (High) | Claude Opus (High) | Gemini Neon (High) |
+| Independent review | GPT Astra (High) | Claude Opus (High) | Gemini Carbon (High) |
+| Exceptional | GPT Astra (Max) | Claude Fable (High) | Gemini Carbon (High) |
 
-Use the effort in the assignment's row for every provider, including fallback models. The client may call this setting reasoning effort, effort or thinking level. For an independent review, use the review row regardless of the original task's effort.
+## Coordinate engineering work
 
-Google alternatives depend on the client.
+- **Codex** uses Ultra for the lead. If Ultra is unavailable, use the lead model at High and explicitly delegate independent tasks.
+- **Claude Code** uses Extra High (`xhigh`) effort for the lead. Enable Ultracode for coordinated workflows when available. If the workflow feature is unavailable, use ordinary subagents at their assigned settings.
+- **Gemini** uses the Coordination model as the planner in Antigravity Orchestrator. Where configurable, select the executor from Routine or Complex according to the implementation task. Use separate agents for independent assignments. A planner and executor sharing one conversation do not provide independent review.
 
-- Gemini Hydrogen can handle Routine work. Gemini Neon and Gemini Carbon can cover each other's assignments if one is unavailable.
-- When the client offers only Gemini Flash and Gemini Pro, use Flash for Routine and Pro for Complex and Independent review.
+When a coordination mode is unavailable, use the client's available delegation tools. If separate agents are unavailable, continue authorized work, disclose the limitation and leave any required independent review outstanding.
 
 ## Apply the choice
 
-1. Honor explicit user choices for model and effort within the authorized budget and data boundaries. Neither setting grants permission to spend money, transfer data to another provider or release work.
-2. Give each agent the purpose and this file's location. Set the model and effort for that assignment wherever the client supports each choice. Reassess both if the scope or risk changes.
-3. If the preferred model is unavailable, use the closest suitable authorized option and disclose the substitution and reason. For an unlisted provider, favor an efficient model for Routine work and a strong reasoning model for Complex work and Independent review.
-4. If the requested effort is unavailable, keep the selected model and use the closest supported level within budget. Disclose the substitution and reason.
-5. If the client fixes, inherits or automatically selects either setting, respect that behavior. Report the model and effort separately, marking any setting the client does not confirm as unverified. If no suitable independent reviewer is available, report the review as outstanding.
+1. Honor explicit user choices, access restrictions and approved budgets, including delegated work. These settings grant no authority to spend money, transfer data to another provider or release work.
+2. Give each agent its purpose and this file's absolute path. Set each agent's model and effort from its own row where supported. Reassess the purpose if scope or risk changes. An escalation never replaces independent review.
+3. If the preferred model is unavailable, choose the closest suitable authorized model. If only the effort is unavailable, keep the selected model and use the closest supported level within budget.
+4. Respect fixed, inherited or automatic settings. Report the actual model, effort and any coordination mode separately. Explain substitutions and mark unconfirmed settings as unverified.
 
-To update a model family, effort level or fallback, edit only this file. Check the guides for [OpenAI](https://developers.openai.com/codex/models/), [Anthropic](https://code.claude.com/docs/en/model-config), [Google](https://ai.google.dev/gemini-api/docs/models) and [Antigravity thinking levels](https://antigravity.google/docs/models/) against the choices available in your client.
+## Fallbacks
+
+- If Claude Fable is unavailable for Exceptional work, use Claude Opus at Extra High if available within budget.
+- Gemini Hydrogen can cover Routine. Gemini Neon and Gemini Carbon can cover each other's assignments. If only Gemini Flash and Gemini Pro are available, use Flash for Routine and Pro for the other purposes.
+- For unlisted providers, prefer an efficient model for Routine and a strong reasoning model for the other purposes.
+
+Maintain the model families, effort levels, modes and fallbacks only here. Check the guides for [Codex](https://developers.openai.com/codex/models/), [Claude Code](https://code.claude.com/docs/en/model-config), [Gemini](https://ai.google.dev/gemini-api/docs/models) and [Antigravity](https://antigravity.google/docs/models/) against the choices available in your client.

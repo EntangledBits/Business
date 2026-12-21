@@ -1,6 +1,6 @@
 # Company-Wide Engineering and Agent Instructions
 
-**Version:** 0.14
+**Version:** 0.15
 
 ## Scope and Applicability
 
@@ -184,11 +184,14 @@ These delegation requirements apply when agent tools are available and their use
 
 ### 6.2. Model Selection
 
-Assign a purpose from [models.md](models.md) before choosing the model. Give each agent the purpose and the absolute path to that guide. Reassess the purpose if the scope changes.
+Use [models.md](models.md) to choose the model, effort and applicable mode for each assignment. Give each agent its purpose and the absolute path to that guide. Reassess the purpose if the scope changes.
 
+- **Coordination** applies to the engineering lead for the responsibilities in section 6.3. Assign each specialist a purpose based on its own work.
+- **Architecture and design** applies to technical decisions such as defining service boundaries, interfaces or a schema. Select the implementation purpose separately.
 - **Routine** fits small, isolated fixes, simple UI changes, formatting or convention corrections, straightforward test additions and documentation accompanying code changes.
-- **Complex** applies to architecture, complex business logic, cross-project changes, substantial refactoring, schema changes, concurrency, async execution, thread safety, synchronization, security, difficult debugging, performance-sensitive work and changes with significant regression risk. Use it when complexity or risk is uncertain.
+- **Complex** applies to complex business logic, cross-project changes, substantial refactoring, schema migrations, concurrency, async execution, thread safety, synchronization, security, difficult debugging, performance-sensitive work and changes with significant regression risk. Use it when complexity or risk is uncertain.
 - **Independent review** applies to every adversarial review, including reviews of routine work. A separate reviewer may use the same model as the implementer. Follow section 7 for independence and fresh context. If an independent reviewer is unavailable, follow section 6.1.
+- **Exceptional** applies to a specific unresolved problem after Complex work. Include the failed checks or other evidence so the agent can investigate the remaining issue. Keep the test and review requirements for the original assignment.
 
 ### 6.3. Coordinating Agent Responsibilities
 
@@ -197,7 +200,7 @@ The coordinating agent is responsible for:
 - Understanding the complete user request.
 - Decomposing requirements into implementation tasks.
 - Identifying acceptance criteria.
-- Assigning a purpose under section 6.2 and reporting model substitutions or unverified selections.
+- Assigning a purpose under section 6.2 and reporting substitutions or unverified settings.
 - Providing agents with relevant requirements and context.
 - Coordinating dependencies and parallel execution.
 - Ensuring tests are written before implementation.
@@ -562,7 +565,7 @@ A requested code change is complete only when all applicable requirements below 
 - Remaining limitations, risks, and unresolved issues have been disclosed.
 - Any exceptions to engineering standards have been disclosed.
 - Any unavailable verification mechanisms have been disclosed.
-- Any model substitutions and unverified selections have been disclosed.
+- Any substitutions and unverified settings for the model, effort or coordination mode have been disclosed.
 
 If any mandatory completion requirement cannot be satisfied, explicitly report the task as partially complete or blocked rather than claiming full completion.
 
@@ -572,7 +575,7 @@ For code implementation and review work, the final response must accurately summ
 
 - Requested changes.
 - Implemented changes.
-- Agent assignments and confirmed model selections, identifying any selections the client did not expose.
+- Agent assignments and confirmed models, effort levels and coordination modes, identifying any settings the client did not expose.
 - Applicable session and agent branch names, assignment mapping, PR links, review and merge status, and outstanding workflow steps.
 - For final PRs, the verified session and target commits, integration result and merge strategy, and any stale evidence or outstanding integration checks.
 - Distinct final PR host state, verification and adversarial acceptance status, eligible formal approvals, merge readiness, and the actual merge result when performed. Sanitize sensitive findings and use restricted references under Section 12.
@@ -584,7 +587,7 @@ For code implementation and review work, the final response must accurately summ
 - Review findings and their resolutions.
 - Applicable asynchronous programming and thread-safety considerations.
 - UI responsiveness verification where applicable.
-- Any model substitutions.
+- Any substitutions for the assigned model, effort or coordination mode.
 - Any exceptions to engineering requirements.
 - Outstanding issues, risks, or limitations.
 
@@ -711,6 +714,10 @@ These naming and traceability rules apply to code implementation PRs. They do no
 - Do not claim the tracking workflow is complete until required remote updates have been verified. Keep technical implementation status distinct from outstanding tracking, publication, review, or integration steps.
 
 ## Revision History
+
+### Version 0.15
+
+- Added engineering coordination, architecture and design, and exceptional problem solving to the assignment purposes in [models.md](models.md). Each specialist uses its own settings.
 
 ### Version 0.14
 

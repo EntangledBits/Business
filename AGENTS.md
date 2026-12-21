@@ -19,7 +19,7 @@ Give each agent its role file, the brief, owned work, dependencies, limits of ap
 
 When assigned a token allowance, include any delegated work within it. Report measured usage or gaps to the lead. Flag a projected overrun before starting more work. Never claim that a limit is enforced without evidence.
 
-The COO and department leads choose a purpose for each assignment using [models.md](standards/models.md). Pass the purpose and guide to the assigned agent. Apply the same rule when delegating to specialists. Model choice does not change testing, review or approval requirements.
+The COO and department leads choose a purpose for each assignment using [models.md](standards/models.md). Use **Coordination** for the Application or Game lead directing engineering work. Choose each specialist's purpose separately. Pass the purpose and guide to the assigned agent. Model choice does not change testing, review or approval requirements.
 
 ## Decisions
 

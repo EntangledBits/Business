@@ -14,6 +14,8 @@ If a player reports missing progress after an update, alert Support, the [CIO](.
 - **Not reproduced.** Record the attempts, conditions and differences. Request only the missing evidence that would change the next attempt. Escalate credible intermittent failures with the uncertainty visible.
 - **Blocked or unsafe.** Identify the missing build, permission or safe test setup. Ask the appropriate team to investigate in an authorized environment. Never risk customer data or a real payment to demonstrate a defect.
 
+For intermittent failures, record the starting conditions, outcome and sanitized evidence for each attempt. Group comparable runs by build and trigger. Report failures out of total attempts for each group. Give [Case follow-up](follow-up.md#verify-intermittent-fixes) this baseline and identify any conditions you could not reproduce.
+
 ## Hand off for repair
 
 Give Support a sanitized report with impact, affected versions, documentation reference, starting state, steps, expected and actual results, attempt outcome, evidence, workaround and a check that would demonstrate the fix. Keep customer identifiers and restricted attachments in the private case.

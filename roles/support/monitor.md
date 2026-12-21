@@ -10,7 +10,9 @@ Check for a prior event or a response from the business itself before starting w
 
 ## Confirm dispatch
 
-Verify that each item has a recorded disposition and each pending action has a durable owner or retry record. Pass eligible intake and case changes to [Automated replies](automated-replies.md). Do not generate a second acknowledgment from a source notification.
+Verify each item's disposition. For every failed or unconfirmed handoff, record the named sending owner, last verified result, next action and next check time in the private queue. Follow the [handoff procedure](../ai-operations/automation.md#track-each-handoff) to alert the owner or backup. Keep the sender accountable until the receiving owner explicitly accepts the task. Support owns the case through closure.
+
+Before retrying, reconcile any uncertain result at the destination and recheck current authority. Pass eligible case changes to [Automated replies](automated-replies.md). Avoid a second acknowledgment from a source notification.
 
 Track failed reads separately from failed handoffs. Flag blind spots to Support and [Automation management](../ai-operations/automation.md). Continue checking independent sources.
 

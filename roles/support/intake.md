@@ -12,7 +12,7 @@ Record impact, affected scope, urgency, workaround and uncertainty. Use the busi
 
 ## Dispatch rules
 
-Apply the source's authorized actions. Keep a named Support owner and record acceptance by the receiving team. When direct dispatch is unavailable, use the approved private queue or alert the lead about the undelivered handoff.
+Apply the source's authorized actions. Keep a named Support owner and record acceptance by the receiving team. For a failed handoff, [retain the sending owner](../ai-operations/automation.md#track-each-handoff), record the next action and check time privately, and alert the lead if the route is unavailable.
 
 | Signal | First action | Who takes the next step |
 | --- | --- | --- |

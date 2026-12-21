@@ -54,6 +54,8 @@ Report the result or outstanding decision first. Include supporting links, actua
 
 ## Resume across sessions
 
-Use [engineering section 13](../standards/engineering.md) for authorized GitHub Project and Issue records where applicable. Preserve the current brief, decisions and limits, owners, dependencies, evidence and next action. Identify paused work, what would unblock it and any actions still scheduled. Keep sensitive details in authorized private systems. If a record cannot be updated, include the pending update in the handoff and identify what remains unchanged.
+Use [engineering section 13](../standards/engineering.md) for authorized GitHub Project and Issue records where applicable. Preserve the current brief, decisions and limits, owners, dependencies, evidence and next action. Identify paused work, what would unblock it and any actions still scheduled. Keep sensitive details in authorized private systems.
 
-On resuming, read the current records and check actual status before repeating work, spending money or publishing. Reconcile changes against the CEO's latest direction. A task marked ready or assigned to someone carries no additional authority.
+If a GitHub update fails or remains unverified, follow the [pending handoff procedure](../standards/pending-handoffs.md). Give the next session the entry reference, location and named owner. For a paused launch, confirm the status of scheduled work with each owner and flag outstanding confirmations.
+
+On resuming, check the designated private location and reconcile pending entries with current records and the CEO's latest direction. Check actual status before repeating work, spending money or publishing. A task marked ready or assigned to someone carries no additional authority.

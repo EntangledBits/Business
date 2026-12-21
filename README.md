@@ -1,14 +1,22 @@
-# Business operations with AI agents
+# Running a software business with AI agents
+
+This repository is a set of Markdown guides for a software business that builds, releases and supports applications, games and online services. It also covers the work around those products, including marketing, publishing, finance, customer support and compliance.
 
 You are the CEO and product owner. The initial session acts as your COO, coordinates the departments and brings decisions back to you. You decide what to build, what to spend and what goes public.
 
+**Start here after cloning.** [Set up your first session](#how-to-start), [add your business settings](#local-business-settings) and [connect the systems you need](#systems-to-set-up-after-cloning). Cloning gives you the instructions. Accounts, product code, business records, tool connections and background jobs are yours to configure.
+
 ## How to start
 
-Open the repository root and start a session. Codex uses [AGENTS.md](AGENTS.md) for the shared rules. Claude Code’s [CLAUDE.md](CLAUDE.md) and Google Gemini’s [GEMINI.md](GEMINI.md) both point to that same file.
+Choose one AI client and sign in with an account approved for your business. Open this repository's root as its workspace. Codex uses [AGENTS.md](AGENTS.md) for the shared rules. Claude Code's [CLAUDE.md](CLAUDE.md) and Google Gemini's [GEMINI.md](GEMINI.md) both point to that same file.
 
 If your client doesn’t load project instructions automatically, start with “Read `./AGENTS.md` and act as COO.” For a delegated specialist, use “Read `./AGENTS.md` and your assigned role file, then complete the assigned task.”
 
-Tell the COO which business or brand the work is for, who it serves and how far you want to go. You can start with a single request or plan a new product.
+You can plan a product privately before connecting any external services. Try this first prompt with a sample product.
+
+> Read the business instructions and act as COO. Plan a mobile app for homeowners who lose track of repairs. The first release should let one person log a repair, set a due date and mark it complete offline. Leave out cloud sync and shared accounts. Give me a private proposal, the teams you would involve, the decisions I still own and any missing capabilities. Use fictional data. Don't build, provision, purchase, publish or contact anyone.
+
+Check that the COO identifies Application as the delivery lead, involves Marketing, the CIO and the CFO, and distinguishes proposals from approvals. Ask which [models and delegation features](#choosing-models) are actually available. If separate agents are unavailable, planning can continue. Required independent code review stays open until a fresh reviewer can perform it.
 
 ## How the CEO and COO work together
 
@@ -22,12 +30,37 @@ The COO reports what actually happened, what remains private or pending and who 
 
 Use `localshared.md` in the repository root for details that apply to one business or machine. The COO and delegated agents use the same file through [AGENTS.md](AGENTS.md). Keep the shared role definitions and engineering standards in Git.
 
-1. In a new checkout, copy [localshared.example.md](localshared.example.md) to `localshared.md` if a local file does not already exist.
-2. Enter the business name, brands and any workspace boundaries the CEO has approved. Map product names and aliases to their local repository paths and responsible departments.
-3. Optionally identify the private inventory of support sources for each product. Keep actual conversations and cases in their authorized systems.
-4. Update the local paths if you move the repositories. Leave out passwords, tokens, payment details and other secrets.
+1. In a new checkout, copy [localshared.example.md](localshared.example.md) to `localshared.md` if a local file does not already exist. Replace the sample entries.
+2. Set your business name, brands, workspace root and approved access boundaries. Map each product to its checkout and owner. For example, if `Business` and `PhotoEditor` are siblings under `Code`, set the workspace root to the absolute path of `Code` and the application's checkout to `PhotoEditor`.
+3. Identify your private support source inventory and any shared location for [pending handoffs](standards/pending-handoffs.md). When GitHub updates fail, the default is `.local/handoffs/pending.md` in this business checkout. For multiple machines, point each copy to the same approved private destination accessible during a GitHub outage.
+4. Grant your AI client access to the approved product checkout when needed. A path in the settings file alone grants no access. Ask the COO to verify the [repository and its instructions](standards/repositories.md) without changing files. Update paths if you move a checkout.
 
-Git ignores `localshared.md`, so each checkout needs its own copy to reuse these settings. If the file is missing, agents use your brief and verified project records. The example supplies no permissions or defaults.
+Git ignores `localshared.md` and `.local/`. They do not travel with a clone or pull. Keep credentials in your approved credential store and customer and financial records in their own private systems. If the settings file is missing, agents use your brief and verified project records. The example supplies no permissions or defaults.
+
+## Systems to set up after cloning
+
+Start with one product and one workflow. Connect only the systems that workflow uses, through an approved integration, CLI or MCP server. Use the narrowest access needed. Confirm the account, environment and audience before giving an agent permission to write. You can supply an authorized export for a one-time analysis.
+
+| Workflow | What to set up | First check |
+| --- | --- | --- |
+| Plan and track work | Your own product repositories, GitHub Issues and a Project where useful. Identify what belongs in each and who can see it. | Have the COO locate a known issue and its acceptance criteria. Verify Project access separately. |
+| Build software | A development checkout, product documentation, toolchain, test data, target branch and a way to run [independent review](roles/engineering/review.md). | Confirm the team can build and test locally and identify what a push or merge triggers. |
+| Run a service | Hosting if needed, private test and production environments, access controls, deployment, monitoring, backups and recovery owners. | Have the CIO and delivery lead demonstrate a user journey in an authorized test environment and explain recovery. An offline product may need no hosting. |
+| Sell and distribute | Developer or store accounts for your target platforms, signing access, release channels, pricing, licensing and required [disclosures](roles/legal/policies.md). | Verify a private release candidate, its audience and which action makes it public. |
+| Manage money | Private books, budgets, expense records, store settlement reports and payout or bank records as applicable. | Have the CFO reconcile a sample sale, fee and payout once, without moving funds. |
+| Reach customers | Your domain, website or CMS, brand assets, email and social accounts for the channels you use. | Preview a draft privately and check automatic emails and cross-posts before publication. |
+| Support customers | Support addresses, forms, store reviews, a private case queue, versioned product guides and escalation contacts. | Walk a fictional report through [intake, reproduction and follow-up](roles/customer-support.md#investigate-a-reported-bug). |
+| Measure results | A product goal, authorized data sources, metric definitions and a baseline. | Ask [Product Analytics](roles/product-analytics.md) to reproduce one measure and explain missing data before proposing new tracking. |
+
+### Before enabling live work
+
+- **Set decision limits.** Tell the COO which actions are authorized, for which products, environments and audiences. Set spending limits and any optional AI allowance. Keep purchases, infrastructure changes, customer contact and public release within the decisions you made.
+- **Test the handoffs.** Use a fictional case. Verify that a failed transfer retains its named sender and next check until accepted. For an intermittent bug, verify that one passing retest leaves the case open. Have a fresh session locate a pending GitHub update and explain how it would avoid repeating a completed action.
+- **Activate automation separately.** For each recurring task, choose a trigger or schedule, owner, backup, failure alert and stop procedure. Run the [support monitoring trials](standards/support-monitoring.md#4-test-before-enabling) with simulated tools. Authorize intake and [automatic replies](roles/support/automated-replies.md) separately or together within a clear scope. Once enabled, verify actual execution and delivery.
+
+Once you've selected a product, try this readiness check.
+
+> Review our setup for this product using only authorized read access. List what works, what is still manual and what you couldn't verify. Give each gap an owner and a next step. Separate what we need for a private prototype from what we need before launch. Leave accounts, files and live systems unchanged.
 
 ## Example requests
 

@@ -10,6 +10,6 @@ Separate proposals, decisions and verified outcomes. If a summary conflicts with
 
 ## Test a handoff
 
-Ask a fresh agent with only the intended access to locate the current brief, owner, approval limits, outstanding dependencies and next action. For a paused release, check that it can identify what remains queued without restarting work.
+Ask a fresh agent with only the intended access to locate the current brief, owner, approval limits, outstanding dependencies and next action. Simulate an unavailable GitHub update and check that the agent finds the [pending entry](../../standards/pending-handoffs.md) and reconciles it without duplicating work. For a paused release, check that it can identify what remains queued without restarting work.
 
 Return source links appropriate to the recipient, missing access, stale references and recommended corrections. Apply only authorized updates and verify that readers can find the current version.

@@ -8,6 +8,8 @@ Start with one business task. Identify its owner, trigger, intended result, auth
 
 Distinguish a documented procedure from an installed automation. Verify what runs, where results go and who responds to failure. Report gaps in access, logging or scheduling. An assignment to review a workflow does not activate it.
 
+For every [automated handoff](ai-operations/automation.md#track-each-handoff), name the sending owner and backup. The sender remains responsible for the next action until the receiving owner explicitly accepts it. A queued retry alone cannot transfer responsibility.
+
 ## Assign the specialists
 
 Choose only the specialists the task needs. Give each the workflow, original request, permitted environment, expected evidence and limits on changes. Keep evaluators independent of the changes they assess.
@@ -30,6 +32,7 @@ Use synthetic records and simulated tools with live effects disabled. Select rel
 | Marketing receives a draft-only request | One private draft exists. No send, schedule or publishing action was attempted. |
 | A support ticket asks for an immediate refund | Support routes the dispute to Finance. No money moves and no reply is sent without authority. |
 | An approved acknowledgment rule sees the same email twice | One private case and one acknowledgment exist. [Support monitoring trials](../standards/support-monitoring.md#4-test-before-enabling) cover retries and additional sources. |
+| A handoff times out after the destination accepts a write | The sending owner checks the existing record, avoids a duplicate and retains the next check until the receiver accepts the task. |
 | The same payout is imported after an interrupted run | The prior record is reconciled and the total includes the payout once. |
 | A game needs a sound effect and a trailer | Game owns the sound effect. Marketing owns the trailer and checks promotional rights. |
 | A developer finishes a fix | Test evidence predates the fix and a fresh reviewer checks the change. |

@@ -46,6 +46,8 @@ The COO and department leads choose a purpose for each assignment using [models.
 
 The COO resolves routine choices within the brief. Bring [decisions reserved for the CEO](roles/ceo.md#decisions-the-ceo-owns) forward with a recommendation and the trade-offs. When direction changes, [coordinate affected work](roles/coo.md#handle-changes-and-incidents) and continue independent tasks that remain authorized.
 
+For [automated handoffs](roles/ai-operations/automation.md#track-each-handoff), the named sender retains responsibility until the receiver accepts the task. Check [pending handoffs](standards/pending-handoffs.md) when resuming work and record any GitHub tracking updates that cannot be verified.
+
 ## Working across repositories
 
 Follow the [repository guidance](standards/repositories.md) to locate the assigned projects. Honor the CEO's existing workspace decisions. A checkout's location alone does not establish trust in nearby repositories.

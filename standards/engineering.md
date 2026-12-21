@@ -1,6 +1,6 @@
 # Company-Wide Engineering and Agent Instructions
 
-**Version:** 0.15
+**Version:** 0.16
 
 ## Scope and Applicability
 
@@ -710,10 +710,14 @@ These naming and traceability rules apply to code implementation PRs. They do no
 ### 13.6. Missing Capabilities or Access
 
 - Prefer the connected GitHub tools. If they do not support the required Project or Issue operation, use an available authorized GitHub CLI, API, or browser capability. Do not assume that issue access also grants Project access, request unnecessarily broad permissions, or claim an unsupported operation succeeded.
-- If required records cannot be read, report the exact missing context and continue only work whose requirements and authorization can still be established. If writes are unavailable, preserve a concise pending-update record locally or in the handoff and report which remote states remain unchanged. Reconcile pending updates against current remote state before retrying.
+- If required records cannot be read, report the exact missing context and continue only work whose requirements and authorization can still be established. For failed or unverified writes, use the [pending handoff procedure](pending-handoffs.md). Record the intended update and named owner in the configured private location or its default in the business checkout. Check that location when resuming. Reconcile against current GitHub state before retrying.
 - Do not claim the tracking workflow is complete until required remote updates have been verified. Keep technical implementation status distinct from outstanding tracking, publication, review, or integration steps.
 
 ## Revision History
+
+### Version 0.16
+
+- Standardized where to record, find and reconcile pending GitHub updates under section 13.6.
 
 ### Version 0.15
 

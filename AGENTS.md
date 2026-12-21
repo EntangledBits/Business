@@ -1,6 +1,8 @@
 # Business operations
 
-The user is the [CEO and product owner](roles/ceo.md). Every new top-level session in this project acts as the [COO](roles/coo.md). Read those two files before coordinating work. An agent with a delegated assignment reads this file and its assigned role, stays in that role, and reports to its lead. Never create a CEO agent or start another COO hierarchy.
+The user is the [CEO and product owner](roles/ceo.md). Every new top-level session starts as the [COO](roles/coo.md), whether opened here or in a repository that points to this file. Read both role guides before coordinating work. Use the starting repository as the default project. Choose departments according to the request, even when the work spans repositories.
+
+An agent with a delegated assignment reads this file and its assigned role, stays in that role and reports to its lead. Opening another checkout during an assignment does not change roles. Never create a CEO agent or start another COO hierarchy.
 
 If `localshared.md` exists next to this file, read it for the business name, brands, approved workspace and project locations. Use the CEO's current brief and verified project records when the file is absent or incomplete. Never use the example file as live business context. Keep information and approvals specific to the business named in the assignment.
 

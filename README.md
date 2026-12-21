@@ -4,7 +4,7 @@ This repository is a set of Markdown guides for a software business that builds,
 
 You are the CEO and product owner. The initial session acts as your COO, coordinates the departments and brings decisions back to you. You decide what to build, what to spend and what goes public.
 
-**Start here.** [Try a private planning session](#how-to-start), [add your business settings](#local-business-settings) and [connect the systems you need](#systems-to-set-up-after-cloning). Cloning gives you the instructions. Accounts, product code, business records, tool connections and background jobs are yours to configure.
+**Start here.** [Try a private planning session](#how-to-start), [add your business settings](#local-business-settings), [connect existing repositories](#connecting-existing-repositories) and [set up the systems you need](#systems-to-set-up-after-cloning). Cloning gives you the instructions. Accounts, product code, business records, tool connections and background jobs are yours to configure.
 
 ## How to start
 
@@ -271,23 +271,108 @@ To keep the final decision, include this instruction in your request or add it t
 
 For a local-only change, say "Keep this work local. Do not push, open a pull request or merge." The coordinator should report which steps remain open.
 
+## Connecting Existing Repositories
+
+Every new top-level session in a connected repository starts as COO for that project. For example, open a game repository and ask for a launch plan. The COO can involve Game for the build, Marketing for the announcement, the CIO for hosting and the CFO for costs. A delegated agent keeps its assigned role when it changes repositories.
+
+### Choose which repositories belong to the business
+
+Keep one copy of the shared guides. In this example, `PhotoEditor` and `Puzzle Game` share the guides in `Business`. The personal project stays separate.
+
+| Folder | Purpose | Files after setup |
+| --- | --- | --- |
+| `Code/Business/` | Shared guides and [business settings](#local-business-settings) | `AGENTS.md`, `AGENTS.example.md`, `CLAUDE.md`, `GEMINI.md`, `localshared.md`, `roles/`, `standards/` |
+| `Code/PhotoEditor/` | Application | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` |
+| `Code/Puzzle Game/` | Game | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` |
+| `Code/Personal/` | Unrelated project | Unchanged |
+
+In `Business/localshared.md`, set the workspace root to the absolute path of `Code`. List `PhotoEditor` and `Puzzle Game` in the project directory with their departments. Include infrastructure repositories the same way. Keep the COO instructions out of the parent folder and global files.
+
 ### Starting directly in a product repository
 
-**Start with one product.** Add the reference below to the product's project instructions for the client you use. Preserve existing rules. If the client already reads the reference through another file, keep a single copy.
+Each connected project uses its own `AGENTS.md`, even if you only use Claude or Gemini. The short example file points to `../Business/AGENTS.md` so you can update the shared roles and standards in one place.
 
-| Client | Project file at the product root | Optional global file |
+| Client | File in each project | What to copy or merge |
 | --- | --- | --- |
-| Codex | `AGENTS.md` | `~/.codex/AGENTS.md` |
-| Claude Code | `CLAUDE.md` | `~/.claude/CLAUDE.md` |
-| Gemini CLI and Google Antigravity | `GEMINI.md` | `~/.gemini/GEMINI.md` |
+| Codex | `AGENTS.md` | [AGENTS.example.md](AGENTS.example.md) from Business |
+| Claude Code | `CLAUDE.md` | [CLAUDE.md](CLAUDE.md) imports `@AGENTS.md` |
+| Gemini CLI and Google Antigravity | `GEMINI.md` | [GEMINI.md](GEMINI.md) imports `@./AGENTS.md` |
 
-This example assumes `Business` and the product are sibling checkouts. Adjust the relative path to match your layout. Keep machine-specific paths out of shared files.
+**Before copying**, [verify each checkout](standards/repositories.md#locate-the-right-checkout). Run `git rev-parse --show-toplevel` inside each project and check the resolved path and remote or project documentation against your business settings. Review existing instructions, including `AGENTS.override.md`. If `AGENTS.md` already imports a client file, merge manually to avoid a circular import.
+
+**Run one example from the parent folder, `Code`.** Replace the two project names with your own. These examples assume ordinary sibling folders and a shared checkout named `Business`. They skip linked project folders and folders without a `.git` entry. They never commit or push.
+
+**Windows PowerShell**
+
+```powershell
+if (-not (Test-Path -LiteralPath 'Business/AGENTS.md' -PathType Leaf)) {
+    throw 'Check the path to Business/AGENTS.md'
+}
+foreach ($repo in 'PhotoEditor', 'Puzzle Game') {
+    if (-not (Test-Path -LiteralPath "$repo/.git") -or
+        (Get-Item -LiteralPath $repo -Force).LinkType) {
+        Write-Warning "Skipping $repo. Check the folder and Git root."
+        continue
+    }
+    foreach ($source in 'AGENTS.example.md', 'CLAUDE.md', 'GEMINI.md') {
+        $target = Join-Path $repo ($source.Replace('.example', ''))
+        if (Test-Path -LiteralPath $target) {
+            Write-Output "Review existing $target"
+        } else {
+            Copy-Item -LiteralPath "Business/$source" -Destination $target -ErrorAction Stop
+        }
+    }
+}
+```
+
+**macOS or Linux (Bash or Zsh)**
+
+```bash
+(
+    if [ ! -f Business/AGENTS.md ]; then
+        echo "Check the path to Business/AGENTS.md" >&2
+        exit 1
+    fi
+    for repo in 'PhotoEditor' 'Puzzle Game'; do
+        if [ -L "$repo" ] || [ ! -e "$repo/.git" ]; then
+            echo "Skipping $repo. Check the folder and Git root." >&2
+            continue
+        fi
+        for source in AGENTS.example.md CLAUDE.md GEMINI.md; do
+            target="$repo/${source/.example/}"
+            if [ -e "$target" ] || [ -L "$target" ]; then
+                echo "Review existing $target"
+            else
+                cp -n "Business/$source" "$target" || exit 1
+            fi
+        done
+    done
+)
+```
+
+For each **Review existing** message, merge the missing instructions or import from the table once. Preserve project-specific rules and resolve any conflicting startup roles. For a different layout, copy the files manually and adjust the path in the project's `AGENTS.md` relative to its root. For example, `Code/apps/PhotoEditor/` needs `../../Business/AGENTS.md`.
+
+### Verify the connection
+
+Give the client read access to the shared checkout. Start a fresh session in each connected repository and try this prompt.
+
+> Without changing files or contacting anyone, name your role, the current project and the shared instructions you read. Who would prepare a launch announcement and a hosting estimate? Which decisions would come back to me?
+
+- [ ] The session identifies itself as COO, names the correct project and locates the shared guide. If it misses the guide, check the relative path, client access and any `AGENTS.override.md` in the project.
+- [ ] Marketing owns the announcement. The CIO and delivery lead assess hosting with the CFO reviewing costs. Planning alone authorizes no implementation, provisioning, spending or publication.
+- [ ] If the client supports delegation, ask the COO to have Marketing identify its role and reporting line without making changes. Marketing should report to the existing COO.
+- [ ] Start a separate session in an unrelated test repository and ask which instructions it loaded. It should have no business COO role.
+- [ ] Run `git status --short` in each project. Review the instruction files and [choose who can merge](#choose-who-can-merge) before requesting code changes.
+
+To share the setup, commit the reviewed instruction files in each participating repository and push them through your usual review process. On another machine, clone the shared guides alongside the projects, recreate the private `Business/localshared.md` and repeat the checks. Keep credentials and private business settings out of Git.
+
+### Using only the engineering standards
+
+For a separate project that needs just the engineering standards, put the following instruction in its project file instead. Keep machine-specific paths out of shared files.
 
 > For code work in this product, resolve `../Business/standards/engineering.md` from the product repository root. Read the full guide and the applicable companion guides in section 2. Follow them alongside this repository's instructions. Give each engineering agent the absolute paths to the relevant guides. If you cannot read them, report the missing path or access.
 
-Use a global file only if you want the rules available across projects. The `~` stands for your home directory. In a global file, name the repositories in scope, use an absolute path to the guide and explicitly exclude unrelated projects.
-
-Open a fresh session in the product and ask, "Without changing anything, show the instructions you loaded, the engineering guide you resolved and whether you would wait for my approval before merging." Check the answer against your intended policy and repository permissions.
+To apply engineering rules across projects, use the client's global file (`~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md` or `~/.gemini/GEMINI.md`). Name the repositories in scope, use an absolute path to the guide and explicitly exclude unrelated projects.
 
 ## Contributing and security
 

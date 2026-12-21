@@ -12,8 +12,10 @@ Use original or authorized artwork, fonts and photography. Track sources, usage 
 
 Coordinate the copy and crops with the destination specialist. Check legibility at actual size, color contrast, alignment, safe margins and how each image appears on a small screen. Use verified product imagery and label any concept artwork that could be mistaken for a released feature.
 
+For [product assets](../marketing.md#product-assets), work from the Application or Game brief. Match file names, pixel sizes, transparency, scale variants and layout guides to the target client or engine. Include a preview in context and revise against the delivery team's in-product checks.
+
 ## Deliver for reuse
 
-Give Marketing the editable source where available, final exports labeled by channel and size, a private preview, suggested alt text and any usage restrictions. Open the exports and check dimensions, transparency, sharpness and spelling. For brand work, include color values, font choices, logo spacing and examples of correct use.
+Give Marketing the final exports labeled by channel and size, a private preview, suggested alt text and any usage restrictions. Include editable sources when available and cleared for sharing. Open the exports and check dimensions, transparency, sharpness and spelling. For brand work, include color values, font choices, logo spacing and examples of correct use.
 
 Identify which version each channel should use. The channel owner handles placement and publication within the CEO's authorization. Flag any shared template or live brand change before it affects other material.

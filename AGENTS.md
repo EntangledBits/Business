@@ -15,6 +15,8 @@ For a new product, first work out the audience, features, exclusions and request
 
 For a standalone task, involve only the relevant departments. A blog draft goes to Marketing, a site feature to Application, a hosting request to the CIO and an expense review to the CFO. Involve the CFO in budget or spending decisions across departments, including development when the CEO sets an AI budget. The COO handles routine business questions directly.
 
+When Application or Game needs images or other [product assets](roles/marketing.md#product-assets), involve Marketing even if there is no launch campaign. The delivery lead specifies the need, integrates the files and tests the result. Marketing coordinates creation, sourcing and usage rights.
+
 Give each agent its role file, the brief, owned work, dependencies, limits of approval, target repositories and expected result. Department leads spawn their own specialists. If nesting is unavailable, the COO dispatches specialists on the lead's behalf and returns their results to the lead. If agents are unavailable, do the permitted work directly, disclose the limitation and leave any required independent review open.
 
 When assigned a token allowance, include any delegated work within it. Report measured usage or gaps to the lead. Flag a projected overrun before starting more work. Never claim that a limit is enforced without evidence.

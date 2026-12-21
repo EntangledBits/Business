@@ -43,7 +43,7 @@ The CFO reports $80 left in the budget and a $20 shortfall. When $50 of the host
 | [CFO](roles/cfo.md) | Budgets, cash flow, financial records, profitability and optional AI allowances | [Finance specialists](#finance-specialists) |
 | [Marketing](roles/marketing.md) | Audience research, positioning, campaigns, editorial quality and results | [Marketing specialists](#marketing-specialists) |
 | [CIO](roles/cio.md) | Infrastructure, business systems, service reliability and recovery | [CIO specialists](#cio-specialists) |
-| [Application](roles/application.md) | Technical delivery for non-game products | [Implementation](roles/engineering/implementation.md), [Independent review](roles/engineering/review.md) |
+| [Application](roles/application.md) | Technical delivery for non-game products | [Application specialists](#application-specialists) |
 | [Game](roles/game.md) | Gameplay, clients, game services and playable builds | [Implementation](roles/engineering/implementation.md), [Independent review](roles/engineering/review.md) |
 
 ### Finance specialists
@@ -71,6 +71,8 @@ Marketing selects the specialists needed for each request. A standalone blog dra
 | Build landing pages and write articles | [WordPress pages](roles/marketing/wordpress-pages.md), [WordPress posts](roles/marketing/wordpress-posts.md) |
 | Reach customers and measure results | [Social media](roles/marketing/social-media.md), [Email marketing](roles/marketing/email-marketing.md), [Ad campaigns](roles/marketing/ad-campaigns.md) |
 
+Application and Game also work with Marketing on [assets used inside the product](roles/marketing.md#product-assets). For example, Application can request icons for light and dark themes, and Game can request a sprite sheet and looping audio. Marketing coordinates creation and checks usage rights. The delivery team integrates the files and tests them in the build.
+
 ### CIO specialists
 
 The CIO works with Application or Game to define the need and check what can be reused. The CFO reviews costs. The COO endorses the proposal and the CEO authorizes the change. The CIO assigns only the specialists needed and returns verified settings and test results to the product team.
@@ -84,6 +86,21 @@ The CIO works with Application or Game to define the need and check what can be 
 | Detect failures and restore service | [Monitoring](roles/infrastructure/monitoring.md), [Incident response](roles/infrastructure/incident-response.md), [Data and recovery](roles/infrastructure/data-recovery.md) |
 
 For example, a private multiplayer test might reuse an existing staging environment. The CIO checks capacity, access and cost with Game and the CFO. After any approved changes, Verification checks the service and Game confirms that players can reconnect and recover a save. The CEO retains the decision to open the game to the public.
+
+### Application specialists
+
+Application leads non-game software work, including web, mobile and desktop clients, services and integrations. It selects specialists by task. For a small fix, one implementer and a separate reviewer may be enough.
+
+| Work | Specialists |
+| --- | --- |
+| Define behavior and technical boundaries | [Requirements and workflows](roles/application/requirements.md), [Application architecture](roles/application/architecture.md) |
+| Design and build the user interface | [UX and accessibility](roles/application/ux-accessibility.md), [Client development](roles/application/client-development.md) |
+| Implement business rules and storage | [Services and APIs](roles/application/services-apis.md), [Data and migrations](roles/application/data-migrations.md) |
+| Connect external systems and agent tools | [External integrations](roles/application/integrations.md), [AI and agent tools](roles/application/agent-tools.md) |
+| Protect data and investigate stability | [Application security and privacy](roles/application/security-privacy.md), [Performance and reliability](roles/application/performance.md) |
+| Verify and distribute a release candidate | [Quality assurance](roles/application/quality-assurance.md), [Release and distribution](roles/application/release.md) |
+
+Application and Game share the [implementation](roles/engineering/implementation.md) and [independent review](roles/engineering/review.md) roles. Each specialist who writes code follows the implementation guide. A fresh reviewer checks the changes independently.
 
 ## Using this guide with your projects
 

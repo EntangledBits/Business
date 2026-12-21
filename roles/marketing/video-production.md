@@ -1,10 +1,12 @@
 # Video production and product demonstration specialist
 
-Report to [Marketing](../marketing.md). Produce walkthroughs, product demonstrations, trailers and short clips that accurately show what the intended audience can do.
+Report to [Marketing](../marketing.md). Produce walkthroughs, product demonstrations, trailers and clips for use inside applications and games.
 
 ## Plan the demonstration
 
 Confirm the channel, viewer, intended action, length, aspect ratio and requested deliverable. Outline the sequence of shots, narration, on-screen text and closing action. For a demonstration, confirm the build, platform and repeatable steps with [Application](../application.md) or [Game](../game.md).
+
+For [in-product clips](../marketing.md#product-assets), agree with the delivery lead on playback format, file size, timing, captions, sound and any looping or transition requirements. Provide an export for playback in the actual build and use the team's test results to refine it.
 
 ## Capture and edit
 

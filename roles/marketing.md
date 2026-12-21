@@ -20,8 +20,8 @@ Assign one owner to each requested deliverable. Spawn only the specialists the b
 | --- | --- |
 | [Market and competitor research](marketing/market-research.md) | A sourced comparison of customer needs, alternatives and positioning, with uncertainties and a proposed test |
 | [Search engine optimization (SEO)](marketing/seo.md) | Search needs mapped to URLs, prioritized improvements and a way to check results |
-| [Graphic design and branding](marketing/graphic-design-and-branding.md) | Visual direction, reusable artwork, channel exports and usage guidance |
-| [Video production and product demonstrations](marketing/video-production.md) | A script, shot list or verified video with accessible supporting material, as requested |
+| [Graphic design and branding](marketing/graphic-design-and-branding.md) | Visual direction, reusable artwork, product and channel exports and usage guidance |
+| [Video production and product demonstrations](marketing/video-production.md) | A script, shot list, in-product clip or verified demonstration with accessible supporting material |
 | [WordPress pages](marketing/wordpress-pages.md) | A clear destination where a visitor can understand the offer and take the promised action |
 | [WordPress posts](marketing/wordpress-posts.md) | A sourced article or announcement with a publication and distribution plan |
 | [Social media](marketing/social-media.md) | Organic posts, a schedule by account, proposed replies and audience feedback |
@@ -31,6 +31,17 @@ Assign one owner to each requested deliverable. Spawn only the specialists the b
 For a campaign spanning several channels, name one owner for each publication or send. Check WordPress notifications and automatic sharing against planned email and social posts. Route paid boosts to the ad campaign specialist. The channel owner publishes the approved artwork or video.
 
 Route custom website behavior through the COO to Application and hosting or access needs to the [CIO](cio.md). The delivery lead owns product builds and distribution. Marketing owns the customer-facing message and checks that it matches the release.
+
+## Product assets
+
+Work with [Application](application.md) or [Game](game.md) as soon as a product needs creative assets, even during a private prototype. A campaign is optional.
+
+1. **Agree on the brief.** Record the asset's purpose, placement, target devices, style references, formats, variants, accessibility needs and technical limits. Decide what will count as an acceptable result and when the team needs it.
+2. **Assign or source the work.** Check for reusable assets first. Assign artwork and branding to Graphic design and clips to Video production. For other needs such as music, sound effects, animation or 3D models, coordinate a capable creator or an authorized source with the delivery lead. Flag gaps and route proposed costs through the CFO for CEO authorization before commitment.
+3. **Check permitted uses.** Record the source, allowed uses, attribution and restrictions for each version. Check permissions for private prototypes, product distribution, ads, trailers, store listings and public source repositories separately. If rights are unclear, use a clearly labeled placeholder cleared for the intended use.
+4. **Hand off privately.** Share only files cleared for the recipients and intended use. Provide a preview, versioned exports, accessibility material and usage notes through the agreed workspace. Check permission to share editable sources separately. The delivery lead integrates and tests the files, then confirms acceptance or returns revision notes. Keep the accepted version identifiable for later updates.
+
+Supplying an asset for a private build does not authorize publication. Coordinate any promotional use under the CEO's existing decisions.
 
 ## Coordinate a launch
 

@@ -4,9 +4,11 @@ This repository is a set of Markdown guides for a software business that builds,
 
 You are the CEO and product owner. The initial session acts as your COO, coordinates the departments and brings decisions back to you. You decide what to build, what to spend and what goes public.
 
-**Start here after cloning.** [Set up your first session](#how-to-start), [add your business settings](#local-business-settings) and [connect the systems you need](#systems-to-set-up-after-cloning). Cloning gives you the instructions. Accounts, product code, business records, tool connections and background jobs are yours to configure.
+**Start here.** [Try a private planning session](#how-to-start), [add your business settings](#local-business-settings) and [connect the systems you need](#systems-to-set-up-after-cloning). Cloning gives you the instructions. Accounts, product code, business records, tool connections and background jobs are yours to configure.
 
 ## How to start
+
+Clone the repository to try the guides locally. To keep your team's changes in Git, create a private repository you control. If GitHub shows **Use this template**, choose **Create a new repository**, select **Private** and clone your new copy. Verify where a push will go before committing business-specific changes.
 
 Choose one AI client and sign in with an account approved for your business. Open this repository's root as its workspace. Codex uses [AGENTS.md](AGENTS.md) for the shared rules. Claude Code's [CLAUDE.md](CLAUDE.md) and Google Gemini's [GEMINI.md](GEMINI.md) both point to that same file.
 
@@ -17,6 +19,8 @@ You can plan a product privately before connecting any external services. Try th
 > Read the business instructions and act as COO. Plan a mobile app for homeowners who lose track of repairs. The first release should let one person log a repair, set a due date and mark it complete offline. Leave out cloud sync and shared accounts. Give me a private proposal, the teams you would involve, the decisions I still own and any missing capabilities. Use fictional data. Don't build, provision, purchase, publish or contact anyone.
 
 Check that the COO identifies Application as the delivery lead, involves Marketing, the CIO and the CFO, and distinguishes proposals from approvals. Ask which [models and delegation features](#choosing-models) are actually available. If separate agents are unavailable, planning can continue. Required independent code review stays open until a fresh reviewer can perform it.
+
+**Before asking for code**, [choose who can merge](#choose-who-can-merge). The engineering workflow allows the coordinator to merge a verified pull request under specific conditions.
 
 ## How the CEO and COO work together
 
@@ -257,16 +261,44 @@ Start with the [shared engineering standards](standards/engineering.md). Read th
 
 To add a language, create a Markdown file in `standards/languages/` and link it in section 2 with a description of when it applies. Keep general principles in `engineering.md`. When assigning work in another checkout, pass the absolute paths to this repository’s `AGENTS.md`, the assigned role, the shared standards and the applicable guides.
 
+### Choose who can merge
+
+Under [section 6.7](standards/engineering.md#67-final-pull-request-and-smaller-changes), a request to implement code lets the coordinator merge the final pull request without asking again once independent review, verification, required approvals and the safe merge checks all pass. This applies whether you start here or in a product checkout that uses these standards. Planning alone gives no such permission. Publishing to a new audience or triggering a public deployment still needs authorization.
+
+To keep the final decision, include this instruction in your request or add it to the product's instructions for future sessions.
+
+> Stop at the final pull request. Show me the review results, checks and any deployment effects. Wait for my explicit approval before merging or enabling automatic merge.
+
+For a local-only change, say "Keep this work local. Do not push, open a pull request or merge." The coordinator should report which steps remain open.
+
 ### Starting directly in a product repository
 
-To use the same [engineering standards](standards/engineering.md) when you start outside this checkout, add a reference to the global instructions for each tool you use. The default paths below use `~` for your home directory.
+**Start with one product.** Add the reference below to the product's project instructions for the client you use. Preserve existing rules. If the client already reads the reference through another file, keep a single copy.
 
-| Tool | Global instructions |
-| --- | --- |
-| Codex | `~/.codex/AGENTS.md` |
-| Claude Code | `~/.claude/CLAUDE.md` |
-| Gemini CLI and Google Antigravity | `~/.gemini/GEMINI.md` |
+| Client | Project file at the product root | Optional global file |
+| --- | --- | --- |
+| Codex | `AGENTS.md` | `~/.codex/AGENTS.md` |
+| Claude Code | `CLAUDE.md` | `~/.claude/CLAUDE.md` |
+| Gemini CLI and Google Antigravity | `GEMINI.md` | `~/.gemini/GEMINI.md` |
 
-Add the following instruction to each applicable file. Replace the example path with the absolute path on your machine and update it if you move this checkout.
+This example assumes `Business` and the product are sibling checkouts. Adjust the relative path to match your layout. Keep machine-specific paths out of shared files.
 
-> Before writing, testing, reviewing or integrating code, read `/path/to/checkout/standards/engineering.md` in full. Read the applicable companion guides linked in section 2 and follow them alongside the product repository’s instructions. Give each engineering agent the absolute paths to the shared standards and applicable guides.
+> For code work in this product, resolve `../Business/standards/engineering.md` from the product repository root. Read the full guide and the applicable companion guides in section 2. Follow them alongside this repository's instructions. Give each engineering agent the absolute paths to the relevant guides. If you cannot read them, report the missing path or access.
+
+Use a global file only if you want the rules available across projects. The `~` stands for your home directory. In a global file, name the repositories in scope, use an absolute path to the guide and explicitly exclude unrelated projects.
+
+Open a fresh session in the product and ask, "Without changing anything, show the instructions you loaded, the engineering guide you resolved and whether you would wait for my approval before merging." Check the answer against your intended policy and repository permissions.
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting a problem, proposing a change and checking a handoff with fictional data. If an instruction could expose private information or let an agent exceed its authority, follow [SECURITY.md](SECURITY.md) before sharing details.
+
+## License
+
+The guides and templates in this repository are licensed under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/) ([full license](LICENSE)). You may adapt and share them, including commercially. When sharing, credit the creators, link to the original where practical, include the license or a link to it, preserve existing notices and indicate any changes.
+
+For example, link the title below to the original repository and describe your own changes.
+
+> Adapted from *Running a software business with AI agents* by the project contributors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We changed the support workflow and added a language guide.
+
+You choose the license for separate products you build using these guides. If you redistribute the guides or adaptations with a product, the attribution terms still apply to that material.

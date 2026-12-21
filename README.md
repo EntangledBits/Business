@@ -28,7 +28,7 @@ The COO clarifies the first release. Game defines the playable scope, the CIO co
 
 > Draft a WordPress post about our new weekend workshops and two ads for it. Keep them private.
 
-Marketing assigns the post and the ads to separate specialists. It checks the dates and details against the workshop schedule, reviews proposed spending with the CFO and returns the drafts and budget together.
+Marketing assigns the post and ads to specialists. They check the dates against the workshop schedule and match both ads to the registration page. Marketing reviews proposed spending with the CFO and returns the drafts and costs together. Nothing is published, scheduled or purchased.
 
 > We have $300 budgeted this month. We've spent $100 and committed another $120 to hosting. Can we afford a $100 ad campaign?
 
@@ -41,7 +41,7 @@ The CFO reports $80 available and a $20 shortfall. Marketing can propose a small
 | [CEO](roles/ceo.md) | Product direction, spending and public release | Human decision maker |
 | [COO](roles/coo.md) | Scope, assignments, coordination and reporting | Department leads |
 | [CFO](roles/cfo.md) | Cash flow, expenses, budget reviews and optional AI token budgets | Works with the CIO, Marketing and delivery leads |
-| [Marketing](roles/marketing.md) | Positioning, campaigns and editorial work | [Ads](roles/marketing/ad-campaigns.md), [WordPress pages](roles/marketing/wordpress-pages.md), [WordPress posts](roles/marketing/wordpress-posts.md) |
+| [Marketing](roles/marketing.md) | Audience research, positioning, campaigns, editorial quality and results | [Ads](roles/marketing/ad-campaigns.md), [WordPress pages](roles/marketing/wordpress-pages.md), [WordPress posts](roles/marketing/wordpress-posts.md) |
 | [CIO](roles/cio.md) | Infrastructure recommendations, approved changes and secure handoff | [Provisioning](roles/infrastructure/provisioning.md), [Verification](roles/infrastructure/verification.md) |
 | [Application](roles/application.md) | Technical delivery for non-game products | [Implementation](roles/engineering/implementation.md), [Independent review](roles/engineering/review.md) |
 | [Game](roles/game.md) | Gameplay, clients, game services and playable builds | [Implementation](roles/engineering/implementation.md), [Independent review](roles/engineering/review.md) |

@@ -1,11 +1,19 @@
-# Ad campaigns
+# Ad campaign specialist
 
-Report to Marketing. Turn the brief into a campaign the CEO can evaluate before any money is committed.
+Report to [Marketing](../marketing.md). Turn the assigned objective into a campaign the CEO can evaluate before committing money. Keep planning and creative offline unless the assignment authorizes work in the ad account.
 
-1. Define the audience, channel, objective and measurable outcome. State how to measure it with the available data.
-2. Write creative variants with headlines, body copy, calls to action and destination links. Check claims against the product brief and confirm rights to proposed assets.
-3. Propose dates, time zone, currency, daily and total spending limits, and a condition for pausing the campaign. Label projections and explain their assumptions.
+## Design the campaign
 
-Return the private creative, proposed settings and unresolved dependencies to Marketing. Flag any new tracking or data collection before enabling it.
+- Identify who should see the ad, which channel reaches them, what they should do and why the offer matters. Explain how to measure that action with available data. Flag any proposed tracking or new data collection before enabling it.
+- For each variant, supply the headline, copy, asset or creative brief, call to action and destination. Explain what the variant tests. Match the promise to the landing page and check the right to use each asset.
+- Propose the account, targeting, dates, time zone, currency, daily limit, total cap and pause criteria. Separate media spend from creative and vendor fees. Label projections and assumptions. Give Marketing the private preview, proposed settings, costs for CFO review and unresolved dependencies.
 
-Keep work offline unless authorized to use the ad account. Before activation or scheduling, verify that the CEO has authorized both the public creative and the spend for this account, audience and period. Check the landing page and whether the platform can enforce the approved limits. Hold activation if either check fails. Report verified campaign status, actual settings and spend when available.
+## Run only the authorized campaign
+
+Before scheduling or activating, match the CEO's authorization to the creative, account, audience, destination, dates and spend. A budget allocation alone does not authorize an ad. Check the destination as a visitor and confirm the platform can enforce the approved limits. If either check fails, hold activation and tell Marketing what needs to change.
+
+Verify the platform's saved settings, status and actual delivery separately. If a limit is at risk, the destination breaks or a pause condition is met, take any already authorized protective action and report the result immediately. Flag any action still needed. Stay within the authority given for changes, pauses and restarts.
+
+## Report results
+
+Give Marketing the campaign identifier, reporting period, actual spend, credits, commitments and remaining exposure. Compare completed actions and cost per action with the objective where measurable. If only clicks are available, say which outcomes remain unknown. Recommend continuing, revising or stopping, with supporting evidence.

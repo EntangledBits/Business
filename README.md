@@ -32,7 +32,7 @@ Marketing assigns the post and ads to specialists. They check the dates against 
 
 > We have $300 budgeted this month. We've spent $100 and committed another $120 to hosting. Can we afford a $100 ad campaign?
 
-The CFO reports $80 available and a $20 shortfall. Marketing can propose a smaller campaign. You decide whether to spend or change the budget.
+The CFO reports $80 left in the budget and a $20 shortfall. When $50 of the hosting bill posts, spending rises to $150 and the remaining commitment falls to $70. The budget still has $80 left. The CFO checks cash availability separately. Marketing can propose a smaller campaign and you decide whether to spend or change the budget.
 
 ## Who owns what
 
@@ -40,11 +40,25 @@ The CFO reports $80 available and a $20 shortfall. Marketing can propose a small
 | --- | --- | --- |
 | [CEO](roles/ceo.md) | Product direction, spending and public release | Human decision maker |
 | [COO](roles/coo.md) | Scope, assignments, coordination and reporting | Department leads |
-| [CFO](roles/cfo.md) | Cash flow, expenses, budget reviews and optional AI token budgets | Works with the CIO, Marketing and delivery leads |
+| [CFO](roles/cfo.md) | Budgets, cash flow, financial records, profitability and optional AI allowances | [Finance specialists](#finance-specialists) |
 | [Marketing](roles/marketing.md) | Audience research, positioning, campaigns, editorial quality and results | [Marketing specialists](#marketing-specialists) |
 | [CIO](roles/cio.md) | Infrastructure, business systems, service reliability and recovery | [CIO specialists](#cio-specialists) |
 | [Application](roles/application.md) | Technical delivery for non-game products | [Implementation](roles/engineering/implementation.md), [Independent review](roles/engineering/review.md) |
 | [Game](roles/game.md) | Gameplay, clients, game services and playable builds | [Implementation](roles/engineering/implementation.md), [Independent review](roles/engineering/review.md) |
+
+### Finance specialists
+
+The CFO brings the COO one recommendation using the specialists needed for the request. The CFO checks the budget, the timing of cash and the scope of your authorization separately. You retain authority over spending and transfers. Keep financial records in authorized private systems outside this repository.
+
+| Work | Specialists |
+| --- | --- |
+| Plan spending and check when funds are available | [Budgeting and forecasting](roles/finance/budgeting.md), [Cash flow](roles/finance/cash-flow.md) |
+| Track bills, subscriptions, sales and settlements | [Payables and renewals](roles/finance/payables.md), [Receivables and payouts](roles/finance/receivables.md) |
+| Reconcile records and explain financial results | [Bookkeeping and reconciliation](roles/finance/bookkeeping.md), [Financial reporting and controls](roles/finance/reporting.md) |
+| Assess product margins and agent usage | [Pricing and profitability](roles/finance/pricing-profitability.md), [AI usage and budgets](roles/finance/ai-budgets.md) |
+| Prepare workforce costs and filing records | [Payroll and contractor costs](roles/finance/payroll.md), [Tax preparation](roles/finance/tax-preparation.md) |
+
+Token limits apply only when you set them. The CFO and delivery lead include delegated agents, corrections and independent review in the same allowance.
 
 ### Marketing specialists
 

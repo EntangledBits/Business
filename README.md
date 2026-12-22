@@ -74,7 +74,7 @@ The COO clarifies the first release. Game defines the playable scope, the CIO co
 
 > Draft a WordPress post about our new weekend workshops and two ads for it. Keep them private.
 
-Marketing assigns the post and ads to specialists. They check the dates against the workshop schedule and match both ads to the registration page. Marketing reviews proposed spending with the CFO and returns the drafts and costs together. Nothing is published, scheduled or purchased.
+Marketing assigns the post and ads to specialists. They check the dates against the workshop schedule and match both ads to the registration page. The [post specialist](roles/marketing/wordpress-posts.md#illustrate-every-post) includes a workshop photo cleared for use and checks how it appears in the private preview. Marketing reviews proposed spending with the CFO and returns the drafts and costs together. Nothing is published, scheduled or purchased.
 
 > We have $300 budgeted this month. We've spent $100 and committed another $120 to hosting. Can we afford a $100 ad campaign?
 

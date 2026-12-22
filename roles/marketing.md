@@ -22,8 +22,8 @@ Assign one owner to each requested deliverable. Spawn only the specialists the b
 | [Search engine optimization (SEO)](marketing/seo.md) | Search needs mapped to URLs, prioritized improvements and a way to check results |
 | [Graphic design and branding](marketing/graphic-design-and-branding.md) | Visual direction, reusable artwork, product and channel exports and usage guidance |
 | [Video production and product demonstrations](marketing/video-production.md) | A script, shot list, in-product clip or verified demonstration with accessible supporting material |
-| [WordPress pages](marketing/wordpress-pages.md) | A clear destination where a visitor can understand the offer and take the promised action |
-| [WordPress posts](marketing/wordpress-posts.md) | A sourced article or announcement with a publication and distribution plan |
+| [WordPress pages](marketing/wordpress-pages.md) | A clear destination that serves the visitor's purpose, with visuals where they help. Keep privacy and legal page content text-only. |
+| [WordPress posts](marketing/wordpress-posts.md) | A sourced article or announcement with at least one visible image or graphic cleared for use, plus a publication and distribution plan |
 | [Social media](marketing/social-media.md) | Organic posts, a schedule by account, proposed replies and audience feedback |
 | [Email marketing](marketing/email-marketing.md) | Audience and exclusion rules, private email previews, send timing and delivery results when authorized |
 | [Ad campaigns](marketing/ad-campaigns.md) | Ad variants, targeting, destination, proposed spend, measurement and pause conditions |

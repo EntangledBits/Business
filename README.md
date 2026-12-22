@@ -257,9 +257,14 @@ To change a model, effort level, coordination mode or fallback, edit only that g
 
 ### Engineering standards
 
-Start with the [shared engineering standards](standards/engineering.md). Read the applicable companion guides listed in section 2 alongside the target repository’s instructions. For example, a C# backend on .NET uses the [C#](standards/languages/csharp.md) and [.NET](standards/frameworks/dotnet.md) guides. A C# mobile app built with MAUI also uses the [.NET MAUI guide](standards/frameworks/dotnet-maui.md).
+Start with the [shared engineering standards](standards/engineering.md) and the target repository’s instructions. Use [section 2](standards/engineering.md#2-selecting-companion-guides) to select the guides for each part of the change.
 
-To add a language, create a Markdown file in `standards/languages/` and link it in section 2 with a description of when it applies. Keep general principles in `engineering.md`. When assigning work in another checkout, pass the absolute paths to this repository’s `AGENTS.md`, the assigned role, the shared standards and the applicable guides.
+- A C# mobile app built with MAUI uses the [C#](standards/languages/csharp.md), [.NET](standards/frameworks/dotnet.md) and [.NET MAUI](standards/frameworks/dotnet-maui.md) guides.
+- Write all new and modified [React](standards/frameworks/react.md) and [Node.js](standards/frameworks/nodejs.md) code in [TypeScript](standards/languages/typescript.md), including tests and scripts. Convert existing JavaScript files as you change them.
+- A Node.js API that saves a form submission to [MySQL](standards/languages/mysql.md) uses all three applicable guides for TypeScript, Node.js and MySQL. Using Node.js to package a plain JavaScript browser app leaves the app's language choice unchanged.
+- A C# service on .NET that embeds a SQL Server query also uses the [T-SQL guide](standards/languages/tsql.md) when changing that query.
+
+To add a guide, put language and SQL dialect conventions in `standards/languages/` and runtime or framework conventions in `standards/frameworks/`. Link the guide in section 2 and describe when it applies. Keep general principles in `engineering.md`. When assigning work in another checkout, pass the absolute paths to this repository’s `AGENTS.md`, the assigned role, the shared standards and the applicable guides.
 
 ### Choose who can merge
 

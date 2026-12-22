@@ -1,6 +1,6 @@
 # Company-Wide Engineering and Agent Instructions
 
-**Version:** 0.16
+**Version:** 0.18
 
 ## Scope and Applicability
 
@@ -33,7 +33,7 @@
 
 ## 2. Selecting Companion Guides
 
-Before writing, modifying, testing, reviewing or integrating code, identify the affected languages, runtimes and frameworks from the target files and project configuration. Read this file in full, the target repository's applicable instructions and **every matching guide** below. Resolve the links from this file's directory, even when working in another checkout.
+Before writing, modifying, testing, reviewing or integrating code, identify the affected languages, SQL dialects, runtimes and frameworks from the target files and project configuration. Read this file in full, the target repository's applicable instructions and **every matching guide** below. Resolve the links from this file's directory, even when working in another checkout.
 
 | When the task involves | Read alongside these shared standards |
 | --- | --- |
@@ -41,17 +41,25 @@ Before writing, modifying, testing, reviewing or integrating code, identify the 
 | C# source or tests, including `.cs` files | [C# conventions](languages/csharp.md) |
 | .NET projects, including libraries and tests | [.NET runtime conventions](frameworks/dotnet.md) |
 | .NET MAUI applications, including XAML | [.NET MAUI development](frameworks/dotnet-maui.md) and [.NET runtime conventions](frameworks/dotnet.md) |
+| TypeScript source, declarations and tests, including `.ts`, `.tsx`, `.mts` and `.cts` files | [TypeScript conventions](languages/typescript.md) |
+| React components, Hooks and tests, including existing JavaScript and JSX | [TypeScript conventions](languages/typescript.md) and [React development](frameworks/react.md) |
+| Node.js services, workers, scripts, tools and tests, including existing JavaScript | [TypeScript conventions](languages/typescript.md) and [Node.js runtime conventions](frameworks/nodejs.md) |
+| T-SQL queries, stored procedures, schema changes and migrations for SQL Server or Azure SQL | [T-SQL conventions](languages/tsql.md) |
+| MySQL queries, stored routines, schema changes and migrations | [MySQL conventions](languages/mysql.md) |
 
 ### 2.1. Applying the guides
 
 - Combine matching guides. A C# backend on .NET uses the C# and .NET guides. A C# MAUI app also uses the MAUI guide. In a mixed project, apply each rule only to the code it covers. Skip guides unrelated to the task.
+- **Write all new and modified React and Node.js code in TypeScript, including tests and scripts.** Convert the affected first-party JavaScript files as you change them. Preserve their public interfaces and verify the build and test runner can load the result. Leave unrelated files, generated output and third-party dependencies out of the conversion.
+- Select guides by the code's intended use. React running on Node.js uses the TypeScript, React and Node.js guides. Using Node.js to build, package or test browser code only brings the Node.js tools and tests under the Node.js rule. Browser code that uses React still requires TypeScript.
+- Select the SQL guide from the configured database provider or migration target. A `.sql` extension alone cannot identify the dialect. Include SQL embedded in application code and check each affected dialect separately when a project supports several databases.
 - For a language without a guide, follow the shared principles and the target project's conventions. Use descriptive names, avoid ambiguous abbreviations and respect the project's formatting configuration.
 - Give each implementation agent and independent reviewer the absolute paths to this file and the guides relevant to its assignment. Each agent reads them directly. Recheck the selection if the scope changes.
 - If a listed guide is needed but inaccessible, report the missing path and continue unaffected work. Surface material conflicts before making the affected change.
 
 ### 2.2. Adding a guide
 
-Keep language rules in `languages/` and runtime or framework rules in `frameworks/` next to this file. Add a row above with the scope and a relative link. Keep shared requirements here so a new guide only needs to describe the conventions specific to its technology.
+Keep language and SQL dialect rules in `languages/` and runtime or framework rules in `frameworks/` next to this file. Add a row above with the scope and a relative link. Keep shared requirements here so a new guide only needs to describe the conventions specific to its technology.
 
 ## 3. Architecture and Design
 
@@ -714,6 +722,14 @@ These naming and traceability rules apply to code implementation PRs. They do no
 - Do not claim the tracking workflow is complete until required remote updates have been verified. Keep technical implementation status distinct from outstanding tracking, publication, review, or integration steps.
 
 ## Revision History
+
+### Version 0.18
+
+- Added the TypeScript guide and required TypeScript for React and Node.js work, including changes to existing JavaScript.
+
+### Version 0.17
+
+- Added React, Node.js, T-SQL and MySQL companion guides and clarified how to select them for mixed projects and embedded SQL.
 
 ### Version 0.16
 

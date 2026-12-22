@@ -13,15 +13,15 @@ For promotional pages, match the offer, price, availability and action to the ap
 - **Privacy and legal pages** such as privacy policies, terms of use and legal notices are text-only. Use headings, lists and links to make the wording from [Legal and Compliance](../legal/policies.md) easy to navigate. Omit featured images, banners, illustrations and inline graphics. Leave shared site branding and templates alone.
 - **Other pages** may use images or graphics when they help visitors understand something or complete a task. A product screenshot can show what a customer will see. A contact page may need only the contact details and form. Omit artwork that adds no useful information.
 
-When a visual helps, use cleared artwork or ask Marketing to coordinate with [Graphic design and branding](graphic-design-and-branding.md). Include the asset, placement, source, usage rights, required credits and appropriate alt text in the handoff.
+When a visual helps, use cleared artwork or ask Marketing to coordinate with [Graphic design and branding](graphic-design-and-branding.md). Follow the [shared media guidance](wordpress-posts.md#prepare-media-for-posts-and-pages) for upload timing, visible credits and text alternatives. Include the asset, placement, source, usage rights, required credits and text alternatives for each use in the handoff.
 
 ## Prepare a private preview
 
 Use the site's existing patterns. Supply the page title, proposed slug, heading structure, copy, search description and any action links. Identify any asset permissions still needed.
 
-Use an authorized private draft or staging copy. Saving a published page can change the live site immediately. Media uploads may be public even when the page is private. Keep proposed changes offline if privacy is uncertain.
+Use an authorized private draft or staging copy. Saving a published page can change the live site immediately. Keep the draft and files offline if privacy is uncertain.
 
-Preview the page on mobile and desktop where available. Check image crops and legibility on illustrated pages. If a template inserts artwork into privacy or legal content, flag it to Marketing and hold publication until resolved. Follow any primary action to its destination. Use test data and authorized test paths for forms or checkout. Avoid creating real orders, leads or notifications during a preview.
+Preview the page on mobile and desktop where available. Check image crops, legibility, required credits and text alternatives on illustrated pages. If a template inserts artwork into privacy or legal content, flag it to Marketing and hold publication until resolved. Follow any primary action to its destination. Use test data and authorized test paths for forms or checkout. Avoid creating real orders, leads or notifications during a preview.
 
 ## Hand off and verify
 
@@ -29,4 +29,4 @@ For a support form, verify its intended destination with [Customer Support](../s
 
 Give Marketing the preview or proposed copy, target URL, changes, checks and unresolved issues. Call out anything that would prevent a visitor from completing the action. Flag URL changes and affected inbound links before switching destinations.
 
-Publish, edit live content or schedule changes only within CEO authorization. Verify the saved state and timing. When live, check the public URL as a visitor, compare the content and layout with the approved version and follow any primary link again. Tell Marketing which checks passed, failed or remain unverified before dependent promotions run.
+Publish, edit live content or schedule changes only within CEO authorization. Verify the saved state and timing. When live, check the public URL as a visitor, compare the content and layout with the approved version, recheck credits and text alternatives and follow any primary link again. Tell Marketing which checks passed, failed or remain unverified before dependent promotions run.

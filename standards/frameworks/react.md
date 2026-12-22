@@ -4,7 +4,7 @@ Write React components, Hooks and tests in [TypeScript](../languages/typescript.
 
 ## TypeScript and JSX
 
-- Use `.tsx` for files containing JSX and `.ts` for ordinary TypeScript without JSX. Convert existing `.jsx` and `.js` files when changing React code.
+- Use `.tsx` for every file containing JSX. For files without JSX, use `.ts` unless the [Node.js toolchain](nodejs.md#typescript-execution) requires `.mts` or `.cts` for code running on Node.js. Convert existing `.jsx` and `.js` files when changing React code.
 - Define props and callback signatures with a type or interface. Use `React.ReactNode` for children when the component accepts any renderable content. Let inline handlers infer event types and give extracted handlers the specific event type for the control.
 - Type state explicitly when its initial value is too narrow. For example, use `useState<Order | null>(null)` for an order that loads later. Handle the missing order before reading its fields.
 

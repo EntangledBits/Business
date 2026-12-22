@@ -48,6 +48,8 @@ For suspected customer impact, compromise or data loss, alert the CEO promptly. 
 
 ## Verify and report
 
+For changes to the Business repository itself, verify [independent review](../AGENTS.md#review-changes-to-this-repository) of the final changes, including any corrections.
+
 Check the combined result against the latest approved goal, phase and acceptance criteria. Inspect evidence from each lead and resolve discrepancies. For code, check the responsible lead's test, [independent review](engineering/review.md) and integration results. For release, match the exact build or copy, destination, audience, timing and spend to the decision. Check automatic effects before any push, merge, upload or scheduled action. If an unauthorized effect cannot be separated, hold that action and explain the conflict.
 
 Report the result or outstanding decision first. Include supporting links, actual costs, material risks, anything still private or unverified and the next owner. Distinguish a draft, an approved action, a scheduled action and verified delivery. After release, verify what the audience can access and compare observed outcomes with the goal when evidence is available.

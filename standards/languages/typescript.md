@@ -20,8 +20,8 @@ Apply these rules to TypeScript source, declarations and tests alongside the [sh
 
 ## Testing and review
 
-- Run the project's type-check command and confirm it covers the affected source and tests. Include separate test configurations when present. Transpilation or type stripping alone skips this verification.
-- For a project with a single `tsconfig.json`, use a command such as `tsc --noEmit --project tsconfig.json` to check types without writing JavaScript. Verify that `noCheck` is off for the type-checking step.
+- Run the project's type-check command with `noCheck` off. Confirm it covers the affected source and tests, including separate test configurations when present. Transpilation or type stripping alone skips this verification.
+- Check every changed first-party declaration file (`.d.ts`, `.d.mts` and `.d.cts`) with both `skipLibCheck` and `noCheck` off. Use a separate configuration if needed. For example, with `noCheck` disabled, run `tsc --noEmit --project tsconfig.json --skipLibCheck false --listFiles` and confirm each changed declaration appears in the output.
 - For an order parser that requires a positive integer quantity, test a valid quantity, a missing field, a numeric string, zero and a fraction. Verify that invalid input returns a useful error before any order is written.
 
 See the TypeScript handbook on [narrowing](https://www.typescriptlang.org/docs/handbook/2/narrowing.html) and the [compiler options reference](https://www.typescriptlang.org/docs/handbook/compiler-options.html).

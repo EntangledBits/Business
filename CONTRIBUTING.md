@@ -14,7 +14,7 @@ Submit only material you have the right to share under the [project license](REA
 
 Edit the guide that owns the rule and link to it from related pages. Keep shared instructions in [AGENTS.md](AGENTS.md) and model choices in [models.md](standards/models.md). Check that the [README](README.md) and the roles on both sides of a handoff still agree.
 
-Preview the Markdown and follow any links you changed. A documentation edit needs no build. For changes to executable code, follow the [engineering standards](standards/engineering.md).
+Preview the Markdown and follow any links you changed. The COO or assigned lead arranges [independent review of repository changes](AGENTS.md#review-changes-to-this-repository), including documentation and instructions. A documentation edit needs no build. For changes to executable code, follow the [engineering standards](standards/engineering.md).
 
 ## Check a change in behavior
 

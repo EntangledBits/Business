@@ -1,11 +1,11 @@
 # Company-Wide Engineering and Agent Instructions
 
-**Version:** 0.18
+**Version:** 0.19
 
 ## Scope and Applicability
 
 - Sections 1-12 govern writing, modifying, testing, reviewing, and integrating code. Code includes application source, automated tests, executable scripts, and migrations. These engineering requirements do not govern ordinary chat, planning, instruction-file maintenance, or other non-code work.
-- Editing any `AGENTS.md`, including global and repository copies, is a direct instruction-file change. Do not create a session branch, implementation-agent assignment, issue, PR, approval request, mandatory independent review, build, or test cycle solely to edit it. Apply the requested edit, preserve unrelated content, and read it back to verify the result. This exception applies whether or not the file is inside a Git repository.
+- Editing any `AGENTS.md`, including global and repository copies, is a direct instruction-file change. Do not create a session branch, implementation-agent assignment, issue, PR, approval request, mandatory independent review, build, or test cycle under these engineering rules solely to edit it. Apply the requested edit, preserve unrelated content, and read it back to verify the result. This exception applies whether or not the file is inside a Git repository. The Business repository requires a separate [review of its own guidance](../AGENTS.md#review-changes-to-this-repository) after direct edits, including its own `AGENTS.md`.
 - Work through planning with the user in the active session first. Record the resulting plan in the appropriate GitHub Project and Issues under Section 13. Planning, requirements refinement, Project and Issue updates, and creating or maintaining non-code planning templates do not require engineering delegation, TDD, code review, branches, commits, PRs, or merge approval. Do not create a PR or repository planning document as a substitute for the requested Project and Issue records.
 - Section 13 describes how to organize planning records and load them for execution. Its code implementation, PR, testing, review, and integration provisions apply only when the work actually writes or changes code. Planning and other non-code issues are complete when their stated non-code outcomes are satisfied; code merge gates do not apply to them.
 - For a mixed request, apply the engineering workflow only to the code portion. Do not block otherwise authorized planning or instruction-file edits on code implementation gates. Planning alone does not authorize starting code implementation.
@@ -722,6 +722,10 @@ These naming and traceability rules apply to code implementation PRs. They do no
 - Do not claim the tracking workflow is complete until required remote updates have been verified. Keep technical implementation status distinct from outstanding tracking, publication, review, or integration steps.
 
 ## Revision History
+
+### Version 0.19
+
+- Clarified how the Business repository reviews its own instructions while keeping direct edits outside the code workflow.
 
 ### Version 0.18
 

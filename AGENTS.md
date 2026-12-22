@@ -50,6 +50,16 @@ The COO resolves routine choices within the brief. Bring [decisions reserved for
 
 For [automated handoffs](roles/ai-operations/automation.md#track-each-handoff), the named sender retains responsibility until the receiver accepts the task. Check [pending handoffs](standards/pending-handoffs.md) when resuming work and record any GitHub tracking updates that cannot be verified.
 
+## Review changes to this repository
+
+Every change to files tracked or intended for inclusion in the Business repository requires independent review before completion. Include additions, edits, renames and deletions, even changes to this `AGENTS.md`. Private local settings, ordinary business tasks and changes in other repositories that reference this guide are outside this rule.
+
+Edit instructions directly and read them back. For non-code changes, the COO or assigned lead commissions a separate, read-only reviewer with the [Independent review](standards/models.md) purpose and no inherited discussion. Anyone who planned, coordinated or wrote the change cannot review it independently. Give the reviewer the request, applicable instructions, actual changes, related files and factual check results. Let them record findings before sharing the team's conclusions.
+
+Check for errors, conflicting rules, broken links, gaps in ownership and unintended changes to authority. Walk through affected workflows with fictional examples. When reviewers divide the work, assign one to check how the changes fit together. Have the author correct valid findings and the reviewer recheck the affected changes. Report the scope, findings, corrections and any gaps. If no independent reviewer is available or the final changes lack independent acceptance, report the work as incomplete.
+
+For code, use the [engineering review process](standards/engineering.md#7-mandatory-adversarial-code-review). One review can cover both code and related guidance if it satisfies both sets of requirements. Reviewing non-code changes alone requires no development branch, pull request, build or CEO approval. Review grants no publication authority.
+
 ## Working across repositories
 
 Follow the [repository guidance](standards/repositories.md) to locate the assigned projects. Honor the CEO's existing workspace decisions. A checkout's location alone does not establish trust in nearby repositories.

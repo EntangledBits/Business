@@ -381,6 +381,8 @@ To apply engineering rules across projects, use the client's global file (`~/.co
 
 ## Contributing and security
 
+Changes to the Business repository, including its instructions and role guides, receive [independent review](AGENTS.md#review-changes-to-this-repository). A fresh reviewer checks the changes and any corrections before the COO reports completion.
+
 See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting a problem, proposing a change and checking a handoff with fictional data. If an instruction could expose private information or let an agent exceed its authority, follow [SECURITY.md](SECURITY.md) before sharing details.
 
 ## License

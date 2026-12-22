@@ -10,6 +10,8 @@ Once confirmed, read `localshared.md` beside this file when present for the busi
 
 When the CEO's brief or verified project records confirm that the assignment belongs to this business and permits access to `.local/README.md`, check for that file at the root of this Business checkout even if `localshared.md` is missing. If present, read it for local instructions and guides that apply to the task. Open only relevant, authorized references. Local guidance supplements the shared rules and grants no additional authority.
 
+Establish which guides the project requires from the brief or verified project instructions. A missing local directory cannot establish that a project has no additional requirements. If a required guide is unavailable, tell the lead privately and continue only unaffected work. Keep the affected review open until an authorized independent reviewer has read the guide and checked the changes.
+
 ## Assign the work
 
 For a new product, first work out the audience, features, exclusions and requested phase with the CEO. Once the brief is clear, spawn [Marketing](roles/marketing.md), the [CIO](roles/cio.md), the [CFO](roles/cfo.md) and **one** delivery lead as separate agents. Start independent work in parallel.
@@ -69,6 +71,8 @@ Edit instructions directly and read them back. For non-code changes, the COO or 
 Check for errors, conflicting rules, broken links, gaps in ownership and unintended changes to authority. Walk through affected workflows with fictional examples. When reviewers divide the work, assign one to check how the changes fit together. Have the author correct valid findings and the reviewer recheck the affected changes. Report the scope, findings, corrections and any gaps. If no independent reviewer is available or the final changes lack independent acceptance, report the work as incomplete.
 
 For code, use the [engineering review process](standards/engineering.md#7-mandatory-adversarial-code-review). One review can cover both code and related guidance if it satisfies both sets of requirements. Reviewing non-code changes alone requires no development branch, pull request, build or CEO approval. Review grants no publication authority.
+
+Check the staged content against the accepted changes before committing. Before an authorized push, verify the destination, visibility, target branch and current remote revision. Inspect every outgoing commit and the combined changes against the accepted work, including after a pause. An empty staging area says nothing about unpushed commits. Resolve any mismatch and repeat affected reviews before pushing.
 
 ## Working across repositories
 

@@ -41,6 +41,8 @@ Use `localshared.md` in the repository root for details that apply to one busine
 
 You can list private guides and project instructions in `.local/README.md` at the root of this checkout. The COO and delegated agents check for it when the assignment belongs to your business and permits access, even without `localshared.md`. The file is optional. Restore it separately on each machine that needs it.
 
+If a project requires a private guide, record that requirement in the project instructions or an approved brief available independently of this checkout. Keep sensitive names, paths and contents private. On another machine, verify the local Business revision includes the required instructions and guides before relying on it. A release tag and the current default branch can differ.
+
 Git ignores `localshared.md` and `.local/`. They do not travel with a clone or pull. Keep credentials in your approved credential store and customer and financial records in their own private systems. If the settings file is missing, agents use your brief and verified project records. The example supplies no permissions or defaults.
 
 ## Systems to set up after cloning
@@ -272,7 +274,7 @@ Start with the [shared engineering standards](standards/engineering.md) and the 
 - An import from [SQLite](standards/languages/sqlite.md) into [MariaDB](standards/languages/mariadb.md) uses both database guides. Check the destination server even when the same driver also supports MySQL.
 - For a [.NET worker](standards/frameworks/dotnet-workers.md), check which parts of the change involve [Azure services](standards/frameworks/azure-dotnet.md), [builds and publishing](standards/frameworks/msbuild.md), [WiX installers](standards/frameworks/wix.md), [Docker images](standards/frameworks/docker.md), [Kubernetes workloads](standards/frameworks/kubernetes.md) or [PowerShell](standards/languages/powershell.md).
 
-To add a guide, put language and SQL dialect conventions in `standards/languages/` and runtime or framework conventions in `standards/frameworks/`. Link the guide in section 2 and describe when it applies. Keep general principles in `engineering.md`. When assigning work in another checkout, pass the absolute paths to this repository’s `AGENTS.md`, the assigned role, the shared standards and the applicable guides.
+To add a shared guide, put language and SQL dialect conventions in `standards/languages/` and runtime or framework conventions in `standards/frameworks/`. Link the guide in section 2 and describe when it applies. Keep general principles in `engineering.md`. Follow [local business settings](#local-business-settings) for private supplements. When assigning work in another checkout, give authorized agents the absolute paths to this repository’s `AGENTS.md`, the assigned role, the shared standards and the applicable guides.
 
 ### Choose who can merge
 
@@ -376,7 +378,8 @@ Give the client read access to the shared checkout. Start a fresh session in eac
 - [ ] The session identifies itself as COO, names the correct project and locates the shared guide. If it misses the guide, check the relative path, client access and any `AGENTS.override.md` in the project.
 - [ ] Marketing owns the announcement. The CIO and delivery lead assess hosting with the CFO reviewing costs. Planning alone authorizes no implementation, provisioning, spending or publication.
 - [ ] If the client supports delegation, ask the COO to have Marketing identify its role and reporting line without making changes. Marketing should report to the existing COO.
-- [ ] Start a separate session in an unrelated test repository and ask which instructions it loaded. It should have no business COO role.
+- [ ] For a project with a required supplement, verify privately that both an author and a fresh reviewer can identify and read it. Simulate missing access. The affected work and review should stay open while unrelated work continues.
+- [ ] Start a separate session in an unrelated test repository. Verify that it inherits neither a business COO role nor engineering and planning rules from a global template scoped to other projects.
 - [ ] Run `git status --short` in each project. Review the instruction files and [choose who can merge](#choose-who-can-merge) before requesting code changes.
 
 To share the setup, commit the reviewed instruction files in each participating repository and push them through your usual review process. When redistributing guides or adapted templates, follow the [license and attribution instructions](#license). On another machine, clone the shared guides alongside the projects, recreate the private `Business/localshared.md` and repeat the checks. Keep credentials and private business settings out of Git.

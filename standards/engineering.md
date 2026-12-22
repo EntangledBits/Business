@@ -1,6 +1,6 @@
 # Company-Wide Engineering and Agent Instructions
 
-**Version:** 0.22
+**Version:** 0.23
 
 ## Scope and Applicability
 
@@ -71,12 +71,13 @@ Before writing, modifying, testing, reviewing or integrating code, identify the 
 - Check the target framework and host contract for plug-ins. Select the applicable guides for embedded resources and hosted controls, including WPF dialogs in class libraries.
 - Follow the affected behavior across files. A scheduled .NET worker can involve its host, image and Kubernetes CronJob. Apply the corresponding guides to each part in scope. Use the same rules for executable commands embedded in documentation. Reading or checking a guide grants no authority to deploy, run a migration or change infrastructure.
 - For a language without a guide, follow the shared principles and the target project's conventions. Use descriptive names, avoid ambiguous abbreviations and respect the project's formatting configuration.
-- Give each implementation agent and independent reviewer the absolute paths to this file and the guides relevant to its assignment. Each agent reads them directly. Recheck the selection if the scope changes.
-- If a listed guide is needed but inaccessible, report the missing path and continue unaffected work. Surface material conflicts before making the affected change.
+- Determine which project supplements apply from the assignment and verified project instructions. Required supplements, including private guides outside the table, count as selected guides for implementation, testing, independent review and completion. Do not infer that none apply from a missing private checkout.
+- Give each authorized implementation agent and independent reviewer the absolute paths to this file and the guides relevant to the assignment through an appropriate private channel. Confirm each reads them directly. Recheck the selection if the scope changes.
+- If a requirement is unclear or a required guide is missing or inaccessible, report the gap privately to the coordinator. Include the path only where authorized. Resolve the requirement, restore authorized access or reassign to a qualified agent with access. Keep affected work and review open until the applicable checks pass. Continue unaffected work. Surface material conflicts before making the affected change.
 
 ### 2.2. Adding a guide
 
-Keep language and SQL dialect rules in `languages/` and runtime or framework rules in `frameworks/` next to this file. Add a row above with the scope and a relative link. Keep shared requirements here so a new guide only needs to describe the conventions specific to its technology.
+For shared guides, keep language and SQL dialect rules in `languages/` and runtime or framework rules in `frameworks/` next to this file. Add a row above with the scope and a relative link. Keep shared requirements here so a new guide only needs to describe the conventions specific to its technology. For private supplements, record the dependency in an authorized project brief or project instructions that remain available without the private checkout. Keep private references out of the shared table.
 
 ## 3. Architecture and Design
 
@@ -743,6 +744,10 @@ These naming and traceability rules apply to code implementation PRs. They do no
 - Do not claim the tracking workflow is complete until required remote updates have been verified. Keep technical implementation status distinct from outstanding tracking, publication, review, or integration steps.
 
 ## Revision History
+
+### Version 0.23
+
+- Included required project supplements in guide selection, access checks and independent review.
 
 ### Version 0.22
 

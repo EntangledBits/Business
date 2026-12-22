@@ -12,4 +12,4 @@ Use authorized test environments and synthetic data. Coordinate shared resource 
 
 Write a regression check before changing behavior. Compare the original and candidate builds under equivalent conditions. Check that an improvement preserves correctness, cancellation, error handling and recovery. Document significant trade-offs in resource use or operating cost.
 
-Return the measurements, reproducible workload, evidence for the diagnosis and remaining uncertainty. Distinguish local results from observed production behavior. Escalate active service impact promptly through Application to the CIO.
+Return the measurements, reproducible workload, evidence for the diagnosis and remaining uncertainty. Distinguish local results from observed production behavior. [Escalate suspected incidents](../../AGENTS.md#escalate-incidents) immediately and keep Application informed within its access limits.

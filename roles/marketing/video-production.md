@@ -20,4 +20,6 @@ For [game promotion](../marketing.md#game-promotion), agree on representative fo
 
 Watch the full export at the intended size. Check narration, audio levels, captions, legibility, transitions, product claims and the final destination. Review frames and audio for accidental disclosures.
 
-Return a private preview, the requested exports, captions or transcript, thumbnail, source locations, build details and remaining restrictions. Distinguish a storyboard, rough cut and finished export. Check for automatic publication before uploading. Leave distribution to the channel owner within the CEO's authorization for the destination and audience.
+Where [WCAG 2.2 Level A, criterion 1.2.2](https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html) applies, provide synchronized captions for prerecorded audio in video. Include speech, speaker identification and meaningful sounds. Check timing against the final cut. The exception applies only if the video adds no information to existing text and is clearly labeled as an alternative to that text.
+
+Include the captions in the handoff. Where captions are optional, a transcript can take their place. Return a private preview, the requested exports, thumbnail, source locations, build details and remaining restrictions. Distinguish a storyboard, rough cut and finished export. Check for automatic publication before uploading. Leave distribution to the channel owner within the CEO's authorization for the destination and audience.

@@ -10,6 +10,8 @@ Permissions to read a message, update a case, contact someone privately and post
 
 ## Match the case
 
+[Escalate suspected incidents](../../AGENTS.md#escalate-incidents) before applying routine rules. Escalate safety reports, contested charges, privacy requests and legal disputes immediately to the appropriate owner. In all these cases, limit automatic contact to a specifically authorized safe acknowledgment. Leave the substantive response for review.
+
 These are examples for adoption. None is active by default.
 
 | Trigger | Automatic response when covered | Hold or skip when |
@@ -21,18 +23,24 @@ These are examples for adoption. None is active by default.
 | Fix available to the customer | Identify the released version, how to obtain it and how to report a recurrence | The fix has only been merged, is in testing or has not reached that channel |
 | Public review or social question | Provide approved public guidance or an invitation to use a private route | No public authority covers the account and channel, or a response could reveal private information |
 
-For suspected compromise, lost data, safety reports, contested charges, privacy requests or legal disputes, escalate immediately to the appropriate owner. Limit automatic contact to a specifically authorized safe acknowledgment. Leave the substantive response for review. Never use an automatic response to authorize a refund, reset, data change, disciplinary action or release promise.
+Never use an automatic response to authorize a refund, reset, data change, disciplinary action or release promise.
 
 When rules overlap, apply exclusions first. Combine an acknowledgment and a question only when the approved wording allows both. Otherwise prefer the most useful permitted answer and suppress duplicate acknowledgments. If the rules conflict, leave one draft for review.
 
 ## Send once and verify
 
-1. Recheck the latest message, current case state and recipient. Stop on a newer reply, manual takeover, paused rule or request to stop contact. Ignore bounces, automated replies, spam and messages from the business itself.
+1. Recheck the latest message, current case state and recipient. Stop on a newer reply, manual takeover, paused rule or request to stop contact. Never reply to bounces, automated replies, spam or messages from the business itself. [Verify delivery](#verify-delivery) for failure notices.
 2. Check prior sends across linked sources. Reserve one response per case and incoming event or verified release update, regardless of how many rules match. If two workers could send the same response and ownership is unclear, leave it pending.
 3. Use verified facts and the customer's language where practicable. Remove internal notes, private links and quoted customer data. Check copied recipients and automatic notifications. Keep the draft if any required fact is missing.
-4. Record the source event, rule version, action, destination reference and result privately. Check the destination after a timeout before any retry. Escalate an unknown outcome or failed delivery to [Case follow-up](follow-up.md). Distinguish accepted for sending, delivered and confirmed by the customer.
+4. Record the source event, rule version, action, destination reference, message ID and result privately. Distinguish accepted for sending, delivered and confirmed by the customer.
 
 An acknowledgment confirms receipt only. Keep the investigation and urgent escalation moving even when the reply is suppressed or fails.
+
+## Verify delivery
+
+Check timeouts and failure notices, including delayed bounces, against the provider's send history. For a verified delivery failure, match the original message ID and destination and mark that send as failed within your authority. Preserve the earlier acceptance record. Leave unmatched notices for private review without changing a customer's case.
+
+Route failures and uncertain outcomes to the named delivery owner and [Case follow-up](follow-up.md). If you cannot update the record or notify the owner, return the pending action privately to the permitted lead. Retry only after confirming non-delivery and rechecking contact authority, the destination and prior sends.
 
 ## Example wording
 

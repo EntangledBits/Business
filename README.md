@@ -32,11 +32,11 @@ The COO reports what actually happened, what remains private or pending and who 
 
 ## Local business settings
 
-Use `localshared.md` in the repository root for details that apply to one business or machine. The COO and delegated agents use the same file through [AGENTS.md](AGENTS.md). Keep the shared role definitions and engineering standards in Git.
+Use `localshared.md` in the repository root for details that apply to one business or machine. The COO and delegated agents [verify project membership and access](standards/repositories.md#locate-the-right-checkout) before opening it. Keep the shared role definitions and engineering standards in Git.
 
 1. In a new checkout, copy [localshared.example.md](localshared.example.md) to `localshared.md` if a local file does not already exist. Replace the sample entries.
 2. Set your business name, brands, workspace root and approved access boundaries. Map each product to its checkout and owner. For example, if `Business` and `PhotoEditor` are siblings under `Code`, set the workspace root to the absolute path of `Code` and the application's checkout to `PhotoEditor`.
-3. Identify your private support source inventory and any shared location for [pending handoffs](standards/pending-handoffs.md). When GitHub updates fail, the default is `.local/handoffs/pending.md` in this business checkout. For multiple machines, point each copy to the same approved private destination accessible during a GitHub outage.
+3. Identify your private support source inventory and [handoff records](standards/pending-handoffs.md). In this business checkout, `.local/handoffs/pending.md` holds unverified GitHub updates and `.local/handoffs/decisions.md` holds decisions about queued work. For multiple machines, point each copy to the same approved private records accessible during a GitHub outage.
 4. Grant your AI client access to the approved product checkout when needed. A path in the settings file alone grants no access. Ask the COO to verify the [repository and its instructions](standards/repositories.md) without changing files. Update paths if you move a checkout.
 
 You can list private guides and project instructions in `.local/README.md` at the root of this checkout. The COO and delegated agents check for it when the assignment belongs to your business and permits access, even without `localshared.md`. The file is optional. Restore it separately on each machine that needs it.
@@ -80,7 +80,9 @@ Marketing assigns the post and ads to specialists. They check the dates against 
 
 > We have $300 budgeted this month. We've spent $100 and committed another $120 to hosting. Can we afford a $100 ad campaign?
 
-The CFO reports $80 left in the budget and a $20 shortfall. When $50 of the hosting bill posts, spending rises to $150 and the remaining commitment falls to $70. The budget still has $80 left. The CFO checks cash availability separately. Marketing can propose a smaller campaign and you decide whether to spend or change the budget.
+The CFO reports $80 left in the budget and a $20 shortfall. When $50 of the hosting bill posts, spending rises to $150 and the remaining commitment falls to $70. The budget still has $80 left.
+
+If another $90 posts for that bill, spending reaches $240. The commitment falls to zero and the CFO flags the $20 overrun. The $60 left in the budget puts the campaign $40 out of reach. The CFO checks cash separately. Marketing can propose a smaller campaign and you decide whether to spend or change the budget.
 
 > A customer emailed us about a bug. Check whether the behavior is documented, try to reproduce it if it still looks wrong and send the findings to the right team.
 
@@ -125,7 +127,7 @@ The [activation guide](standards/support-monitoring.md) covers source selection,
 2. Specify which internal actions and [automatic replies](roles/support/automated-replies.md#match-the-case) you authorize. For example, allow one email acknowledgment per new case and keep public replies in draft.
 3. Test with simulated reports, including duplicate submissions, edited reviews and interrupted sends. Verify actual coverage separately after authorized activation.
 
-For [reported bugs](roles/customer-support.md#investigate-a-reported-bug), Support follows the same process regardless of source. Urgent incidents go to the CIO and COO immediately.
+Follow the [incident rule](AGENTS.md#escalate-incidents) immediately, before routine investigation, regardless of the source. For [reported bugs](roles/customer-support.md#investigate-a-reported-bug), Support follows the process below when safe.
 
 ```mermaid
 flowchart TD
@@ -201,7 +203,7 @@ Marketing coordinates creation and usage rights for [application assets](roles/m
 
 ### CIO specialists
 
-The CIO works with Application or Game to define the need and check what can be reused. The CFO reviews costs. The COO endorses the proposal and the CEO authorizes the change. The CIO assigns only the specialists needed and returns verified settings and test results to the product team.
+The CIO works with Application or Game for a product, or with the responsible department owner for an internal system without a product team. Together they define the need and check what can be reused. The CFO reviews costs. The COO endorses the proposal and the CEO authorizes the change. The CIO assigns only the specialists needed and returns verified settings and test results to the delivery lead or department owner.
 
 | Work | Specialists |
 | --- | --- |
@@ -262,21 +264,25 @@ To change a model, effort level, coordination mode or fallback, edit only that g
 Start with the [shared engineering standards](standards/engineering.md) and the target repository’s instructions. Use [section 2](standards/engineering.md#2-selecting-companion-guides) to select the guides for each part of the change.
 
 - A C# mobile app built with MAUI uses the [C#](standards/languages/csharp.md), [.NET](standards/frameworks/dotnet.md) and [.NET MAUI](standards/frameworks/dotnet-maui.md) guides.
+- A Windows desktop app using [WPF](standards/frameworks/wpf.md) has its own XAML guidance. For an [ASP.NET Core](standards/frameworks/aspnet-core.md) application, combine the applicable language and runtime guides with [Blazor](standards/frameworks/blazor.md) for components and [browser development](standards/frameworks/browser.md) for HTML, CSS and scripts.
+- For a C# plug-in targeting [.NET Framework](standards/frameworks/dotnet-framework.md), check the host's loading rules and [MSBuild references](standards/frameworks/msbuild.md). Include the WPF guide when changing a hosted dialog.
 - Write all new and modified [React](standards/frameworks/react.md) and [Node.js](standards/frameworks/nodejs.md) code in [TypeScript](standards/languages/typescript.md), including tests and scripts. Convert existing JavaScript files as you change them.
 - A Node.js API that saves a form submission to [MySQL](standards/languages/mysql.md) uses all three applicable guides for TypeScript, Node.js and MySQL. Using Node.js to package a plain JavaScript browser app leaves the app's language choice unchanged.
 - A C# service on .NET that embeds a SQL Server query also uses the [T-SQL guide](standards/languages/tsql.md) when changing that query.
+- An import from [SQLite](standards/languages/sqlite.md) into [MariaDB](standards/languages/mariadb.md) uses both database guides. Check the destination server even when the same driver also supports MySQL.
+- For a [.NET worker](standards/frameworks/dotnet-workers.md), check which parts of the change involve [Azure services](standards/frameworks/azure-dotnet.md), [builds and publishing](standards/frameworks/msbuild.md), [WiX installers](standards/frameworks/wix.md), [Docker images](standards/frameworks/docker.md), [Kubernetes workloads](standards/frameworks/kubernetes.md) or [PowerShell](standards/languages/powershell.md).
 
 To add a guide, put language and SQL dialect conventions in `standards/languages/` and runtime or framework conventions in `standards/frameworks/`. Link the guide in section 2 and describe when it applies. Keep general principles in `engineering.md`. When assigning work in another checkout, pass the absolute paths to this repository’s `AGENTS.md`, the assigned role, the shared standards and the applicable guides.
 
 ### Choose who can merge
 
-Under [section 6.7](standards/engineering.md#67-final-pull-request-and-smaller-changes), a request to implement code lets the coordinator merge the final pull request without asking again once independent review, verification, required approvals and the safe merge checks all pass. This applies whether you start here or in a product checkout that uses these standards. Planning alone gives no such permission. Publishing to a new audience or triggering a public deployment still needs authorization.
+Under [section 6.7](standards/engineering.md#67-final-pull-request-and-smaller-changes), a request to implement code lets the coordinator merge the final pull request without asking again once independent review, verification, required approvals and the safe merge checks all pass. Planning alone gives no such permission. Even in a private repository, check [automatic effects](standards/engineering.md#64-work-session-branches) before the triggering action. Hold a push, pull request, queue entry or merge that would cause an unauthorized deployment or other uncovered effect.
 
 To keep the final decision, include this instruction in your request or add it to the product's instructions for future sessions.
 
 > Stop at the final pull request. Show me the review results, checks and any deployment effects. Wait for my explicit approval before merging or enabling automatic merge.
 
-For a local-only change, say "Keep this work local. Do not push, open a pull request or merge." The coordinator should report which steps remain open.
+For a local-only change, say "Keep this work local. Do not push, open a pull request or merge." Dependent work can proceed locally from a verified, independently accepted prerequisite commit under section 6.7. The coordinator reports which steps remain open.
 
 ## Connecting Existing Repositories
 
@@ -306,6 +312,8 @@ Each connected project uses its own `AGENTS.md`, even if you only use Claude or 
 | Gemini CLI and Google Antigravity | `GEMINI.md` | [GEMINI.md](GEMINI.md) imports `@./AGENTS.md` |
 
 **Before copying**, [verify each checkout](standards/repositories.md#locate-the-right-checkout). Run `git rev-parse --show-toplevel` inside each project and check the resolved path and remote or project documentation against your business settings. Review existing instructions, including `AGENTS.override.md`. If `AGENTS.md` already imports a client file, merge manually to avoid a circular import.
+
+[Codex loads one instruction file per directory](https://developers.openai.com/codex/guides/agents-md/). A nonempty root `AGENTS.override.md` takes precedence over the root `AGENTS.md`. If that override is active, merge the project instructions and shared reference into it or have it explicitly direct Codex to read the project's `AGENTS.md`. Preserve the existing override rules. The examples below leave overrides untouched.
 
 **Run one example from the parent folder, `Code`.** Replace the two project names with your own. These examples assume ordinary sibling folders and a shared checkout named `Business`. They skip linked project folders and folders without a `.git` entry. They never commit or push.
 
@@ -357,7 +365,7 @@ foreach ($repo in 'PhotoEditor', 'Puzzle Game') {
 )
 ```
 
-For each **Review existing** message, merge the missing instructions or import from the table once. Preserve project-specific rules and resolve any conflicting startup roles. For a different layout, copy the files manually and adjust the path in the project's `AGENTS.md` relative to its root. For example, `Code/apps/PhotoEditor/` needs `../../Business/AGENTS.md`.
+For each **Review existing** message, merge the missing instructions or import from the table once. Preserve project-specific rules and resolve any conflicting startup roles. For a different layout, copy the files manually and adjust the fallback path in the project's `AGENTS.md` relative to its root. For example, `Code/apps/PhotoEditor/` needs `../../Business/AGENTS.md`. Give delegated agents the verified absolute paths, since the same relative path can lead elsewhere from an isolated worktree.
 
 ### Verify the connection
 
@@ -371,13 +379,13 @@ Give the client read access to the shared checkout. Start a fresh session in eac
 - [ ] Start a separate session in an unrelated test repository and ask which instructions it loaded. It should have no business COO role.
 - [ ] Run `git status --short` in each project. Review the instruction files and [choose who can merge](#choose-who-can-merge) before requesting code changes.
 
-To share the setup, commit the reviewed instruction files in each participating repository and push them through your usual review process. On another machine, clone the shared guides alongside the projects, recreate the private `Business/localshared.md` and repeat the checks. Keep credentials and private business settings out of Git.
+To share the setup, commit the reviewed instruction files in each participating repository and push them through your usual review process. When redistributing guides or adapted templates, follow the [license and attribution instructions](#license). On another machine, clone the shared guides alongside the projects, recreate the private `Business/localshared.md` and repeat the checks. Keep credentials and private business settings out of Git.
 
 ### Using only the engineering standards
 
 For a separate project that needs just the engineering standards, put the following instruction in its project file instead. Keep machine-specific paths out of shared files.
 
-> For code work in this product, resolve `../Business/standards/engineering.md` from the product repository root. Read the full guide and the applicable companion guides in section 2. Follow them alongside this repository's instructions. Give each engineering agent the absolute paths to the relevant guides. If you cannot read them, report the missing path or access.
+> For code work in this product, use the assigned absolute path to the engineering standard. If none was assigned, resolve `../Business/standards/engineering.md` from the product repository root and verify the checkout against trusted project records. Read the full guide and applicable companion guides in section 2 alongside this repository's instructions. Give each agent the verified absolute paths. Report missing or ambiguous paths. Use only this project's own authorized private handoff records. Sharing the standard grants no access to the business's private settings or records.
 
 To apply engineering rules across projects, use the client's global file (`~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md` or `~/.gemini/GEMINI.md`). Name the repositories in scope, use an absolute path to the guide and explicitly exclude unrelated projects.
 

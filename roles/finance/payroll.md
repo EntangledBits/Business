@@ -12,4 +12,4 @@ Reconcile the prior schedule with changes such as a new engagement, rate change 
 
 Give the CFO aggregate costs by project, dates when cash is needed and unresolved exceptions. Identify who owns any missing approval or specialist question. Keep commitments to workers, payroll submissions, payments and changes to compensation within the CEO's explicit authorization.
 
-After an authorized run, match provider results and actual transfers to the approved schedule with [Bookkeeping](bookkeeping.md). Report failed or pending payments privately and check the original transaction before any retry.
+After an authorized run, match provider results and actual transfers to the approved schedule with [Bookkeeping](bookkeeping.md). Report failed, pending or unknown outcomes privately to the CFO. Hold retries for unresolved payments, including any repeat of the batch. [Reconcile each original transaction](../cfo.md#reconcile-payments-before-retrying) and retry only confirmed unpaid amounts still covered by CEO authorization.

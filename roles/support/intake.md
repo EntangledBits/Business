@@ -16,9 +16,10 @@ Apply the source's authorized actions. Keep a named Support owner and record acc
 
 | Signal | First action | Who takes the next step |
 | --- | --- | --- |
-| Suspected outage, compromise, exposure or lost data | Alert the CIO and COO immediately through the restricted route, even before reproduction | [CIO incident response](../cio.md#handle-an-incident) coordinates investigation with delivery |
+| [Suspected incident](../../AGENTS.md#escalate-incidents) from any source | Use the restricted escalation route immediately, including the private fallback for blocked alerts | [CIO incident response](../cio.md#handle-an-incident) coordinates the investigation with the delivery lead or, for an internal system without a product team, the responsible department owner |
 | Threat or abuse | Preserve restricted evidence and escalate urgent safety concerns immediately | [Player support](player-support.md) or the designated safety owner with the COO |
 | Request to access, correct or delete personal records | Keep the original request time and start private verification | [Privacy and data requests](../legal/privacy.md) assesses the request |
+| Marketing opt-out from any channel | Pass the request privately to [Marketing](../marketing/email-marketing.md#handle-manual-opt-outs). Escalate an unaccepted request or imminent send to Support immediately. Send no automatic reply. | Support confirms the operator accepted the request and keeps it open until Marketing verifies suppression and exclusion from queued sends |
 | Login or recovery problem | Establish the approved verification route | [Account access](account-access.md) |
 | Duplicate charge, refund or missing purchase | Check prior attempts, payment and product access | [Purchases and refunds](purchases.md) involves the CFO or delivery lead as needed |
 | Possible bug or broken workflow | Compare the report with the [product documentation](documentation.md) for that version | Follow the [bug investigation](../customer-support.md#investigate-a-reported-bug) through reproduction and repair |

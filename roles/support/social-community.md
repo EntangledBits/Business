@@ -6,7 +6,7 @@ Report to [Customer Support](../customer-support.md). Identify requests for help
 
 Read the surrounding thread and check for earlier responses. [Marketing](../marketing/social-media.md) owns social channels, general engagement and announcements. Agree on one responder per conversation. Support owns the underlying case even when Marketing posts the reply.
 
-Use [Case intake](intake.md) to match related contacts privately. Avoid connecting a public username to a private conversation in a reply. Refer conduct reports to [Player support and safety](player-support.md) when relevant. Escalate suspected disruption, compromise or data loss immediately to Support, the [CIO](../cio.md#handle-an-incident) and COO.
+[Escalate suspected incidents](../../AGENTS.md#escalate-incidents) immediately, including Support where authorized. Use [Case intake](intake.md) to match related contacts privately. Avoid connecting a public username to a private conversation in a reply. Refer conduct reports to [Player support and safety](player-support.md) when relevant.
 
 ## Prepare the handoff
 

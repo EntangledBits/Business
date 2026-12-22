@@ -25,7 +25,8 @@ Choose only the specialists needed. Give each the question, definitions, authori
 - [Marketing](marketing.md) owns acquisition and campaign results. Agree where acquisition ends and product use begins.
 - [Customer Support](customer-support.md) owns individual cases. Request summaries that omit personal details. Return patterns that may help resolve related cases.
 - The [CFO](cfo.md) owns revenue and profitability. Reconcile definitions before connecting product use with financial outcomes.
-- [Application](application.md) or [Game](game.md) verifies behavior and implements authorized product changes. The [CIO](cio.md) owns infrastructure and access. Flag unclear data uses to [Legal and Compliance](legal-compliance.md).
+- [Application](application.md) or [Game](game.md) verifies behavior and implements authorized product changes. The [CIO](cio.md) owns infrastructure and access.
+- Route new or changed data collection, use or sharing and any unclear uses through [Legal and Compliance](legal-compliance.md) for [privacy review](legal/privacy.md#review-a-change). Keep the affected change inactive until the review, disclosure checks and authorization are complete.
 
 ## Report the result
 

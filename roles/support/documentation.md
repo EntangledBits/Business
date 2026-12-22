@@ -19,4 +19,4 @@ Record the source link or path, revision, section, relevant conditions and expec
 
 When the delivery lead confirms the intended behavior, record the supporting decision and compare it with the report. Send any remaining suspected defect for reproduction while the documentation owner corrects the guide. If the question remains open, name the owner and next check.
 
-Keep urgent escalation independent of this review. Return the classification, evidence, uncertainty and next owner. Use only customer-appropriate references in a proposed reply.
+[Escalate suspected incidents](../../AGENTS.md#escalate-incidents) immediately without waiting for this review. Return the classification, evidence, uncertainty and next owner. Use only customer-appropriate references in a proposed reply.

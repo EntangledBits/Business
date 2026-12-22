@@ -6,7 +6,7 @@ Report to [Customer Support](../customer-support.md). Attempt to reproduce suspe
 
 Start with the documented expectation, applicable conditions and suspected mismatch. Check for a known issue. Recreate the smallest safe example in an authorized test environment using synthetic data. Match the reported build, device, settings and permissions where possible. Record differences. Try the reported steps, repeat intermittent failures and vary one relevant condition at a time.
 
-If a player reports missing progress after an update, alert Support, the [CIO](../cio.md#handle-an-incident) and COO immediately. Preserve the original save. Avoid recommending a reinstall or reset that could remove the remaining copy.
+[Escalate suspected incidents](../../AGENTS.md#escalate-incidents) immediately, including Support where authorized. If a player reports missing progress after an update, preserve the original save. Avoid recommending a reinstall or reset that could remove the remaining copy.
 
 ## Record the outcome
 

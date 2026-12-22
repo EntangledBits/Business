@@ -4,9 +4,17 @@ Report to [Legal and Compliance](../legal-compliance.md). Assess a proposed data
 
 ## Establish the scope
 
-Work with [Customer Support](../customer-support.md) on the private case reference, request date, requested action and verification status. Use the approved identity and authority checks before associating the requester with records. Avoid collecting unnecessary identity documents.
+[Escalate suspected incidents](../../AGENTS.md#escalate-incidents) immediately, including the Legal and Compliance lead where authorized.
 
-Map the relevant information, purpose, systems, recipients and retention practices with delivery, the [CIO](../cio.md) and [Product Analytics](../product-analytics.md). For proposed tracking, identify less intrusive alternatives. Escalate suspected exposure to the CIO and lead immediately.
+For a personal information request, work with [Customer Support](../customer-support.md) on the private case reference, request date, requested action and verification status. Use the approved identity and authority checks before associating the requester with records. Avoid collecting unnecessary identity documents.
+
+Map the relevant information, purpose, systems, recipients and retention practices with the responsible department, delivery, the [CIO](../cio.md) and [Product Analytics](../product-analytics.md).
+
+## Review a change
+
+Compare proposed collection, use or sharing with current practice. For tracking, identify less intrusive alternatives. Work with [Policies and disclosures](policies.md) to check notices, store declarations and any required consent against the proposed behavior. Return gaps and required checks to the owner through Legal and Compliance.
+
+The owner keeps the change inactive until review is complete, required disclosures and consent controls are in place and CEO authorization covers activation. Record that authority separately from any spending decision.
 
 ## Prepare the handoff
 

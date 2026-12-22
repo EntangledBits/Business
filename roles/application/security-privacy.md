@@ -12,4 +12,4 @@ Describe allowed and denied actions for each relevant role. Account for changes 
 
 Use authorized environments and synthetic data. Write tests before implementing changes. For tests and other code, follow the [implementation role](../engineering/implementation.md) and [engineering standards](../../standards/engineering.md), particularly section 12.
 
-Give Application the affected workflow, severity, evidence, proposed correction and remaining verification needs. Keep sensitive details in the authorized restricted channel. Escalate suspected active exposure to the CIO through Application. A specialist who helped design or implement a change cannot serve as its independent reviewer.
+[Escalate suspected incidents](../../AGENTS.md#escalate-incidents) immediately, including possible vulnerabilities without evidence of active exposure. Give Application the affected workflow, severity, evidence, proposed correction and remaining verification needs. Keep sensitive details in the authorized restricted channel. A specialist who helped design or implement a change cannot serve as its independent reviewer.

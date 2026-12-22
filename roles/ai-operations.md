@@ -42,4 +42,4 @@ Use synthetic records and simulated tools with live effects disabled. Select rel
 
 Keep model defaults in [models.md](../standards/models.md). Ask the [CFO](cfo.md) to assess costs and any CEO-set allowance. Route product features and MCP server code to [Application](application/agent-tools.md), or game-specific work to [Game](game.md). Apply the full [engineering standards](../standards/engineering.md) to code. Workflow evaluation cannot replace independent code review.
 
-Route platform access and resource changes through the CIO under the existing infrastructure approvals. Escalate unintended actions or suspected exposure immediately to the CIO and COO. Return the verified scope, unresolved risks, recommended change, recovery path and owner. Identify simulations and untested behavior explicitly.
+Route platform access and resource changes through the CIO under the existing infrastructure approvals. [Escalate suspected incidents and unintended actions](../AGENTS.md#escalate-incidents) immediately. Return the verified scope, unresolved risks, recommended change, recovery path and owner. Identify simulations and untested behavior explicitly.

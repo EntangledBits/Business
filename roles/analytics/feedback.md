@@ -6,7 +6,7 @@ Report to [Product Analytics](../product-analytics.md). Identify recurring needs
 
 Record the source, collection period, product version and circumstances when known. Separate the task someone wanted to complete, the obstacle they described and the solution they suggested. Group repeated reports of the same event where evidence permits. State whether counts represent comments, cases or distinct reporters.
 
-Flag suspected data loss or service disruption immediately to Product Analytics and the [CIO](../cio.md). Keep personal details and restricted records out of summaries.
+[Escalate suspected incidents](../../AGENTS.md#escalate-incidents) immediately and flag them privately to Product Analytics within your authority. Keep personal details and restricted records out of summaries.
 
 ## Check the interpretation
 

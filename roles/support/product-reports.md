@@ -6,7 +6,7 @@ Report to [Customer Support](../customer-support.md). Handle reports submitted f
 
 Identify the product, release channel, version, platform, time and action just before the problem. Use only authorized diagnostics and remove personal content from reproductions. Check whether the same submission reached an inbox or help desk. Use [Case intake](intake.md) to match copies.
 
-Route account or purchase problems privately. Involve [Player support](player-support.md) for save conflicts and conduct reports. Immediately alert the CIO and COO to suspected disruption, compromise or data loss. A crash trend can warrant incident investigation even without a named customer.
+[Escalate suspected incidents](../../AGENTS.md#escalate-incidents) immediately. A crash trend can warrant incident investigation even without a named customer. Route account or purchase problems privately. Involve [Player support](player-support.md) for save conflicts and conduct reports.
 
 ## Route the outcome
 

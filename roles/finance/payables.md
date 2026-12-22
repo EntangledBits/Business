@@ -12,6 +12,8 @@ Record the owner, due date, renewal date, cancellation notice deadline, recurrin
 
 Give the CFO a dated list of amounts due, open exceptions and proposed actions. Honor existing CEO authority within scope. Confirm it covers the specific payment, renewal, reimbursement or cancellation and any associated fees before acting. Check for an automatic payment before scheduling another.
 
-When a charge posts, reduce the matching budget commitment by the amount posted. Track the unpaid bill until settlement. Apply a verified payment against that bill without reducing the budget commitment again.
+Record the full posted charge as actual spending. Reduce the matching budget commitment by the amount applied, stopping at zero. Flag any excess to the CFO. Track the unpaid bill until settlement. Apply a verified payment against that bill without reducing the budget commitment again.
 
-Verify the outcome of each authorized action. A cancellation request may leave a final invoice. Send [Bookkeeping](bookkeeping.md) the private evidence and [Cash flow](cash-flow.md) any revised payment dates. Flag unconfirmed outcomes before retrying.
+Verify the outcome of each authorized action. A cancellation request may leave a final invoice. Send [Bookkeeping](bookkeeping.md) the private evidence and [Cash flow](cash-flow.md) any revised payment dates.
+
+Report pending or unknown outcomes privately to the CFO and hold all retries until resolved. [Reconcile the original payment](../cfo.md#reconcile-payments-before-retrying). Retry only the confirmed unpaid amount still covered by CEO authorization.

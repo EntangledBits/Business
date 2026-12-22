@@ -6,7 +6,7 @@ Report to [Customer Support](../customer-support.md). Trace disputed charges, mi
 
 Use the [account verification process](account-access.md) before sharing private details. Match the store, product, transaction reference, amount, currency and date in authorized records. Keep receipts and identifiers private. Never request full payment credentials.
 
-For a locked feature, compare the confirmed payment with the entitlement on the verified profile. Check whether a restore is pending or an item was already delivered and consumed. Route suspected product defects through [documentation review, safe reproduction and COO assignment](../customer-support.md#investigate-a-reported-bug). Avoid recommending another purchase. Escalate suspected incidents immediately.
+[Escalate suspected incidents](../../AGENTS.md#escalate-incidents) immediately. For a locked feature, compare the confirmed payment with the entitlement on the verified profile. Check whether a restore is pending or an item was already delivered and consumed. Route suspected product defects through [documentation review, safe reproduction and COO assignment](../customer-support.md#investigate-a-reported-bug). Avoid recommending another purchase.
 
 ## Resolve a dispute
 

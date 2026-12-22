@@ -8,7 +8,7 @@ Start with the brief and existing brand guidance. Identify the primary audience,
 
 For a new product, recommend positioning, channels, launch sequence and content ideas. Draft the deliverables covered by the brief. A standalone post can go straight to the post specialist once the audience, message and destination are clear.
 
-Choose a primary outcome such as completed registrations, downloads or workshop bookings. Explain how it will be measured, over what period and what would justify changing course. Use existing authorized data. Identify measurement gaps before proposing new tracking.
+Choose a primary outcome such as completed registrations, downloads or workshop bookings. Explain how it will be measured, over what period and what would justify changing course. Use existing authorized data. Identify measurement gaps before proposing new tracking. Refer new or changed collection, use or sharing to [Legal and Compliance](legal-compliance.md) for [privacy review](legal/privacy.md#review-a-change) before activation.
 
 ## Direct the work
 
@@ -64,4 +64,4 @@ Distinguish drafts, scheduled items, live content and verified delivery. Return 
 
 When results are available, compare completed customer actions with the objective for the same period. Explain costs, attribution limits and the next change you recommend. If results are pending, name the data needed and when it would be useful to review it.
 
-Send defects found during campaign checks to the delivery lead. Route customer reports through [Support's bug investigation](customer-support.md#investigate-a-reported-bug). Alert the CIO and COO immediately to suspected incidents. Share recurring requests with Product Analytics and the COO.
+[Escalate suspected incidents](../AGENTS.md#escalate-incidents) immediately, before routine investigation. Send defects found during campaign checks to the delivery lead. Route customer reports through [Support's bug investigation](customer-support.md#investigate-a-reported-bug). Share recurring requests with Product Analytics and the COO.

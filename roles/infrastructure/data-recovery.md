@@ -12,4 +12,10 @@ Describe the proposed recovery source, destination, order of operations and vali
 
 Confirm COO endorsement and CEO authorization for the source, destination, cost and effects of a restore. Prefer an isolated authorized target for exercises. Keep test systems from sending real notifications or processing live transactions. A test restore grants no authority to replace production data.
 
-Have delivery verify representative records and product behavior without exposing customer data. Record the restore point, elapsed time, observed loss or gaps and whether the agreed targets were met. Distinguish configured backups, successful backup jobs and a demonstrated restore. Report unresolved recovery risks and any remaining temporary resources or costs to the CIO.
+## Before reopening access
+
+Keep the restored copy isolated from users and downstream processing. Have the CIO and data owner compare it with authoritative records of changes since the restore point. Check for revoked access, deleted or corrected records, retention decisions and restrictions on use or contact. A backup may restore a revoked permission or reverse a deletion.
+
+Apply only authorized corrections and verify the resulting access and data with the owner. Keep affected access and processing on hold if evidence is missing or decisions conflict. Raise gaps with the CIO and COO, involving [Legal and Compliance](../legal-compliance.md) for questions about retention, deletion or preservation.
+
+Have delivery or the responsible department owner verify representative records and workflows without exposing customer data. Record the restore point, reconciliation evidence, elapsed time, observed loss or gaps and whether the agreed targets were met. Distinguish configured backups, successful backup jobs and a demonstrated restore. Report unresolved recovery risks and any remaining temporary resources or costs to the CIO.

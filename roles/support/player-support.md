@@ -4,7 +4,7 @@ Report to [Customer Support](../customer-support.md). Coordinate lost progress, 
 
 ## Preserve progress
 
-Alert Support, the [CIO](../cio.md#handle-an-incident) and COO immediately to suspected data loss, disruption or compromise. Record the verified profile, build, devices, last known checkpoint and sync history. Preserve both local and cloud versions. Avoid forced sync, resets or reinstalling while recovery is uncertain.
+[Escalate suspected incidents](../../AGENTS.md#escalate-incidents) immediately, including Support where authorized. Record the verified profile, build, devices, last known checkpoint and sync history. Preserve both local and cloud versions. Avoid forced sync, resets or reinstalling while recovery is uncertain.
 
 Ask Game to [compare saves](../game/saves.md) and identify recovery options and trade-offs. Before an authorized restore, confirm which progress could be lost. Verify the checkpoint, inventory and rewards afterward. Route missing paid items to [Purchases and refunds](purchases.md).
 

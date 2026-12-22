@@ -4,7 +4,7 @@ Report to [Customer Support](../customer-support.md). Review assigned GitHub Iss
 
 ## Protect restricted reports
 
-Keep private vulnerability reports in the authorized restricted channel. If a public report exposes sensitive information, avoid repeating it or linking to it from other public records. Immediately alert Support, the [CIO](../cio.md#handle-an-incident) and COO privately to suspected vulnerabilities, compromise or data loss. Keep identifiers, logs and restricted links out of public replies.
+[Escalate suspected incidents](../../AGENTS.md#escalate-incidents) immediately, including Support where authorized. Keep private vulnerability reports in the authorized restricted channel. If a public report exposes sensitive information, avoid repeating it or linking to it from other public records. Keep identifiers, logs and restricted links out of public replies.
 
 ## Coordinate the next action
 

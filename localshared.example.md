@@ -23,9 +23,10 @@ List checkout paths relative to the workspace root. Replace the sample rows befo
 
 ## Pending handoffs
 
-Leave the location blank to use `.local/handoffs/pending.md` in this business checkout. For multiple machines, set the same approved private destination in each copy. Choose a location available when GitHub is down. Record only its reference here. See [pending handoffs](standards/pending-handoffs.md).
+For this business's participating projects, the defaults are `.local/handoffs/pending.md` for failed or unverified GitHub updates and `.local/handoffs/decisions.md` for decisions affecting queued work. For multiple machines, point each copy to the same approved private records available during a GitHub outage. Record only references here. Follow the [access and writing rules](standards/pending-handoffs.md).
 
 - Pending handoffs location (optional)
+- Decision record location (optional)
 
 ## Support sources
 

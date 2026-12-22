@@ -24,6 +24,8 @@ Game handles its own art, animation, text, cinematics, interface assets, music, 
 
 ## Support released versions
 
+[Escalate suspected incidents](../AGENTS.md#escalate-incidents) immediately, including those found during development or playtesting. Route gameplay defects to the responsible Game specialist.
+
 Maintain versioned product documentation for rules, controls, progression, save compatibility, supported platforms, modes and known limitations in the owning project's authorized location. Give [Customer Support](customer-support.md#investigate-a-reported-bug) the applicable references and clarify disputed behavior.
 
 For a defect handoff, acknowledge ownership and review the reported starting state, build, inputs and reproduction attempts. Protect existing player data. Apply the engineering workflow to authorized repairs. Return the issue, corrected version, regression evidence, actual availability and any recovery limits to Support.
@@ -61,4 +63,4 @@ Each specialist writing code or automated tests follows the shared [implementati
 
 Check the combined build against the agreed player journey. Report exact revisions, build and content versions, devices, controls and network conditions tested. Separate automated results, actual play observations and unverified scenarios. Give the COO blockers, next owners and a release recommendation.
 
-Check for automatic effects before merges, uploads and live changes. Keep external playtests, downloads, store releases and live events within explicit CEO authorization. Verify what actually reached the intended audience. Route service incidents to the CIO and gameplay defects to the responsible Game specialist.
+Check for automatic effects before merges, uploads and live changes. Keep external playtests, downloads, store releases and live events within explicit CEO authorization. Verify what actually reached the intended audience.

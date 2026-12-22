@@ -23,6 +23,13 @@ Apply these rules to T-SQL queries, schema definitions, stored routines, migrati
 - Use `GO` only in scripts whose runner recognizes it as a batch separator. Check batch boundaries when changing routine definitions or moving scripts into application code.
 - Confirm whether the migration runner and each statement support the intended transaction scope. Estimate blocking and transaction log growth for large changes. Split large backfills into bounded batches with a restart point and validate existing rows before enforcing new constraints.
 
+## SQL Server maintenance and recovery
+
+- Confirm the target instance, database, supported features, permissions, available space and maintenance window. Check engine and hosting restrictions before choosing an operation. Keep discovery separate from changes and verify the target again before execution.
+- Base [index maintenance](https://learn.microsoft.com/en-us/sql/relational-databases/indexes/reorganize-and-rebuild-indexes) on measured workload impact, page density, fragmentation and resource costs. Account for blocking, log growth and interruption. Reserve [shrinking files](https://learn.microsoft.com/en-us/sql/t-sql/database-console-commands/dbcc-shrinkdatabase-transact-sql) for justified space reclamation outside routine maintenance.
+- Verify backup destinations, retention and protection against unintended overwrite. For an extra full backup, decide whether to use [`COPY_ONLY`](https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/copy-only-backups-sql-server) to preserve the differential base. Check that the required backup chain and keys are available for the intended recovery point.
+- [`RESTORE VERIFYONLY`](https://learn.microsoft.com/en-us/sql/t-sql/statements/restore-statements-verifyonly-transact-sql) checks backup readability without demonstrating recovery. Test restores in an authorized isolated environment. Verify destination paths, restored data, consistency and application behavior before reporting a successful recovery test. Keep live replacement under separate authorization.
+
 ## Testing and review
 
 - Verify against the target engine and database compatibility level. Test fresh installs, upgrades with existing data, interrupted migrations and concurrent writes where relevant.

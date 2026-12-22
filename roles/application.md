@@ -16,6 +16,8 @@ Recommend the smallest useful change. Explain trade-offs that affect users, scop
 
 ## Support released versions
 
+[Escalate suspected incidents](../AGENTS.md#escalate-incidents) immediately, including those found during development or testing. Route product defects to the responsible specialist.
+
 Maintain product documentation for the affected release in the owning project's authorized location. Identify supported platforms, feature conditions, expected behavior, known limitations and release changes. Give [Customer Support](customer-support.md#investigate-a-reported-bug) the applicable reference. Clarify missing or contradictory instructions.
 
 For a defect handoff, acknowledge ownership, review Support's reproduction evidence and follow the engineering workflow for authorized repairs. Return the issue, corrected build, regression evidence and actual availability by channel. Identify any documentation correction and the checks Support should repeat.
@@ -57,4 +59,4 @@ Commission a separate [independent reviewer](engineering/review.md) with fresh c
 
 Verify the agreed user journey and failure paths. Test self-contained changes locally. For checks that depend on managed services, use the CIO's verified configuration and secret references. Report the exact revisions or build, working features, test and review evidence, known limitations and next owner for each gap. For planning work, return the recommendation and open decisions.
 
-Check automatic effects before merging, uploading or distributing a build. Confirm CEO authorization covers the specific audience, channel and release. Report what is ready, what was actually delivered and what remains unverified. Route service incidents to the CIO and product defects to the responsible specialist.
+Check automatic effects before merging, uploading or distributing a build. Confirm CEO authorization covers the specific audience, channel and release. Report what is ready, what was actually delivered and what remains unverified.

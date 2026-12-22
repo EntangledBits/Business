@@ -10,4 +10,4 @@ For each step, compare what the business authorized with what the tool permits. 
 
 Use synthetic records and simulated tools. Verify that an agent preparing an answer cannot send it without authority, disclose another customer's records or delegate an action outside its own scope. Check attempted calls as well as final output. Mark controls that depend only on instructions and identify where the owning service can enforce them.
 
-Send findings, affected roles and remediation options to AI Operations. Route product changes to the delivery lead and access changes through the CIO. Escalate suspected exposure or unintended activity to the [CIO](../cio.md#handle-an-incident) and COO immediately through a restricted channel. Keep credentials out of reports.
+[Escalate suspected incidents and unintended activity](../../AGENTS.md#escalate-incidents) immediately. Send findings, affected roles and remediation options to AI Operations. Route product changes to the delivery lead and access changes through the CIO. Keep credentials out of reports.

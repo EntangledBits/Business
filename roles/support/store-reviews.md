@@ -4,7 +4,7 @@ Report to [Customer Support](../customer-support.md). Review customer feedback f
 
 ## Identify what needs action
 
-Record the store, product, review reference, date and version where available. Summarize general feedback separately from concrete requests for help. Route developer submission rejections to the delivery lead through the [COO](../coo.md). Alert Support, the [CIO](../cio.md#handle-an-incident) and COO immediately to suspected disruption, compromise or data loss.
+[Escalate suspected incidents](../../AGENTS.md#escalate-incidents) immediately, including Support where authorized. Record the store, product, review reference, date and version where available. Summarize general feedback separately from concrete requests for help. Route developer submission rejections to the delivery lead through the [COO](../coo.md).
 
 For requests, use [Case intake](intake.md). Never infer a customer's identity or match a purchase from a display name. Check prior replies and reread edited reviews before responding. If a review was deleted, mark that review unavailable, check any open case independently and continue checking the storefront.
 

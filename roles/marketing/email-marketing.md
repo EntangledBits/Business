@@ -8,11 +8,19 @@ Confirm the sender, purpose and audience. Verify permission for this type of mes
 
 Check whether publishing a [WordPress post](wordpress-posts.md) will email subscribers. Compare automatic sends, queued campaigns and recent sends for the same announcement. If audiences overlap, flag the duplicate risk and agree with Marketing which send should reach each group before scheduling.
 
+## Handle manual opt-outs
+
+Marketing names an authorized mailing system operator for each request. The operator confirms acceptance, checks the address and scope against approved records, applies the suppression and verifies the saved preference. The operator also verifies that queued campaigns, active sequences and automatic mailings such as WordPress notifications exclude the address within that scope.
+
+Hold affected marketing messages until exclusion is verified. If no authorized operator is available or a queued send cannot be held within existing authority, alert Marketing and the COO immediately with the send time, remaining risk and action needed. Return the verified scope, queue checks and any outstanding action privately to [Support](../support/email-forms.md) using the case reference.
+
 ## Prepare a private preview
 
 Supply Marketing with the sender name, reply address, subject, preview text, body, call to action, destination and proposed timing with time zone. For a sequence, include triggers, intervals and exit conditions.
 
-Preview mobile and desktop layouts. Check links, image descriptions, personalization fallbacks and the unsubscribe option. Use sample data. Send a test only to authorized test recipients using the test function. Verify the test arrived and the campaign remains a draft.
+Preview mobile and desktop layouts offline with sample data. Check links, image descriptions, personalization fallbacks and the unsubscribe option. For a draft-only request, stop here.
+
+Use the test function only when CEO authorization covers both the test send and the specific recipients. Verify the test arrived and the campaign remains a draft.
 
 ## Send and verify
 

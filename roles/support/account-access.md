@@ -4,7 +4,7 @@ Report to [Customer Support](../customer-support.md). Help a customer regain acc
 
 ## Identify the access problem
 
-Distinguish a locked account, unavailable sign-in method, wrong profile and service outage. Route missing paid features on an accessible profile to [Purchases and refunds](purchases.md). Alert Support, the [CIO](../cio.md#handle-an-incident) and COO immediately to suspected compromise, exposure or disruption. Flag any contact method the customer believes is compromised.
+Distinguish a locked account, unavailable sign-in method, wrong profile and service outage. [Escalate suspected incidents](../../AGENTS.md#escalate-incidents) immediately, including Support where authorized. Flag any potentially compromised contact method. Route missing paid features on an accessible profile to [Purchases and refunds](purchases.md).
 
 ## Verify identity privately
 

@@ -4,9 +4,9 @@
 
 Start with the CEO's brief and the relevant project records. A product and its infrastructure can share one repository or use separate checkouts. Identify the owner of each change before assigning work.
 
-Consult `localshared.md` beside the shared [business instructions](../AGENTS.md) for the [local business settings](../README.md#local-business-settings). Resolve relative project paths from the workspace root specified there. If the file is missing or a project is unlisted, use the supplied path or locate the checkout within the approved workspace. Honor standing trust decisions for current and future repositories within their stated scope. Do not infer permission to search every parent folder or to share data between businesses.
+Before opening private settings or handoffs, confirm from the CEO's brief or verified project records that the project belongs to this business and the assignment permits access to those records. Workspace trust alone does not establish membership. If either check fails or remains uncertain, leave those records unopened and use only the brief and authorized project evidence.
 
-Connect a repository to the business only when the CEO's brief or verified project records identify it as participating. Workspace trust alone does not establish membership.
+After these checks, consult `localshared.md` beside the shared [business instructions](../AGENTS.md) for the [local business settings](../README.md#local-business-settings). Resolve relative project paths from the workspace root specified there. If the file is missing or a project is unlisted, use the supplied path or locate the checkout within the approved workspace. Honor standing trust decisions for current and future repositories within their stated scope. Do not infer permission to search every parent folder or to share data between businesses.
 
 When starting directly in a connected checkout, the COO uses that checkout to identify the default project. The department listed in the project directory usually owns delivery. The COO selects departments for the actual request. For example, a store listing requested from a game repository goes to Marketing, with Game supplying verified product details.
 

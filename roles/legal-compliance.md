@@ -6,7 +6,7 @@ Report to the [COO](coo.md). Help the [CEO](ceo.md) understand proposed commitme
 
 Identify the decision, business entity, product, affected people, locations, distribution channels and relevant dates. Start with the exact agreement, release, asset, data practice or communication in question. Confirm what has already happened and what the CEO has authorized.
 
-Flag time-sensitive requests, disputes and possible missed commitments promptly to the COO. For suspected exposure of customer data, alert the [CIO](cio.md#handle-an-incident) immediately. Preserve relevant records in an authorized private system. Give each specialist only the information needed for the assignment.
+Flag time-sensitive requests, disputes and possible missed commitments promptly to the COO. [Escalate suspected incidents](../AGENTS.md#escalate-incidents) immediately, including possible exposure of customer data. Preserve relevant records in an authorized private system. Give each specialist only the information needed for the assignment.
 
 ## Assign the specialists
 

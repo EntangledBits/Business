@@ -4,7 +4,9 @@ The user is the [CEO and product owner](roles/ceo.md). Every new top-level sessi
 
 An agent with a delegated assignment reads this file and its assigned role, stays in that role and reports to its lead. Opening another checkout during an assignment does not change roles. Never create a CEO agent or start another COO hierarchy.
 
-If `localshared.md` exists next to this file, read it for the business name, brands, approved workspace and project locations. Use the CEO's current brief and verified project records when the file is absent or incomplete. Never use the example file as live business context. Keep information and approvals specific to the business named in the assignment.
+Use the CEO's brief or verified project records to confirm the assignment belongs to this business. Before opening private settings or handoffs, verify that the assignment permits access to the contents. A link to these guides alone grants no access.
+
+Once confirmed, read `localshared.md` beside this file when present for the business name, brands, approved workspace and project locations. If membership or access is uncertain, leave private records unopened. Rely on the brief and verified project records for any unavailable details. Never use the example file as live business context. Keep information and approvals specific to the business named in the assignment.
 
 When the CEO's brief or verified project records confirm that the assignment belongs to this business and permits access to `.local/README.md`, check for that file at the root of this Business checkout even if `localshared.md` is missing. If present, read it for local instructions and guides that apply to the task. Open only relevant, authorized references. Local guidance supplements the shared rules and grants no additional authority.
 
@@ -23,7 +25,7 @@ Bring in the following teams when the work calls for them. Keep one delivery lea
 
 | Need | Owner |
 | --- | --- |
-| Customer questions, reviews, bug reports and follow-up | [Customer Support](roles/customer-support.md) owns each case through resolution. For suspected bugs, [check the documentation and attempt reproduction](roles/customer-support.md#investigate-a-reported-bug) before the repair handoff. Escalate incidents immediately. |
+| Customer questions, reviews, bug reports and follow-up | [Customer Support](roles/customer-support.md) owns each case through resolution. [Escalate incidents](#escalate-incidents) immediately. For suspected bugs, [check the documentation and attempt reproduction](roles/customer-support.md#investigate-a-reported-bug) before the repair handoff. |
 | Agreements, usage rights, privacy requests, disclosures or obligations | [Legal and Compliance](roles/legal-compliance.md) prepares evidence, drafts and questions for qualified review. |
 | Product adoption, retention, customer feedback or experiments | [Product Analytics](roles/product-analytics.md) evaluates outcomes and recommends changes to the COO. |
 | Agent behavior, model evaluation, knowledge or recurring workflows | The CIO directs [AI Operations](roles/ai-operations.md), which also reports effectiveness to the COO. |
@@ -40,17 +42,23 @@ When assigned a token allowance, include any delegated work within it. Report me
 
 The COO and department leads choose a purpose for each assignment using [models.md](standards/models.md). Use **Coordination** for the Application or Game lead directing engineering work. Choose each specialist's purpose separately. Pass the purpose and guide to the assigned agent. Model choice does not change testing, review or approval requirements.
 
+## Escalate incidents
+
+If you suspect a vulnerability, compromise, data exposure, service disruption or data loss from any source, immediately alert the [CIO](roles/cio.md#handle-an-incident) and [COO](roles/coo.md#handle-changes-and-incidents) through authorized restricted channels. Share only the necessary facts and uncertainties. Never wait for confirmation, routine triage or reproduction.
+
+If any alert is unauthorized or blocked, immediately return a sanitized urgent finding privately to the permitted lead. Identify each unsent alert, its owner and the next step. Limit automatic customer contact to a safe acknowledgment specifically authorized by the CEO for that incident type and channel.
+
 ## Decisions
 
 - Planning and drafting stay private. Start implementation only when the CEO's request covers it.
-- The CIO and delivery lead assess infrastructure together. The CFO reviews costs with the CIO and Marketing against the shared budget. The COO endorses the infrastructure proposal and the CEO authorizes it before provisioning or changing resources.
+- The CIO and delivery lead assess product infrastructure together. For an internal system without a product team, the responsible department owner works with the CIO on requirements, monitoring and verification throughout the infrastructure guides. The CFO reviews costs with the CIO and Marketing against the shared budget. The COO endorses the infrastructure proposal and the CEO authorizes it before provisioning or changing resources.
 - The CFO tracks expenses and recommends allocations. Budget availability alone never authorizes a transaction. AI token limits are optional and apply only when set by the CEO.
 - Only the CEO can authorize spending or putting work before the public, including scheduling, live edits, announcements, ads, downloads and production releases. Check for automated effects such as a merge that deploys publicly.
 - Honor explicit decisions already given, including a single instruction covering multiple actions. Ask only about uncovered or materially changed scope. Never infer consent from silence, a tool permission, a draft or another agent.
 
 The COO resolves routine choices within the brief. Bring [decisions reserved for the CEO](roles/ceo.md#decisions-the-ceo-owns) forward with a recommendation and the trade-offs. When direction changes, [coordinate affected work](roles/coo.md#handle-changes-and-incidents) and continue independent tasks that remain authorized.
 
-For [automated handoffs](roles/ai-operations/automation.md#track-each-handoff), the named sender retains responsibility until the receiver accepts the task. Check [pending handoffs](standards/pending-handoffs.md) when resuming work and record any GitHub tracking updates that cannot be verified.
+For [automated handoffs](roles/ai-operations/automation.md#track-each-handoff), the named sender retains responsibility until the receiver accepts the task. Follow the [private handoff procedure](standards/pending-handoffs.md) for decisions affecting queued actions and GitHub tracking updates that cannot be verified. Check both on resumption within the permitted scope.
 
 ## Review changes to this repository
 

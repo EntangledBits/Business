@@ -1,16 +1,31 @@
-# Pending handoffs when GitHub is unavailable
+# Private handoffs and pending GitHub updates
 
-Use this procedure when an authorized Project or Issue update fails or its outcome is unknown. Keep GitHub as the source of truth for project tracking. Continue independent work whose scope and authority are clear.
+Use this procedure for failed or unverified GitHub Project or Issue updates and for decisions that affect queued work between sessions. Keep GitHub as the source of truth for project tracking. Continue independent work whose scope and authority are clear.
 
 ## Where to look
 
-Use the **Pending handoffs** location in this business's [local settings](../localshared.example.md#pending-handoffs) when configured. Otherwise use `.local/handoffs/pending.md` under the checkout containing this guide's root [AGENTS.md](../AGENTS.md). Resolve this location from the business checkout even when working in a separate product repository.
+Before opening private settings or records, confirm the project belongs to this business from the user's brief or verified project records. Verify access for the intended audience and scope, including other entries visible in a shared file. A shared workspace or engineering guide alone grants no access.
 
-The default is local to one checkout. Git ignores it. For work across machines, designate the same approved private location in each checkout. Use a location available during a GitHub outage. Never put pending updates in committed files, examples or a public issue to get around an access problem.
+- For an unrelated project, uncertain membership or insufficient access, stay out of the business records. Use the project's own authorized private destination or a sanitized private session handoff to the requester. Use the project's designated owner in place of the COO.
+- For a participating project with access, use the **Pending handoffs** and **Decision record** references in the business's [local settings](../localshared.example.md#pending-handoffs). If unset, use `.local/handoffs/pending.md` and `.local/handoffs/decisions.md` respectively under the verified business checkout. The defaults are private to one checkout only if its access controls allow it. Git ignores both files.
+
+For work across machines, designate the same approved private locations in each checkout. Choose locations available during a GitHub outage. Never put private entries in committed files, examples or public issues.
+
+## Protect shared records
+
+For each file, designate one writer across all sessions and machines or use a store that rejects conflicting writes. Other owners pass changes to the writer and retain responsibility until accepted. Before creating a local file, check that its destination is private, writable, untracked and ignored. Create it only when needed.
+
+Read the latest version before writing. Match stable IDs, preserve other entries and retain decision history. If another write intervenes, reload and reconcile both changes before saving. Read back the saved entry by ID and verify the intended change. If you cannot prevent lost updates or verify the result, keep the update pending and use the private fallback below.
+
+## Record decisions affecting queued work
+
+When a decision changes a scheduled or queued action, the COO records it promptly even when no GitHub update is due. Include a stable ID, project, decision, source, time with time zone, limits, affected actions, owners and confirmations still needed. Reference an existing authorized decision record when available. Record a pause separately from confirmation that each scheduled action stopped.
+
+Tell the affected owners immediately. On resumption and before acting, each owner checks the latest decision against the actual queue and current authority. Keep affected work on hold if the decision is missing or disputed. Promptly report any action still set to run and any intervention outside current authority. Recording a decision does not stop a schedule or authorize a restart.
 
 ## Record a pending update
 
-The sending lead owns the update until a named recipient accepts it. Give the COO the location and entry reference. Create the default file only when needed, after checking that the destination is private, writable, untracked and ignored. Preserve existing entries. Update a matching entry instead of duplicating it on retry.
+When an authorized GitHub update fails or its outcome is unknown, record the following fields. The sending lead owns the update until a named recipient accepts it. Give the COO the location and entry reference. Update a matching entry instead of duplicating it on retry.
 
 | Field | What to record |
 | --- | --- |
@@ -20,11 +35,13 @@ The sending lead owns the update until a named recipient accepts it. Give the CO
 | Outstanding work | Dependencies, actions still queued or paused, each owner's confirmed status and any gaps |
 | Responsibility | Named owner, intended recipient, acceptance status, next action and next check time |
 
-Keep secrets, customer details and financial records in their approved systems. Use only references appropriate for the handoff audience. If the designated location is unavailable, include the same sanitized fields in the private session handoff. Tell the COO which record could not be saved, who must carry it forward and where it can be recovered. Flag any gap a fresh session cannot discover on its own.
+## Private fallback
+
+Keep secrets, customer details and financial records in their approved systems. Use only references appropriate for the handoff audience. If the designated location is unavailable or a save is unverified, include the relevant sanitized fields in the private session handoff. Tell the COO which record could not be verified, who must carry it forward and where it can be recovered. Flag any gap a fresh session cannot discover on its own.
 
 ## Resume and reconcile
 
-1. Check the designated location at the start of a session and before retrying an update. Match the business and project. Review any pending entries supplied by the previous owner.
+1. Apply the [access checks](#where-to-look) first. At session start, check decisions affecting queued work and any pending updates for this project. Review handoffs supplied by the previous owner. Recheck the relevant records before retrying.
 2. Recheck current authority, the latest remote record and actual work status. Search for an existing record if creation timed out. Preserve intervening edits and resolve material conflicts with the COO. Do not repeat a deployment, payment or customer contact to repair a missing tracking entry.
 3. Apply only missing, authorized updates. Read back each affected Issue and Project separately. Mark the entry reconciled with a timestamp and verified references only after confirming the result. Keep any unverified portion pending with its owner and next check.
 

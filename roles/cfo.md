@@ -44,7 +44,15 @@ Spawn only the specialists needed for the question. Give each a scope, reporting
 
 Use authorized private financial records. Keep receipts, statements, customer and payroll details, account numbers and credentials out of this repository. Give each agent only the information needed. Use sanitized totals and restricted references in handoffs.
 
-Calculate remaining budget as the approved allocation less actual spending and outstanding commitments for the same scope and period. When a charge posts, reduce the matching commitment by the amount applied. Track any unpaid balance in the cash outlook without charging the budget twice. Report forecast spending separately. Flag missing, delayed, duplicate or disputed entries and show how they affect the answer.
+Calculate remaining budget as the approved allocation less actual spending and outstanding commitments for the same scope and period. Count each posted charge in full. Reduce the matching commitment by the amount applied, up to its outstanding balance. Flag any excess and check it against the CEO's authorization.
+
+Track any unpaid balance in the cash outlook without charging the budget twice. Report forecast spending separately. Flag missing, delayed, duplicate or disputed entries and show how they affect the answer.
+
+## Reconcile payments before retrying
+
+Hold manual and automated retries of payments, refunds and transfers while the outcome is pending or unknown. A timeout can follow acceptance. Alert the transaction owner privately and reconcile the original reference against provider and account records. Check for scheduled attempts that could still settle.
+
+Retry only the amount confirmed unpaid once duplicate payment is ruled out and the CEO's remaining authorization covers the action. Record the outcome privately.
 
 ## Manage optional AI budgets
 

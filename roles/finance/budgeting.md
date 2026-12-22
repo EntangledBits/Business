@@ -10,6 +10,8 @@ Match posted spending to [Bookkeeping](bookkeeping.md) and open obligations to [
 
 ## Test the proposal
 
-Subtract posted spending and outstanding commitments from the approved amount. Include uncommitted expected costs in the forecast and label the assumptions. Check whether the proposal replaces a forecast item or adds to it. A posted installment reduces the corresponding open obligation.
+Subtract posted spending and outstanding commitments from the approved amount. Count each posted installment in full. Reduce the matching commitment by the installment amount, stopping at zero. Flag any excess to the CFO.
+
+Include uncommitted expected costs in the forecast and label the assumptions. Check whether the proposal replaces a forecast item or adds to it.
 
 Show the expected result and a credible higher-cost case. Explain what drives the difference, when costs begin and how a delay or smaller scope would change the outcome. Return the budget balance, forecast variance, proposed funding source and any decision needed. Only the CEO can authorize a reallocation or spend.

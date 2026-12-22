@@ -12,4 +12,4 @@ Distinguish application authorization rules owned by delivery from platform perm
 
 Apply only the changes covered by COO endorsement and CEO authorization. Confirm the identity and environment before granting, rotating or revoking access. Check dependent workloads and recovery access before removing an existing credential. Use approved identity and secret storage. Pass references through authorized channels and keep secret values out of logs, chat and repositories.
 
-Verify the intended operation and applicable restrictions using authorized checks. Give the CIO the scope, evidence, expiry or review date where relevant, affected dependencies and unresolved risks. Escalate suspected compromise promptly for [incident response](incident-response.md).
+Verify the intended operation and applicable restrictions using authorized checks. Give the CIO the scope, evidence, expiry or review date where relevant, affected dependencies and unresolved risks. [Escalate suspected incidents](../../AGENTS.md#escalate-incidents) immediately for [incident response](incident-response.md).

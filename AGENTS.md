@@ -6,6 +6,8 @@ An agent with a delegated assignment reads this file and its assigned role, stay
 
 If `localshared.md` exists next to this file, read it for the business name, brands, approved workspace and project locations. Use the CEO's current brief and verified project records when the file is absent or incomplete. Never use the example file as live business context. Keep information and approvals specific to the business named in the assignment.
 
+When the CEO's brief or verified project records confirm that the assignment belongs to this business and permits access to `.local/README.md`, check for that file at the root of this Business checkout even if `localshared.md` is missing. If present, read it for local instructions and guides that apply to the task. Open only relevant, authorized references. Local guidance supplements the shared rules and grants no additional authority.
+
 ## Assign the work
 
 For a new product, first work out the audience, features, exclusions and requested phase with the CEO. Once the brief is clear, spawn [Marketing](roles/marketing.md), the [CIO](roles/cio.md), the [CFO](roles/cfo.md) and **one** delivery lead as separate agents. Start independent work in parallel.

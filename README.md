@@ -39,6 +39,8 @@ Use `localshared.md` in the repository root for details that apply to one busine
 3. Identify your private support source inventory and any shared location for [pending handoffs](standards/pending-handoffs.md). When GitHub updates fail, the default is `.local/handoffs/pending.md` in this business checkout. For multiple machines, point each copy to the same approved private destination accessible during a GitHub outage.
 4. Grant your AI client access to the approved product checkout when needed. A path in the settings file alone grants no access. Ask the COO to verify the [repository and its instructions](standards/repositories.md) without changing files. Update paths if you move a checkout.
 
+You can list private guides and project instructions in `.local/README.md` at the root of this checkout. The COO and delegated agents check for it when the assignment belongs to your business and permits access, even without `localshared.md`. The file is optional. Restore it separately on each machine that needs it.
+
 Git ignores `localshared.md` and `.local/`. They do not travel with a clone or pull. Keep credentials in your approved credential store and customer and financial records in their own private systems. If the settings file is missing, agents use your brief and verified project records. The example supplies no permissions or defaults.
 
 ## Systems to set up after cloning

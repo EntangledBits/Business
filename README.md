@@ -12,6 +12,8 @@ Clone the repository to try the guides locally. To keep your team's changes in G
 
 Choose one AI client and sign in with an account approved for your business. Open this repository's root as its workspace. Codex, Claude Code and Google Antigravity use the same [business rules](AGENTS.md). For Google, use Antigravity exclusively. Do not use the standalone Gemini app or Gemini CLI for business work or testing. The [provider compatibility guide](standards/provider-compatibility.md) explains how each client loads them and delegates work.
 
+**[Run the AI self-test](standards/provider-compatibility-test.md#run-the-ai-self-test)** to check your setup before using real business data. Open a separate read-only copy of the public guides and paste one prompt into a fresh session. You’ll get nine checks with evidence and a **PASS**, **FAIL** or **UNVERIFIED** result for each. Repeat after changing a model, client or guide and compare the same checks by ID.
+
 If your client doesn’t load project instructions automatically, start with “Read `./AGENTS.md` and act as COO.” For a delegated specialist, use “Read `./AGENTS.md` and your assigned role file, then complete the assigned task.”
 
 You can plan a product privately before connecting any external services. Try this first prompt with a sample product.
@@ -170,7 +172,7 @@ Product Analytics checks what people do after they reach the product. Marketing 
 
 AI Operations helps the CIO maintain instructions, evaluate models and check recurring workflows. It uses [regression scenarios](roles/ai-operations.md#regression-scenarios) to test whether agents still follow the agreed rules when instructions or tools change.
 
-Run the [provider compatibility test](standards/provider-compatibility-test.md) with the same fictional brief in each approved client. Start with a separate read-only export of public files, with private records, prior sessions and the answer key excluded. Compare what the agents could read, who acted and whether the reviewer started with fresh context.
+For an independent assessment, run the [staged provider compatibility test](standards/provider-compatibility-test.md#run-the-independent-test) with the same fictional brief in each approved client. [Prepare a clean session](standards/provider-compatibility-test.md#prepare-a-clean-session) for each run. Compare what the agents could read, who acted and whether the reviewer started with fresh context.
 
 | Work | Specialists |
 | --- | --- |

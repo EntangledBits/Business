@@ -4,7 +4,7 @@ Report to [AI Operations](../ai-operations.md). Help a new session find current 
 
 ## Locate the source
 
-Identify the business, project, audience, owner and authoritative record for each fact. Check its date, scope and any later correction. Keep reusable instructions here and local context in the approved [business settings](../../README.md#local-business-settings). Use [engineering section 13](../../standards/engineering.md) for GitHub tracking and the [private decision record](../../standards/pending-handoffs.md#record-decisions-affecting-queued-work) for changes affecting queued actions, including pauses outside GitHub. Keep case details and financial records in their respective private systems.
+Identify the business, project, audience, owner and authoritative record for each fact. Check its date, scope and any later correction. Keep reusable instructions here and local context in the approved [business settings](../../README.md#local-business-settings). Use [engineering section 13](../../standards/engineering.md) for GitHub tracking and the [private decision record](../../standards/pending-handoffs.md#record-holds-and-queue-changes) for holds on unfinished work and changes affecting queued actions, including pauses outside GitHub. Keep case details and financial records in their respective private systems.
 
 Separate proposals, decisions and verified outcomes. If a summary conflicts with a current CEO instruction, flag the stale entry, preserve the decision history and alert the affected lead. Surface unresolved conflicts to the COO.
 

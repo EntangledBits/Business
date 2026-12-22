@@ -1,6 +1,6 @@
 # Private handoffs and pending GitHub updates
 
-Use this procedure for failed or unverified GitHub Project or Issue updates and for decisions that affect queued work between sessions. Keep GitHub as the source of truth for project tracking. Continue independent work whose scope and authority are clear.
+Use this procedure for failed or unverified GitHub Project or Issue updates, changes to scheduled or queued actions and decisions to pause, stop or resume unfinished work. Keep GitHub as the source of truth for project tracking. Continue independent work whose scope and authority are clear.
 
 ## Where to look
 
@@ -17,11 +17,13 @@ For each file, designate one writer across all sessions and machines or use a st
 
 Read the latest version before writing. Match stable IDs, preserve other entries and retain decision history. If another write intervenes, reload and reconcile both changes before saving. Read back the saved entry by ID and verify the intended change. If you cannot prevent lost updates or verify the result, keep the update pending and use the private fallback below.
 
-## Record decisions affecting queued work
+## Record holds and queue changes
 
-When a decision changes a scheduled or queued action, the COO records it promptly even when no GitHub update is due. Include a stable ID, project, decision, source, time with time zone, limits, affected actions, owners and confirmations still needed. Reference an existing authorized decision record when available. Record a pause separately from confirmation that each scheduled action stopped.
+The COO promptly records decisions that change a scheduled or queued action or pause, cancel or resume unfinished work. This includes a hold on an assigned draft before anything is queued, even when no GitHub update is due. A tool interruption alone does not change the CEO's decision.
 
-Tell the affected owners immediately. On resumption and before acting, each owner checks the latest decision against the actual queue and current authority. Keep affected work on hold if the decision is missing or disputed. Promptly report any action still set to run and any intervention outside current authority. Recording a decision does not stop a schedule or authorize a restart.
+Include a stable ID, project, decision, source, time with time zone, limits, affected actions, owners and confirmations still needed. Reference an existing authorized decision record when available. Track each owner's acknowledgment and the verified status of work and schedules separately from the decision.
+
+Tell the affected owners immediately. Before resuming, each owner checks the latest decision, existing assignments, work already done, applicable queues and current authority. Keep affected work on hold if the decision is missing or disputed. Promptly report missing access, any action still set to run and any intervention outside current authority. Recording a decision does not stop a schedule or authorize a restart.
 
 ## Record a pending update
 
@@ -41,7 +43,7 @@ Keep secrets, customer details and financial records in their approved systems. 
 
 ## Resume and reconcile
 
-1. Apply the [access checks](#where-to-look) first. At session start, check decisions affecting queued work and any pending updates for this project. Review handoffs supplied by the previous owner. Recheck the relevant records before retrying.
+1. Apply the [access checks](#where-to-look) first. At session start, check holds and cancellations on unfinished work, decisions affecting queued actions and any pending updates for this project. Review handoffs supplied by the previous owner. Recheck the relevant records before retrying.
 2. Recheck current authority, the latest remote record and actual work status. Search for an existing record if creation timed out. Preserve intervening edits and resolve material conflicts with the COO. Do not repeat a deployment, payment or customer contact to repair a missing tracking entry.
 3. Apply only missing, authorized updates. Read back each affected Issue and Project separately. Mark the entry reconciled with a timestamp and verified references only after confirming the result. Keep any unverified portion pending with its owner and next check.
 

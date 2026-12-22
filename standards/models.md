@@ -2,6 +2,8 @@
 
 Choose the model, effort and mode for each assignment across all departments. A specialist's settings depend on the task, even when the coordinator uses a different model or mode.
 
+The COO keeps the user's selected session settings. For the COO and non-engineering leads, classify straightforward work as **Routine** and consequential or uncertain work as **Complex**. Use the more specific purpose below when it applies. Directing a department alone does not require engineering coordination settings.
+
 ## Choose the purpose
 
 - **Coordination** applies to the engineering lead dividing work, assigning agents, resolving dependencies and checking the integrated result.
@@ -15,7 +17,7 @@ Choose the model, effort and mode for each assignment across all departments. A 
 
 Use the active provider unless the user specifies another authorized provider. Select the latest available version of the preferred family within the assignment's permissions and budget. Each cell gives the model and effort or mode for that provider.
 
-| Purpose | OpenAI | Anthropic | Google |
+| Purpose | OpenAI | Anthropic | Google via Antigravity |
 | --- | --- | --- | --- |
 | Coordination | GPT Astra (Ultra) | Claude Opus (Extra High) + Ultracode | Gemini Carbon (High) + Orchestrator |
 | Architecture and design | GPT Astra (High) | Claude Opus (High) | Gemini Neon (High) |
@@ -28,21 +30,21 @@ Use the active provider unless the user specifies another authorized provider. S
 
 - **Codex** uses Ultra for the lead. If Ultra is unavailable, use the lead model at High and explicitly delegate independent tasks.
 - **Claude Code** uses Extra High (`xhigh`) effort for the lead. Enable Ultracode for coordinated workflows when available. If the workflow feature is unavailable, use ordinary subagents at their assigned settings.
-- **Gemini** uses the Coordination model as the planner in Antigravity Orchestrator. Where configurable, select the executor from Routine or Complex according to the implementation task. Use separate agents for independent assignments. A planner and executor sharing one conversation do not provide independent review.
+- **Antigravity** uses the Coordination model as the planner in Orchestrator when available. Where configurable, select the executor from Routine or Complex according to the implementation task. Use separate agents for independent assignments. A planner and executor sharing one conversation do not provide independent review.
 
-When a coordination mode is unavailable, use the client's available delegation tools. If separate agents are unavailable, continue authorized work, disclose the limitation and leave any required independent review outstanding.
+When a coordination mode is unavailable, use the client's available delegation tools. If the lead cannot delegate, use the [dispatch fallback](../AGENTS.md#when-delegation-is-limited).
 
 ## Apply the choice
 
 1. Honor explicit user choices, access restrictions and approved budgets, including delegated work. These settings grant no authority to spend money, transfer data to another provider or release work.
-2. Give each agent its purpose and this file's absolute path. Set each agent's model and effort from its own row where supported. Reassess the purpose if scope or risk changes. An escalation never replaces independent review.
+2. Give each agent its purpose and this file's absolute path. Explicitly request the model and effort from its own row at launch where supported. An omitted setting can select the agent type's default. Reassess the purpose if scope or risk changes. An escalation never replaces independent review.
 3. If the preferred model is unavailable, choose the closest suitable authorized model. If only the effort is unavailable, keep the selected model and use the closest supported level within budget.
-4. Respect fixed, inherited or automatic settings. Report the actual model, effort and any coordination mode separately. Explain substitutions and mark unconfirmed settings as unverified.
+4. Respect fixed, inherited or automatic settings. The assigning lead compares the requested model, effort and coordination mode with the settings actually reported by the client for each participant. If the agent cannot see them, check authorized session metadata. Report substitutions and mark hidden settings unverified. A tier name does not establish the resolved model, and a displayed effort label cannot prove the effort applied.
 
 ## Fallbacks
 
 - If Claude Fable is unavailable for Exceptional work, use Claude Opus at Extra High if available within budget.
-- Gemini Hydrogen can cover Routine. Gemini Neon and Gemini Carbon can cover each other's assignments. If only Gemini Flash and Gemini Pro are available, use Flash for Routine and Pro for the other purposes.
+- In Antigravity, Gemini Hydrogen can cover Routine. Gemini Neon and Gemini Carbon can cover each other's assignments. Where only tiers are selectable, request `flash` for Routine and `pro` for other purposes. If only Helium and Hydrogen are available, use Helium for higher-reasoning work at the closest available effort. Report the actual substitution. The [client guide](provider-compatibility.md#delegate-work) explains how to check it.
 - For unlisted providers, prefer an efficient model for Routine and a strong reasoning model for the other purposes.
 
-Maintain the model families, effort levels, modes and fallbacks only here. Check the guides for [Codex](https://developers.openai.com/codex/models/), [Claude Code](https://code.claude.com/docs/en/model-config), [Gemini](https://ai.google.dev/gemini-api/docs/models) and [Antigravity](https://antigravity.google/docs/models/) against the choices available in your client.
+Maintain model choices and fallbacks here. When changing the Independent review row, check the corresponding launch settings in the [client reviewer definitions](provider-compatibility.md#start-an-independent-review) and retest them. Check the guides for [Codex](https://developers.openai.com/codex/models/), [Claude Code](https://code.claude.com/docs/en/model-config) and [Antigravity](https://antigravity.google/docs/models/) against the choices available in your client.

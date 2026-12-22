@@ -1,9 +1,10 @@
 # Company-Wide Engineering and Agent Instructions
 
-**Version:** 0.23
+**Version:** 0.24
 
 ## Scope and Applicability
 
+- The only Google AI client for this workflow is [Antigravity](provider-compatibility.md), including in projects that use only this standard. If running in the standalone Gemini app or Gemini CLI, stop and report that the task needs Antigravity. This client restriction grants no business role or additional access.
 - Sections 1-12 govern writing, modifying, testing, reviewing, and integrating code. Code includes application source, automated tests, executable scripts, and migrations. These engineering requirements do not govern ordinary chat, planning, instruction-file maintenance, or other non-code work.
 - Editing any `AGENTS.md`, including global and repository copies, is a direct instruction-file change. Do not create a session branch, implementation-agent assignment, issue, PR, approval request, mandatory independent review, build, or test cycle under these engineering rules solely to edit it. Apply the requested edit, preserve unrelated content, and read it back to verify the result. This exception applies whether or not the file is inside a Git repository. The Business repository requires a separate [review of its own guidance](../AGENTS.md#review-changes-to-this-repository) after direct edits, including its own `AGENTS.md`.
 - Work through planning with the user in the active session first. Record the resulting plan in the appropriate GitHub Project and Issues under Section 13. Planning, requirements refinement, Project and Issue updates, and creating or maintaining non-code planning templates do not require engineering delegation, TDD, code review, branches, commits, PRs, or merge approval. Do not create a PR or repository planning document as a substitute for the requested Project and Issue records.
@@ -206,7 +207,7 @@ When the user provides multiple requested changes:
 - Ensure each implementation agent follows applicable asynchronous programming and thread-management requirements.
 - Do not perform independent tasks sequentially when agent parallelization is available and appropriate.
 
-These delegation requirements apply when agent tools are available and their use is permitted by the active environment. If delegation is unavailable or prohibited, continue authorized implementation and available checks with one agent, disclose the limitation, and do not claim independent review or full completion while mandatory review remains outstanding. A separate self-review does not substitute for independent review.
+These requirements apply when agent tools are available and permitted. A delegated lead that cannot start specialists first returns those assignments to the coordinating session for dispatch under the [delegation fallback](../AGENTS.md#when-delegation-is-limited). In engineering-only projects, the top-level coordinator handles dispatch. If no permitted delegation route remains, continue authorized implementation and available checks with one agent, disclose the limitation, and do not claim independent review or full completion while mandatory review remains outstanding. Self-review cannot substitute for independent review.
 
 ### 6.2. Model Selection
 
@@ -291,7 +292,9 @@ Every completed code implementation task must undergo an independent adversarial
 
 The reviewing agent must be separate from the agent that implemented the changes.
 
-Start each new independent adversarial review assignment in a fresh-context review agent with no inherited conversation history from the coordinating agent, implementation agents, or their discussions. Use the client's isolation controls to disable history inheritance explicitly when available (for example, `fork_turns="none"` in Codex). If a subagent inherits the discussion, use a separate clean session with only the permitted review inputs. An agent that has already participated in planning, coordination, or implementation of the work under review cannot fulfill this fresh-context review requirement.
+Start each new independent adversarial review assignment in a fresh-context review agent with no inherited conversation history from the coordinating agent, implementation agents, or their discussions. Follow the [shared reviewer handoff](../roles/reviewer.md) and explicitly disable history inheritance with the [client's isolation controls](provider-compatibility.md#start-an-independent-review) where available. If a subagent inherits the discussion, use a separate clean session with only the permitted review inputs. An agent that has already participated in planning, coordination, or implementation of the work under review cannot fulfill this fresh-context review requirement.
+
+Keep the durable review history required by section 6.7. For each new PR review, give the reviewer a view of the actual changes and factual evidence without prior conclusions. Include the exact source and target revisions and, for final review, the proposed integration result. Defer access to PR descriptions, review outcomes and discussions that contain conclusions until initial findings are recorded. If the reviewer has already seen those conclusions, start a fresh review.
 
 Provide the reviewer with the original requirements and acceptance criteria, applicable instructions, actual code diff and relevant surrounding code, tests, and factual verification evidence. Do not provide implementation discussions, internal reasoning, or the coordinating or implementation agents' conclusions about correctness. The reviewer must record its initial findings before receiving the implementation team's responses or explanations. The same isolated review agent may re-review corrections within its existing review assignment using its findings, the implementation team's responses, updated code and tests, and factual verification evidence, without importing the implementation conversation history. A new review assignment must start in a fresh-context review agent; reuse of an existing review for a later requirement is permitted only under the conditions below. The reviewer must remain independent and must not implement corrections.
 
@@ -744,6 +747,10 @@ These naming and traceability rules apply to code implementation PRs. They do no
 - Do not claim the tracking workflow is complete until required remote updates have been verified. Keep technical implementation status distinct from outstanding tracking, publication, review, or integration steps.
 
 ## Revision History
+
+### Version 0.24
+
+- Specified Antigravity for Google sessions, clarified delegation when a lead cannot start specialists and separated initial review evidence from prior PR conclusions.
 
 ### Version 0.23
 

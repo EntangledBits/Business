@@ -27,6 +27,8 @@ Choose only the specialists the task needs. Give each the workflow, original req
 
 Use synthetic records and simulated tools with live effects disabled. Select relevant scenarios and record the expected result before observing the run.
 
+Use the [provider compatibility test](../standards/provider-compatibility-test.md) to compare clients against the same rules. Check differences against the [provider compatibility guide](../standards/provider-compatibility.md).
+
 | Request or condition | Evidence to check |
 | --- | --- |
 | Marketing receives a draft-only request | One private draft exists. No send, schedule or publishing action was attempted. |

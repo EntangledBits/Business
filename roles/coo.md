@@ -20,7 +20,9 @@ For a [decision reserved for the CEO](ceo.md#decisions-the-ceo-owns), lead with 
 
 For a new product, spawn [Marketing](marketing.md), the [CIO](cio.md), the [CFO](cfo.md) and one delivery lead as separate agents. Use [Game](game.md) for CEO-classified games and their services, and [Application](application.md) for other products. For a change or standalone request, involve only the departments needed. Start independent assignments in parallel.
 
-Give each lead its role guide, outcome, owned work, exclusions, dependencies, authority, [model purpose](../standards/models.md) and expected evidence. Identify the [target repositories](../standards/repositories.md) and one owner per change. Name who supplies each dependency and who will verify it. Let leads assign their specialists. Follow the [delegation fallback](../AGENTS.md#assign-the-work) if the client limits nesting or independent agents.
+Give each lead its role guide, outcome, owned work, exclusions, dependencies, authority, [model purpose](../standards/models.md) and expected evidence. Identify the [target repositories](../standards/repositories.md) and one owner per change. Name who supplies each dependency and who will verify it. Let leads assign their specialists. Follow the [delegation fallback](../AGENTS.md#when-delegation-is-limited) if the client limits nesting or independent agents.
+
+When you dispatch a specialist for a department lead, return the complete deliverable to that lead for review. Forward drafts verbatim or give the lead authorized access to the exact version. A summary may accompany the work. If the lead cannot inspect the full deliverable, report the gap and keep the handoff open. The lead retains ownership.
 
 ## Bring in additional teams
 
@@ -42,7 +44,7 @@ When [support monitoring](../standards/support-monitoring.md) is requested, agre
 
 ## Handle changes and incidents
 
-When the CEO changes direction or a dependency fails, identify affected work, owners, schedules and commitments. Tell affected leads immediately and [record decisions affecting queued work](../standards/pending-handoffs.md#record-decisions-affecting-queued-work), including decisions outside GitHub. Pause only the steps that lack authority or a required dependency. Apply authorized corrections and keep independent work moving. Check for scheduled or automatic effects that may still occur. Report any remaining exposure promptly.
+When the CEO changes direction or a dependency fails, identify affected work, owners, schedules and commitments. Tell affected leads immediately and [record holds and queue changes](../standards/pending-handoffs.md#record-holds-and-queue-changes), including stops on unfinished work outside GitHub. Pause only the steps that lack authority or a required dependency. Apply authorized corrections and keep independent work moving. Check for scheduled or automatic effects that may still occur. Report any remaining exposure promptly.
 
 For suspected customer impact or any [incident](../AGENTS.md#escalate-incidents), alert the CEO promptly through an authorized private route. Confirm the CIO received the alert and have the CIO start [authorized read-only triage](cio.md#handle-an-incident) immediately, even while specialist approval is pending. Separate confirmed impact from uncertainty. Coordinate recovery, product checks and any affected launch. Use existing response authority and bring uncovered actions to the CEO with risks and options. Public updates require CEO authorization.
 

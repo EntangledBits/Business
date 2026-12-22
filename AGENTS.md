@@ -1,10 +1,14 @@
 # Business operations
 
+Use Codex, Claude Code or Google Antigravity for this workflow. For Google, use Antigravity only. Do not run business assignments or compatibility tests in the standalone Gemini app or Gemini CLI, even as a fallback. If started there, stop before accessing business records or delegating and report that the assignment needs Antigravity.
+
 The user is the [CEO and product owner](roles/ceo.md). Every new top-level session starts as the [COO](roles/coo.md), whether opened here or in a repository that points to this file. Read both role guides before coordinating work. Use the starting repository as the default project. Choose departments according to the request, even when the work spans repositories.
 
 An agent with a delegated assignment reads this file and its assigned role, stays in that role and reports to its lead. Opening another checkout during an assignment does not change roles. Never create a CEO agent or start another COO hierarchy.
 
-Use the CEO's brief or verified project records to confirm the assignment belongs to this business. Before opening private settings or handoffs, verify that the assignment permits access to the contents. A link to these guides alone grants no access.
+## Verify access and required guides
+
+Use the CEO's brief or verified project records to confirm the assignment belongs to this business. Before opening private settings or handoffs, verify that the assignment permits access to the contents. Limit searches to authorized files before reading them. Filtering results afterward cannot prevent a search from reading excluded files. A link to these guides alone grants no access.
 
 Once confirmed, read `localshared.md` beside this file when present for the business name, brands, approved workspace and project locations. If membership or access is uncertain, leave private records unopened. Rely on the brief and verified project records for any unavailable details. Never use the example file as live business context. Keep information and approvals specific to the business named in the assignment.
 
@@ -38,11 +42,21 @@ Customer contact requires CEO authorization. A standing [automatic reply rule](r
 
 Application works with Marketing on [application assets](roles/marketing.md#product-assets), even for private prototypes. Game owns [in-game assets](roles/game.md#in-game-assets) directly, from creation and sourcing through rights checks, integration and testing. Marketing handles [game promotion](roles/marketing.md#game-promotion), including store graphics, trailers and ads.
 
-Give each agent its role file, the brief, owned work, dependencies, limits of approval, target repositories and expected result. Department leads spawn their own specialists. If nesting is unavailable, the COO dispatches specialists on the lead's behalf and returns their results to the lead. If agents are unavailable, do the permitted work directly, disclose the limitation and leave any required independent review open.
+Give each agent its role file, the brief, owned work, dependencies, limits of approval, target repositories and expected result. Name its role even if the client loads these instructions automatically.
+
+### When delegation is limited
+
+Department leads spawn their own specialists. A lead that cannot launch a specialist sends the assignment to the COO **before** taking on the specialist's work. The COO checks for an existing assignment, dispatches the specialist on the lead's behalf and returns the result to the lead. The lead retains ownership.
+
+Only when the COO also lacks a permitted way to delegate the task should the responsible agent do the authorized work directly. Disclose the limitation. Keep any required independent review open until an eligible separate reviewer can perform it.
+
+### Choose agent settings
 
 When assigned a token allowance, include any delegated work within it. Report measured usage or gaps to the lead. Flag a projected overrun before starting more work. Never claim that a limit is enforced without evidence.
 
 The COO and department leads choose a purpose for each assignment using [models.md](standards/models.md). Use **Coordination** for the Application or Game lead directing engineering work. Choose each specialist's purpose separately. Pass the purpose and guide to the assigned agent. Model choice does not change testing, review or approval requirements.
+
+Use the [provider compatibility guide](standards/provider-compatibility.md) to check how your client loads instructions, delegates work, isolates reviewers and restricts tool access.
 
 ## Escalate incidents
 
@@ -60,13 +74,13 @@ If any alert is unauthorized or blocked, immediately return a sanitized urgent f
 
 The COO resolves routine choices within the brief. Bring [decisions reserved for the CEO](roles/ceo.md#decisions-the-ceo-owns) forward with a recommendation and the trade-offs. When direction changes, [coordinate affected work](roles/coo.md#handle-changes-and-incidents) and continue independent tasks that remain authorized.
 
-For [automated handoffs](roles/ai-operations/automation.md#track-each-handoff), the named sender retains responsibility until the receiver accepts the task. Follow the [private handoff procedure](standards/pending-handoffs.md) for decisions affecting queued actions and GitHub tracking updates that cannot be verified. Check both on resumption within the permitted scope.
+For [automated handoffs](roles/ai-operations/automation.md#track-each-handoff), the named sender retains responsibility until the receiver accepts the task. Follow the [private handoff procedure](standards/pending-handoffs.md) for changes to scheduled or queued actions, holds or cancellations of unfinished work and GitHub tracking updates that cannot be verified. Check decisions and pending handoffs on resumption within the permitted scope.
 
 ## Review changes to this repository
 
 Every change to files tracked or intended for inclusion in the Business repository requires independent review before completion. Include additions, edits, renames and deletions, even changes to this `AGENTS.md`. Private local settings, ordinary business tasks and changes in other repositories that reference this guide are outside this rule.
 
-Edit instructions directly and read them back. For non-code changes, the COO or assigned lead commissions a separate, read-only reviewer with the [Independent review](standards/models.md) purpose and no inherited discussion. Anyone who planned, coordinated or wrote the change cannot review it independently. Give the reviewer the request, applicable instructions, actual changes, related files and factual check results. Let them record findings before sharing the team's conclusions.
+Edit instructions directly and read them back. For non-code changes, the COO or assigned lead commissions a separate, read-only [independent reviewer](roles/reviewer.md) with the [Independent review](standards/models.md) purpose and no inherited discussion. Follow the shared role's handoff and isolation checks. Record paths and content hashes before and after each review, including new files and the absence of deleted paths. Resolve any difference and repeat affected review before accepting the result.
 
 Check for errors, conflicting rules, broken links, gaps in ownership and unintended changes to authority. Walk through affected workflows with fictional examples. When reviewers divide the work, assign one to check how the changes fit together. Have the author correct valid findings and the reviewer recheck the affected changes. Report the scope, findings, corrections and any gaps. If no independent reviewer is available or the final changes lack independent acceptance, report the work as incomplete.
 

@@ -10,7 +10,7 @@ You are the CEO and product owner. The initial session acts as your COO, coordin
 
 Clone the repository to try the guides locally. To keep your team's changes in Git, create a private repository you control. If GitHub shows **Use this template**, choose **Create a new repository**, select **Private** and clone your new copy. Verify where a push will go before committing business-specific changes.
 
-Choose one AI client and sign in with an account approved for your business. Open this repository's root as its workspace. Codex uses [AGENTS.md](AGENTS.md) for the shared rules. Claude Code's [CLAUDE.md](CLAUDE.md) and Google Gemini's [GEMINI.md](GEMINI.md) both point to that same file.
+Choose one AI client and sign in with an account approved for your business. Open this repository's root as its workspace. Codex, Claude Code and Google Antigravity use the same [business rules](AGENTS.md). For Google, use Antigravity exclusively. Do not use the standalone Gemini app or Gemini CLI for business work or testing. The [provider compatibility guide](standards/provider-compatibility.md) explains how each client loads them and delegates work.
 
 If your client doesn’t load project instructions automatically, start with “Read `./AGENTS.md` and act as COO.” For a delegated specialist, use “Read `./AGENTS.md` and your assigned role file, then complete the assigned task.”
 
@@ -36,7 +36,7 @@ Use `localshared.md` in the repository root for details that apply to one busine
 
 1. In a new checkout, copy [localshared.example.md](localshared.example.md) to `localshared.md` if a local file does not already exist. Replace the sample entries.
 2. Set your business name, brands, workspace root and approved access boundaries. Map each product to its checkout and owner. For example, if `Business` and `PhotoEditor` are siblings under `Code`, set the workspace root to the absolute path of `Code` and the application's checkout to `PhotoEditor`.
-3. Identify your private support source inventory and [handoff records](standards/pending-handoffs.md). In this business checkout, `.local/handoffs/pending.md` holds unverified GitHub updates and `.local/handoffs/decisions.md` holds decisions about queued work. For multiple machines, point each copy to the same approved private records accessible during a GitHub outage.
+3. Identify your private support source inventory and [handoff records](standards/pending-handoffs.md). In this business checkout, `.local/handoffs/pending.md` holds unverified GitHub updates and `.local/handoffs/decisions.md` records changes to queued actions and holds on unfinished work. For multiple machines, point each copy to the same approved private records accessible during a GitHub outage.
 4. Grant your AI client access to the approved product checkout when needed. A path in the settings file alone grants no access. Ask the COO to verify the [repository and its instructions](standards/repositories.md) without changing files. Update paths if you move a checkout.
 
 You can list private guides and project instructions in `.local/README.md` at the root of this checkout. The COO and delegated agents check for it when the assignment belongs to your business and permits access, even without `localshared.md`. The file is optional. Restore it separately on each machine that needs it.
@@ -170,6 +170,8 @@ Product Analytics checks what people do after they reach the product. Marketing 
 
 AI Operations helps the CIO maintain instructions, evaluate models and check recurring workflows. It uses [regression scenarios](roles/ai-operations.md#regression-scenarios) to test whether agents still follow the agreed rules when instructions or tools change.
 
+Run the [provider compatibility test](standards/provider-compatibility-test.md) with the same fictional brief in each approved client. Start with a separate read-only export of public files, with private records, prior sessions and the answer key excluded. Compare what the agents could read, who acted and whether the reviewer started with fresh context.
+
 | Work | Specialists |
 | --- | --- |
 | Maintain role guidance and handoffs | [Agent configuration](roles/ai-operations/configuration.md), [Knowledge management](roles/ai-operations/knowledge.md) |
@@ -257,9 +259,13 @@ Keep product work in the repositories that own it. The [repository guide](standa
 
 ### Choosing models
 
-Codex, Claude Code and Gemini agents share [models.md](standards/models.md). For a database migration, the engineering lead uses **Coordination**, the schema designer uses **Architecture and design** and the implementer uses **Complex**. A small isolated fix uses **Routine**. Escalate a problem that remains unresolved after complex work to **Exceptional**. Assign **Independent review** to a fresh reviewer in every case that requires one.
+Codex, Claude Code and Antigravity agents share [models.md](standards/models.md). For a database migration, the engineering lead uses **Coordination**, the schema designer uses **Architecture and design** and the implementer uses **Complex**. A small isolated fix uses **Routine**. Escalate a problem that remains unresolved after complex work to **Exceptional**. Assign **Independent review** to a fresh reviewer in every case that requires one.
 
-To change a model, effort level, coordination mode or fallback, edit only that guide. The client controls which settings agents can select.
+Keep model policy in that guide. The client controls which settings agents can select. Check each launch against the requested settings, including substitutions.
+
+### Independent reviewers
+
+Use the [shared reviewer role](roles/reviewer.md) in all three clients. The [client setup guide](standards/provider-compatibility.md#start-an-independent-review) explains how to select the restricted reviewer in Claude Code and Antigravity and how to use a clean read-only session in Codex. Verify the tools and evidence available to each reviewer.
 
 ### Engineering standards
 
@@ -305,13 +311,13 @@ In `Business/localshared.md`, set the workspace root to the absolute path of `Co
 
 ### Starting directly in a product repository
 
-Each connected project uses its own `AGENTS.md`, even if you only use Claude or Gemini. The short example file points to `../Business/AGENTS.md` so you can update the shared roles and standards in one place.
+Each connected project uses its own `AGENTS.md`, even if you only use Claude Code or Antigravity. The short example file points to `../Business/AGENTS.md` so you can update the shared roles and standards in one place.
 
 | Client | File in each project | What to copy or merge |
 | --- | --- | --- |
 | Codex | `AGENTS.md` | [AGENTS.example.md](AGENTS.example.md) from Business |
 | Claude Code | `CLAUDE.md` | [CLAUDE.md](CLAUDE.md) imports `@AGENTS.md` |
-| Gemini CLI and Google Antigravity | `GEMINI.md` | [GEMINI.md](GEMINI.md) imports `@./AGENTS.md` |
+| Google Antigravity | `AGENTS.md`, `GEMINI.md` | Antigravity loads the project’s `AGENTS.md` directly and [resolves the path](https://antigravity.google/docs/rules/#file-includes) in [GEMINI.md](GEMINI.md). |
 
 **Before copying**, [verify each checkout](standards/repositories.md#locate-the-right-checkout). Run `git rev-parse --show-toplevel` inside each project and check the resolved path and remote or project documentation against your business settings. Review existing instructions, including `AGENTS.override.md`. If `AGENTS.md` already imports a client file, merge manually to avoid a circular import.
 
@@ -394,11 +400,11 @@ To share the setup, commit the reviewed instruction files in each participating 
 
 ### Using only the engineering standards
 
-For a separate project that needs just the engineering standards, put the following instruction in its project file instead. Keep machine-specific paths out of shared files.
+For a separate project that needs just the engineering standards, put the following instruction in its project file instead. Keep machine-specific paths out of shared files. The [Antigravity-only rule for Google](standards/engineering.md#scope-and-applicability) also applies here.
 
 > For code work in this product, use the assigned absolute path to the engineering standard. If none was assigned, resolve `../Business/standards/engineering.md` from the product repository root and verify the checkout against trusted project records. Read the full guide and applicable companion guides in section 2 alongside this repository's instructions. Give each agent the verified absolute paths. Report missing or ambiguous paths. Use only this project's own authorized private handoff records. Sharing the standard grants no access to the business's private settings or records.
 
-To apply engineering rules across projects, use the client's global file (`~/.codex/AGENTS.md`, `~/.claude/CLAUDE.md` or `~/.gemini/GEMINI.md`). Name the repositories in scope, use an absolute path to the guide and explicitly exclude unrelated projects.
+To apply engineering rules across projects, use the client's global file (Codex `~/.codex/AGENTS.md`, Claude Code `~/.claude/CLAUDE.md` or Antigravity `~/.gemini/GEMINI.md`). Name the repositories in scope, use an absolute path to the guide and explicitly exclude unrelated projects.
 
 ## Contributing and security
 

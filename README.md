@@ -367,7 +367,15 @@ foreach ($repo in 'PhotoEditor', 'Puzzle Game') {
 )
 ```
 
-For each **Review existing** message, merge the missing instructions or import from the table once. Preserve project-specific rules and resolve any conflicting startup roles. For a different layout, copy the files manually and adjust the fallback path in the project's `AGENTS.md` relative to its root. For example, `Code/apps/PhotoEditor/` needs `../../Business/AGENTS.md`. Give delegated agents the verified absolute paths, since the same relative path can lead elsewhere from an isolated worktree.
+For each **Review existing** message, merge the missing instructions or import from the table once. Preserve project-specific rules and resolve any conflicting startup roles. For a different layout, adjust the fallback in the project's `AGENTS.md` relative to its main checkout. For example, `Code/apps/PhotoEditor/` needs `../../Business/AGENTS.md`.
+
+### Start in a linked worktree
+
+Git does not copy untracked instructions into new worktrees. Older branches can also lack current guidance. Before starting a session, check the worktree's Git root, identity, local instructions and any active override. Match the worktree and its main checkout using `git worktree list --porcelain` and `git rev-parse --path-format=absolute --git-common-dir`. Verify the resolved paths and access before reading across checkouts. Keep the starting worktree as the project and use its own revision and local instructions.
+
+Supply the verified absolute shared guide, role and standards paths for delegated work. An assigned path takes precedence. Without one, resolve the example's sibling path from the verified main checkout. If the path is missing or ambiguous, report the gap and continue only unaffected work.
+
+If startup files are missing, use the [project setup table](#starting-directly-in-a-product-repository) to install or merge them in that authorized worktree, including any required project-specific instructions. For a temporary worktree that must stay clean, supply the same instructions and verified paths in the opening brief. Include the project, top-level or delegated role and required supplements. Verify the connection again after changing branches or recreating a worktree.
 
 ### Verify the connection
 

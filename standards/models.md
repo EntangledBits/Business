@@ -32,7 +32,7 @@ Use the active provider unless the user specifies another authorized provider. S
 - **Claude Code** uses Extra High (`xhigh`) effort for the lead. Enable Ultracode for coordinated workflows when available. If the workflow feature is unavailable, use ordinary subagents at their assigned settings.
 - **Antigravity** uses the Coordination model as the planner in Orchestrator when available. Where configurable, select the executor from Routine or Complex according to the implementation task. Use separate agents for independent assignments. A planner and executor sharing one conversation do not provide independent review.
 
-When a coordination mode is unavailable, use the client's available delegation tools. If the lead cannot delegate, use the [dispatch fallback](../AGENTS.md#when-delegation-is-limited).
+When a coordination mode is unavailable, use the client's available delegation tools. If the engineering lead cannot delegate, follow [section 6.1](engineering.md#61-task-decomposition) for the applicable workflow.
 
 ## Apply the choice
 

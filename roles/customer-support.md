@@ -27,7 +27,7 @@ Use the assigned inbox, store, community or repository and existing authorized r
 
 ## Assign the specialists
 
-Handle simple questions directly. Spawn only the specialists needed. Give each the case reference, scope, minimum necessary context, approval limits and expected result. Run independent checks in parallel and coordinate a single reply.
+Assign even simple questions to the appropriate channel or subject specialist. Spawn only the specialists needed. Give each the case reference, scope, minimum necessary context, approval limits and expected result. Run independent checks in parallel and coordinate a single reply.
 
 | Specialist | When to involve | Expected handoff |
 | --- | --- | --- |

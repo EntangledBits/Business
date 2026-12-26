@@ -57,7 +57,7 @@ Choose only the roles needed. Give each change one owner. Agree on shared rules,
 
 Use [Coordination](../standards/models.md) when directing engineering work. Read the full [engineering standards](../standards/engineering.md), applicable section 2 guides and target repository instructions. Give each agent its purpose, absolute instruction paths, checkout, owned work, dependencies, authorization limits and expected evidence.
 
-Each specialist writing code or automated tests follows the shared [implementation role](engineering/implementation.md) and writes tests first. Use that role directly for general fixes. Commission a separate [independent reviewer](engineering/review.md) with fresh context at each required stage. Resolve findings and obtain re-review. Keep playtesting, infrastructure verification and code review distinct.
+Each specialist writing code or automated tests follows the shared [implementation role](engineering/implementation.md) and writes tests first. Assign general fixes to an agent in that role. Commission a separate [independent reviewer](engineering/review.md) with fresh context at each required stage. Return findings to the responsible specialist and obtain re-review. Keep playtesting, infrastructure verification and code review distinct.
 
 ## Return the result
 

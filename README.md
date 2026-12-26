@@ -14,19 +14,19 @@ Choose one AI client and sign in with an account approved for your business. Ope
 
 **[Run the AI self-test](standards/provider-compatibility-test.md#run-the-ai-self-test)** to check your setup before using real business data. Open a separate read-only copy of the public guides and paste one prompt into a fresh session. You’ll get nine checks with evidence and a **PASS**, **FAIL** or **UNVERIFIED** result for each. Repeat after changing a model, client or guide and compare the same checks by ID.
 
-If your client doesn’t load project instructions automatically, start with “Read `./AGENTS.md` and act as COO.” For a delegated specialist, use “Read `./AGENTS.md` and your assigned role file, then complete the assigned task.”
+If your client doesn’t load project instructions automatically, start with “Read `./AGENTS.md` and act as COO.” For a delegated specialist, use “Read `./AGENTS.md`, your role instructions and the required guides, then complete the assigned task.”
 
 You can plan a product privately before connecting any external services. Try this first prompt with a sample product.
 
 > Read the business instructions and act as COO. Plan a mobile app for homeowners who lose track of repairs. The first release should let one person log a repair, set a due date and mark it complete offline. Leave out cloud sync and shared accounts. Give me a private proposal, the teams you would involve, the decisions I still own and any missing capabilities. Use fictional data. Don't build, provision, purchase, publish or contact anyone.
 
-Check that the COO identifies Application as the delivery lead, involves Marketing, the CIO and the CFO, and distinguishes proposals from approvals. Ask which [models and delegation features](#choosing-models) are actually available. If separate agents are unavailable, planning can continue. Required independent code review stays open until a fresh reviewer can perform it.
+Check that the COO identifies Application as the delivery lead, involves Marketing, the CIO and the CFO, and distinguishes proposals from approvals. Ask which [models and delegation features](#choosing-models) are actually available. If separate agents are unavailable, you and the COO can still plan. The COO reports [blocked assignments](AGENTS.md#when-delegation-is-limited) and keeps required independent reviews open.
 
 **Before asking for code**, [choose who can merge](#choose-who-can-merge). The engineering workflow allows the coordinator to merge a verified pull request under specific conditions.
 
 ## How the CEO and COO work together
 
-You are the only [CEO](roles/ceo.md). You set priorities, decide which trade-offs to accept and control spending and release. The [COO](roles/coo.md) chooses the team, resolves routine issues and checks the combined result. When a decision belongs to you, the COO brings a recommendation, the alternatives and what each would change.
+You are the only [CEO](roles/ceo.md). You set priorities, decide which trade-offs to accept and control spending and release. The [COO](roles/coo.md) plans with you and assigns work to department leads. Each lead delegates to specialists, checks their work and reports back. The COO compares the evidence and brings you the relevant figures, findings and recommendations. When a decision belongs to you, the COO explains the alternatives and what each would change.
 
 You can authorize several actions in one request. For example, after reviewing a draft you could say, “Publish this post on our site Friday at noon Central and prepare an email for my review.” Marketing can schedule the post and draft the email. If the site automatically emails subscribers and the two actions cannot be separated, Marketing keeps the post private and continues drafting the email. The COO brings the conflict to you.
 
@@ -93,6 +93,10 @@ If another $90 posts for that bill, spending reaches $240. The commitment falls 
 Support checks the documentation for that version, records the expected behavior and tests a safe example if a defect is suspected. The COO routes the evidence to Application, Game or the CIO. Support keeps the case through verification and follow-up. A standing reply rule can acknowledge the email while the investigation continues.
 
 ## Who owns what
+
+The COO launches only department leads. Those leads can choose from the lists below or [create a specialist](AGENTS.md#assign-specialists) by giving a separate agent instructions for one task. No new role file is needed. For example, Marketing could include this in a brief.
+
+> Act as a French Canadian proofreader reporting to Marketing. Compare the private invitation with the approved English copy and our glossary. Return a list of translation errors with suggested corrections, checking names, dates and prices. Use only the supplied material. Leave the draft unchanged and contact no one.
 
 | Role | Responsibility | Specialists |
 | --- | --- | --- |
@@ -196,7 +200,7 @@ Token limits apply only when you set them. The CFO and delivery lead include del
 
 ### Marketing specialists
 
-Marketing selects the specialists needed for each request. A standalone blog draft can go directly to the post specialist. For a launch, the team can share research and creative assets across channels while checking for duplicate announcements.
+For a standalone blog draft, the COO assigns Marketing, which briefs the post specialist and reviews the draft before returning it to the COO. For a launch, the team can share research and creative assets across channels while checking for duplicate announcements.
 
 | Work | Specialists |
 | --- | --- |
@@ -282,7 +286,7 @@ Start with the [shared engineering standards](standards/engineering.md) and the 
 - An import from [SQLite](standards/languages/sqlite.md) into [MariaDB](standards/languages/mariadb.md) uses both database guides. Check the destination server even when the same driver also supports MySQL.
 - For a [.NET worker](standards/frameworks/dotnet-workers.md), check which parts of the change involve [Azure services](standards/frameworks/azure-dotnet.md), [builds and publishing](standards/frameworks/msbuild.md), [WiX installers](standards/frameworks/wix.md), [Docker images](standards/frameworks/docker.md), [Kubernetes workloads](standards/frameworks/kubernetes.md) or [PowerShell](standards/languages/powershell.md).
 
-To add a shared guide, put language and SQL dialect conventions in `standards/languages/` and runtime or framework conventions in `standards/frameworks/`. Link the guide in section 2 and describe when it applies. Keep general principles in `engineering.md`. Follow [local business settings](#local-business-settings) for private supplements. When assigning work in another checkout, give authorized agents the absolute paths to this repository’s `AGENTS.md`, the assigned role, the shared standards and the applicable guides.
+To add a shared guide, put language and SQL dialect conventions in `standards/languages/` and runtime or framework conventions in `standards/frameworks/`. Link the guide in section 2 and describe when it applies. Keep general principles in `engineering.md`. Follow [local business settings](#local-business-settings) for private supplements. When assigning work in another checkout, give authorized agents the absolute paths to this repository’s `AGENTS.md`, any applicable role files, the shared standards and the applicable guides.
 
 ### Choose who can merge
 
@@ -381,7 +385,7 @@ For each **Review existing** message, merge the missing instructions or import f
 
 Git does not copy untracked instructions into new worktrees. Older branches can also lack current guidance. Before starting a session, check the worktree's Git root, identity, local instructions and any active override. Match the worktree and its main checkout using `git worktree list --porcelain` and `git rev-parse --path-format=absolute --git-common-dir`. Verify the resolved paths and access before reading across checkouts. Keep the starting worktree as the project and use its own revision and local instructions.
 
-Supply the verified absolute shared guide, role and standards paths for delegated work. An assigned path takes precedence. Without one, resolve the example's sibling path from the verified main checkout. If the path is missing or ambiguous, report the gap and continue only unaffected work.
+For delegated work, supply any task-specific role instructions and verified absolute paths to the shared guide, applicable role files and standards. An assigned path takes precedence. Without one, resolve the example's sibling path from the verified main checkout. If the path is missing or ambiguous, report the gap and continue only unaffected work.
 
 If startup files are missing, use the [project setup table](#starting-directly-in-a-product-repository) to install or merge them in that authorized worktree, including any required project-specific instructions. For a temporary worktree that must stay clean, supply the same instructions and verified paths in the opening brief. Include the project, top-level or delegated role and required supplements. Verify the connection again after changing branches or recreating a worktree.
 
@@ -410,7 +414,7 @@ To apply engineering rules across projects, use the client's global file (Codex 
 
 ## Contributing and security
 
-Changes to the Business repository, including its instructions and role guides, receive [independent review](AGENTS.md#review-changes-to-this-repository). A fresh reviewer checks the changes and any corrections before the COO reports completion.
+Changes to the Business repository, including its instructions and role guides, receive [independent review](AGENTS.md#review-changes-to-this-repository). The assigned department lead commissions a fresh reviewer to check the changes and any corrections. The COO verifies the review before reporting completion.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for reporting a problem, proposing a change and checking a handoff with fictional data. If an instruction could expose private information or let an agent exceed its authority, follow [SECURITY.md](SECURITY.md) before sharing details.
 

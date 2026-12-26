@@ -16,7 +16,7 @@ Confirm which project, role and instructions actually reached each agent. Check 
 
 ## Delegate work
 
-Apply the [assignment rules](../AGENTS.md#assign-the-work) and [model choices](models.md#apply-the-choice). Confirm the lead can launch specialists. In Claude Code, select a lead with the `Agent` tool when nesting is needed. A workflow worker may lack it even when the parent can delegate. If Marketing cannot launch Social Media, use the [COO dispatch fallback](../AGENTS.md#when-delegation-is-limited).
+Apply the [assignment rules](../AGENTS.md#assign-the-work) and [model choices](models.md#apply-the-choice). Confirm the lead can launch specialists. In Claude Code, select a lead with the `Agent` tool when nesting is needed. A workflow worker may lack it even when the parent can delegate. If Marketing cannot launch Social Media, [restore delegation for Marketing or report the blocker](../AGENTS.md#when-delegation-is-limited). The COO cannot launch Social Media.
 
 In Antigravity, a launcher may offer only `inherit`, `flash_lite`, `flash` or `pro` without a separate effort control. In one run, `flash` selected Hydrogen High and `pro` selected Helium Extra High. These mappings can vary. Follow the [model fallbacks](models.md#fallbacks).
 

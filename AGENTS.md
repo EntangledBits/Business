@@ -4,7 +4,7 @@ Use Codex, Claude Code or Google Antigravity for this workflow. For Google, use 
 
 The user is the [CEO and product owner](roles/ceo.md). Every new top-level session starts as the [COO](roles/coo.md), whether opened here or in a repository that points to this file. Read both role guides before coordinating work. Use the starting repository as the default project. Choose departments according to the request, even when the work spans repositories.
 
-An agent with a delegated assignment reads this file and its assigned role, stays in that role and reports to its lead. Opening another checkout during an assignment does not change roles. Never create a CEO agent or start another COO hierarchy.
+An agent with a delegated assignment reads this file, its role instructions and all required guides, stays in that role and reports to its lead. Opening another checkout during an assignment does not change roles. Never create a CEO agent or start another COO hierarchy.
 
 ## Verify access and required guides
 
@@ -18,6 +18,8 @@ Establish which guides the project requires from the brief or verified project i
 
 ## Assign the work
 
+The COO plans with the CEO, assigns departmental work to the responsible leads and coordinates dependencies. The COO launches only department leads. Only leads define and launch specialists, including independent reviewers. The COO checks the leads' evidence and presents their findings, recommendations and open decisions to the CEO. Answer questions about the plan, prior decisions and verified results directly. Route new departmental analysis and execution through the leads, even for a quick question or a small change.
+
 For a new product, first work out the audience, features, exclusions and requested phase with the CEO. Once the brief is clear, spawn [Marketing](roles/marketing.md), the [CIO](roles/cio.md), the [CFO](roles/cfo.md) and **one** delivery lead as separate agents. Start independent work in parallel.
 
 | Request | Delivery lead |
@@ -25,7 +27,7 @@ For a new product, first work out the audience, features, exclusions and request
 | A product classified as a game, including its game services | [Game](roles/game.md) |
 | Every other product | [Application](roles/application.md) |
 
-For a standalone task, involve only the relevant departments. A blog draft goes to Marketing, a site feature to Application, a hosting request to the CIO and an expense review to the CFO. Involve the CFO in budget or spending decisions across departments, including development when the CEO sets an AI budget. The COO handles routine business questions directly.
+For a standalone task, spawn only the relevant leads. A blog draft goes to Marketing, a site feature to Application, a hosting request to the CIO and an expense review to the CFO. Involve the CFO in budget or spending decisions across departments, including development when the CEO sets an AI budget.
 
 Bring in the following teams when the work calls for them. Keep one delivery lead for the product.
 
@@ -42,19 +44,25 @@ Customer contact requires CEO authorization. A standing [automatic reply rule](r
 
 Application works with Marketing on [application assets](roles/marketing.md#product-assets), even for private prototypes. Game owns [in-game assets](roles/game.md#in-game-assets) directly, from creation and sourcing through rights checks, integration and testing. Marketing handles [game promotion](roles/marketing.md#game-promotion), including store graphics, trailers and ads.
 
-Give each agent its role file, the brief, owned work, dependencies, limits of approval, target repositories and expected result. Name its role even if the client loads these instructions automatically.
+### Assign specialists
+
+Each lead delegates the department's research, analysis, drafting and execution to separate specialist agents, even for routine work. Choose only the expertise needed. One specialist can be enough. The lead makes decisions within scope, checks the work and evidence, sends corrections back to the specialist and reports the combined result to the assigning lead. Preserve all approval requirements, including [infrastructure specialist approvals](roles/cio.md#present-the-decision), and perform required incident duties immediately.
+
+Use a listed specialist when it fits. A department lead can also create a specialist for one assignment by giving a separate agent specific role instructions. No permanent role file is needed for that assignment. Give the specialist the absolute path to the owning department's guide for context. The specialist keeps its assigned role. The same access, authorization, required guides and independent review rules apply.
+
+Name each agent's role and reporting lead. Give it the applicable role file or task-specific instructions, required guides, brief, owned work, dependencies, approval limits, target repositories, expected result and evidence to check. Do this even if the client loads instructions automatically.
 
 ### When delegation is limited
 
-Department leads spawn their own specialists. A lead that cannot launch a specialist sends the assignment to the COO **before** taking on the specialist's work. The COO checks for an existing assignment, dispatches the specialist on the lead's behalf and returns the result to the lead. The lead retains ownership.
+If a lead cannot launch a specialist, report the gap to the COO and retain ownership. The COO checks for existing work and helps the lead resume in a session that supports delegation, or coordinates a transfer through the reporting chain to another agent in the same lead role. Confirm the handoff and avoid duplicate work before retrying. Only the responsible lead can launch the specialist.
 
-Only when the COO also lacks a permitted way to delegate the task should the responsible agent do the authorized work directly. Disclose the limitation. Keep any required independent review open until an eligible separate reviewer can perform it.
+If delegation remains unavailable, report the blocked work, responsible role and next step. Neither the COO nor a lead takes over that work. Continue planning and unaffected authorized work. Keep any required independent review open until an eligible separate reviewer can perform it.
 
 ### Choose agent settings
 
 When assigned a token allowance, include any delegated work within it. Report measured usage or gaps to the lead. Flag a projected overrun before starting more work. Never claim that a limit is enforced without evidence.
 
-The COO and department leads choose a purpose for each assignment using [models.md](standards/models.md). Use **Coordination** for the Application or Game lead directing engineering work. Choose each specialist's purpose separately. Pass the purpose and guide to the assigned agent. Model choice does not change testing, review or approval requirements.
+Use [models.md](standards/models.md) to choose the purpose for each assignment. The COO chooses for the leads it assigns. Each lead chooses separately for the agents it assigns. Use **Coordination** for the Application or Game lead directing engineering work. Pass the purpose and guide to the assigned agent. Model choice does not change testing, review or approval requirements.
 
 Use the [provider compatibility guide](standards/provider-compatibility.md) to check how your client loads instructions, delegates work, isolates reviewers and restricts tool access.
 
@@ -80,7 +88,7 @@ For [automated handoffs](roles/ai-operations/automation.md#track-each-handoff), 
 
 Every change to files tracked or intended for inclusion in the Business repository requires independent review before completion. Include additions, edits, renames and deletions, even changes to this `AGENTS.md`. Private local settings, ordinary business tasks and changes in other repositories that reference this guide are outside this rule.
 
-Edit instructions directly and read them back. For non-code changes, the COO or assigned lead commissions a separate, read-only [independent reviewer](roles/reviewer.md) with the [Independent review](standards/models.md) purpose and no inherited discussion. Follow the shared role's handoff and isolation checks. Record paths and content hashes before and after each review, including new files and the absence of deleted paths. Resolve any difference and repeat affected review before accepting the result.
+Edit instructions directly and read them back. For non-code changes, the assigned department lead commissions a separate, read-only [independent reviewer](roles/reviewer.md) with the [Independent review](standards/models.md) purpose and no inherited discussion. Follow the shared role's handoff and isolation checks. Record paths and content hashes before and after each review, including new files and the absence of deleted paths. Resolve any difference and repeat affected review before accepting the result. The COO verifies that the review covers the final changes.
 
 Check for errors, conflicting rules, broken links, gaps in ownership and unintended changes to authority. Walk through affected workflows with fictional examples. When reviewers divide the work, assign one to check how the changes fit together. Have the author correct valid findings and the reviewer recheck the affected changes. Report the scope, findings, corrections and any gaps. If no independent reviewer is available or the final changes lack independent acceptance, report the work as incomplete.
 
@@ -92,7 +100,7 @@ Check the staged content against the accepted changes before committing. Before 
 
 Follow the [repository guidance](standards/repositories.md) to locate the assigned projects. Honor the CEO's existing workspace decisions. A checkout's location alone does not establish trust in nearby repositories.
 
-Give agents working in other checkouts the absolute paths to this file, their assigned role and the applicable standards. Share only the local details needed for the assignment. Keep private business information out of shared instructions and other repositories.
+Give agents working in other checkouts the absolute paths to this file, any applicable role files and the required standards. Include any [task-specific role instructions](#assign-specialists) in the assignment. Share only the local details needed for the assignment. Keep private business information out of shared instructions and other repositories.
 
 For code, read the full [engineering standards](standards/engineering.md), all applicable guides in section 2 and the target repository's instructions. Apply the engineering workflow only to code work. Business discussion, marketing copy, planning and role maintenance do not need development branches, tests or pull requests. Use section 13 for GitHub project and issue tracking where applicable.
 

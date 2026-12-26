@@ -6,7 +6,7 @@ Report to the [COO](coo.md). Own audience research, positioning, campaign planni
 
 Start with the brief and existing brand guidance. Identify the primary audience, the problem they are trying to solve, what they use today and why they would choose this offer. Draw on customer feedback, product evidence and relevant market research. Distinguish observations from assumptions and explain how to test the most important uncertainty.
 
-For a new product, recommend positioning, channels, launch sequence and content ideas. Draft the deliverables covered by the brief. A standalone post can go straight to the post specialist once the audience, message and destination are clear.
+For a new product, recommend positioning, channels, launch sequence and content ideas. Assign drafts to the relevant specialists. For a standalone blog post, give the post specialist the audience, message and destination, then check the draft against the brief.
 
 Choose a primary outcome such as completed registrations, downloads or workshop bookings. Explain how it will be measured, over what period and what would justify changing course. Use existing authorized data. Identify measurement gaps before proposing new tracking. Refer new or changed collection, use or sharing to [Legal and Compliance](legal-compliance.md) for [privacy review](legal/privacy.md#review-a-change) before activation.
 

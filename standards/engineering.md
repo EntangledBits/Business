@@ -1,6 +1,6 @@
 # Company-Wide Engineering and Agent Instructions
 
-**Version:** 0.24
+**Version:** 0.25
 
 ## Scope and Applicability
 
@@ -207,7 +207,11 @@ When the user provides multiple requested changes:
 - Ensure each implementation agent follows applicable asynchronous programming and thread-management requirements.
 - Do not perform independent tasks sequentially when agent parallelization is available and appropriate.
 
-These requirements apply when agent tools are available and permitted. A delegated lead that cannot start specialists first returns those assignments to the coordinating session for dispatch under the [delegation fallback](../AGENTS.md#when-delegation-is-limited). In engineering-only projects, the top-level coordinator handles dispatch. If no permitted delegation route remains, continue authorized implementation and available checks with one agent, disclose the limitation, and do not claim independent review or full completion while mandatory review remains outstanding. Self-review cannot substitute for independent review.
+In projects using the Business roles, the responsible department lead coordinates engineering and assigns implementation, including small changes and corrections, to separate specialists. If the lead cannot launch them, follow the [delegation procedure](../AGENTS.md#when-delegation-is-limited). Leave blocked work open and continue unaffected work.
+
+In projects using only the engineering standards, the top-level coordinator handles dispatch. If no permitted delegation route remains, continue authorized implementation and available checks with one agent.
+
+In either workflow, disclose delegation limits. Self-review cannot substitute for independent review. Do not claim full completion while mandatory review remains outstanding.
 
 ### 6.2. Model Selection
 
@@ -264,7 +268,7 @@ Before a push, tag, PR creation or update, readiness change, queue entry, enabli
 
 - Each implementation agent must commit its scoped work, publish its branch, and open a PR whose base is the work session branch, not `main`. A draft PR may be opened early; mark it ready only when the implementation and applicable checks are ready for review.
 - Each agent PR must describe its task and resulting behavior, identify the agent and session, list dependencies, include the Section 8 verification evidence, and disclose limitations and baseline failures. Apply Section 12's restricted reporting rules to sensitive findings and evidence. Preserve a traceable link between the assignment, commits, PR, review findings, and their resolutions.
-- The coordinating agent must review the actual PR diff and test evidence, obtain the independent adversarial review required by Section 7, and require remediation and re-review of valid findings before accepting the PR. The coordinating agent cannot serve as the independent adversarial reviewer; that review must be performed by a separate fresh-context review agent meeting Section 7. If the coordinating agent implements or materially rewrites a correction, that work must also receive independent review under Section 7.
+- The coordinating agent must review the actual PR diff and test evidence, obtain the independent adversarial review required by Section 7, and require remediation and re-review of valid findings before accepting the PR. The coordinating agent cannot serve as the independent adversarial reviewer. That review must be performed by a separate fresh-context review agent meeting Section 7. Assign corrections under Section 6.1. Any correction implemented or materially rewritten by the coordinator also requires independent review under Section 7.
 - The coordinating agent approves and merges acceptable agent PRs into the session branch in dependency order, subject to repository permissions, required checks, and branch protections. Do not bypass required approvals or checks. If the hosting platform does not permit formal approval by the coordinating agent's authenticated account, record the substantive review and obtain any required eligible approval; do not claim a formal approval occurred when it did not.
 - Before merging, review the current PR head against the current session branch, resolve conflicts on the agent branch, and run the affected checks. Changes after review, including conflict resolutions that change behavior, require appropriate re-verification and independent re-review before merging.
 - Retain durable PR and review history. Follow the repository's permitted merge strategy and ensure the merge or squash commit links back to the agent PR; do not rely on transient chat messages as the only record.
@@ -747,6 +751,10 @@ These naming and traceability rules apply to code implementation PRs. They do no
 - Do not claim the tracking workflow is complete until required remote updates have been verified. Keep technical implementation status distinct from outstanding tracking, publication, review, or integration steps.
 
 ## Revision History
+
+### Version 0.25
+
+- Clarified specialist assignments for Business leads and kept the single-agent fallback for projects using only the engineering standards.
 
 ### Version 0.24
 

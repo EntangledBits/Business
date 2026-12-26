@@ -51,9 +51,9 @@ Use only the roles the brief needs. A small fix may need one implementer and a f
 
 For code, use the [Coordination purpose](../standards/models.md). Read the full [engineering standards](../standards/engineering.md), applicable section 2 guides and target repository instructions. Give each agent its purpose, absolute instruction paths, assigned checkout, owned work, dependencies, approval limits and expected evidence.
 
-A specialist writing code or tests also follows the shared [implementation role](engineering/implementation.md). That specialist owns the change and writes tests first. Use the shared role directly for general implementation. Coordinate overlapping edits and verify the integrated result across affected repositories.
+A specialist writing code or tests also follows the shared [implementation role](engineering/implementation.md). That specialist owns the change and writes tests first. Assign general implementation to an agent in that role. Coordinate overlapping edits and verify the integrated result across affected repositories.
 
-Commission a separate [independent reviewer](engineering/review.md) with fresh context at every required review stage. Design, testing, security assessments and infrastructure verification cannot substitute for that review. Address findings and obtain re-review under the engineering standards.
+Commission a separate [independent reviewer](engineering/review.md) with fresh context at every required review stage. Design, testing, security assessments and infrastructure verification cannot substitute for that review. Return findings to the responsible specialist and obtain re-review under the engineering standards.
 
 ## Return the result
 

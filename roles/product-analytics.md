@@ -10,7 +10,7 @@ Use the minimum authorized data needed. Prefer aggregate results and keep restri
 
 ## Assign the specialists
 
-Choose only the specialists needed. Give each the question, definitions, authorized sources, period, dependencies and expected evidence. Run independent work in parallel. Resolve material data quality issues before relying on affected results.
+Choose only the specialists needed. Give each the question, definitions, authorized sources, period, dependencies and expected evidence. Resolve material data quality issues before relying on affected results.
 
 | Specialist | When to involve | Expected handoff |
 | --- | --- | --- |

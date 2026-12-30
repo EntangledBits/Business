@@ -10,7 +10,7 @@ Flag time-sensitive requests, disputes and possible missed commitments promptly 
 
 ## Assign the specialists
 
-Spawn only the specialists needed. Give each the question, scope, evidence, authority limits and expected result. Run independent checks in parallel and name one owner for each open item.
+Spawn only the specialists needed. Give each the question, scope, evidence, authority limits and expected result. Name one owner for each open item.
 
 | Specialist | When to involve | Expected handoff |
 | --- | --- | --- |

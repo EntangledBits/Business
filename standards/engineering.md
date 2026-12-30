@@ -1,6 +1,6 @@
 # Company-Wide Engineering and Agent Instructions
 
-**Version:** 0.25
+**Version:** 0.26
 
 ## Scope and Applicability
 
@@ -194,24 +194,18 @@ Where an interface uses asynchronous commands, prevent unintended duplicate exec
 
 Before editing, inspect the workspace baseline, applicable repository instructions, and existing uncommitted or untracked changes. Preserve user work and unrelated changes. Never reset, discard, delete, or overwrite them without explicit authorization. Assign ownership of overlapping edits; if conflicting changes cannot be reconciled safely, pause the affected edit and ask for direction while continuing independent work.
 
-When the user provides multiple requested changes:
+Before implementation, establish testable acceptance criteria and identify applicable approved design references. An existing approved pattern may suffice. Resolve material gaps with the decision owner. For UI work, check a representative flow, states and accessibility against that direction early, before repeating a design across screens or platforms.
 
-- Decompose the request into distinct implementation tasks.
-- Assign each independently executable change to a separate agent.
-- Execute independent tasks in parallel whenever possible.
-- Identify dependencies between tasks before execution.
-- Coordinate tasks that modify overlapping files or shared functionality to avoid conflicting implementations.
-- Provide each agent with the complete requirements relevant to its assigned task.
-- Ensure all agents follow these engineering instructions.
-- Ensure each implementation agent follows mandatory Test-Driven Development requirements.
-- Ensure each implementation agent follows applicable asynchronous programming and thread-management requirements.
-- Do not perform independent tasks sequentially when agent parallelization is available and appropriate.
+- Group work by cohesive feature or functional area. Give one specialist end-to-end responsibility for each assignment, including tests, implementation, verification and related corrections where practical. Split at clear boundaries when scope, risk or dependencies would make effective independent review difficult. Avoid separate agents and PRs for individual classes, controls or other small details.
+- Map prerequisites, interfaces, shared files and existing owners first. Run independent work in parallel when the expected benefit justifies the coordination, token use and integration risk. Sequence overlapping work and avoid duplicate investigations. Follow sections 6.4–6.7 for branch isolation, agent PRs and dependency order even when scheduling work sequentially.
+- Use the smallest effective team. Available agent capacity is a ceiling. One implementation specialist often suits a small cohesive change, and two to four typically suit substantial work. These are guidelines. Scale up when genuinely independent work materially improves delivery. Department leads choose staffing within authority and budget without routine CEO approval. Reserve separate capacity for dedicated QA and independent review.
+- Give each agent a concise brief with all requirements relevant to its task, ownership, dependencies, limits, expected evidence and links to authoritative records. Avoid unnecessary history inheritance. Every agent must read and follow this standard and applicable instructions and guides directly under section 2. Every implementer follows TDD and applicable asynchronous and thread-management rules. Reviewers receive only the inputs allowed by section 7.
 
-In projects using the Business roles, the responsible department lead coordinates engineering and assigns implementation, including small changes and corrections, to separate specialists. If the lead cannot launch them, follow the [delegation procedure](../AGENTS.md#when-delegation-is-limited). Leave blocked work open and continue unaffected work.
+In projects using the Business roles, the responsible department lead coordinates engineering and assigns implementation, including small changes, corrections and conflict resolutions in sections 6.6–6.7, to separate specialists. If the lead cannot launch them, follow the [delegation procedure](../AGENTS.md#when-delegation-is-limited). Leave blocked work open and continue unaffected work.
 
 In projects using only the engineering standards, the top-level coordinator handles dispatch. If no permitted delegation route remains, continue authorized implementation and available checks with one agent.
 
-In either workflow, disclose delegation limits. Self-review cannot substitute for independent review. Do not claim full completion while mandatory review remains outstanding.
+In either workflow, disclose delegation limits. Self-checks cannot satisfy dedicated QA or independent review. Keep missing checks open and report partial completion. Never merge while QA or review required for that merge is outstanding.
 
 ### 6.2. Model Selection
 
@@ -230,18 +224,22 @@ The coordinating agent is responsible for:
 
 - Understanding the complete user request.
 - Decomposing requirements into implementation tasks.
-- Identifying acceptance criteria.
+- Establishing acceptance criteria and applicable design references under section 6.1.
 - Assigning a purpose under section 6.2 and reporting substitutions or unverified settings.
 - Providing agents with relevant requirements and context.
-- Coordinating dependencies and parallel execution.
+- Coordinating dependencies, integration points, platform coverage and dedicated QA under section 8.
 - Ensuring tests are written before implementation.
-- Resolving conflicting changes.
+- Coordinating resolution of conflicting changes under section 6.1.
 - Ensuring all requirements are implemented.
 - Ensuring applicable threading and asynchronous programming standards are followed.
 - Initiating independent adversarial code reviews.
 - Coordinating remediation of review findings.
 - Verifying the integrated result.
 - Ensuring the Definition of Done is satisfied.
+
+Plan around available CPU, memory, disk space, development tools and expected elapsed time and token use. Stagger heavy builds and tests when contention would slow delivery or distort results. Coordinate exclusive use of shared desktops, emulators and devices so interactive QA sessions never compete.
+
+Use completion signals and meaningful checkpoints. Avoid repeated polling, status requests and rereading unchanged files, logs or records when verified findings still apply. Preserve mandatory direct reads, state checks and independent inspection. Capture results, ownership and next steps in the authorized records, then release agents and shared resources promptly when assignments finish.
 
 Delegating implementation does not remove responsibility for the correctness of the final result.
 
@@ -257,7 +255,7 @@ Before a push, tag, PR creation or update, readiness change, queue entry, enabli
 
 ### 6.5. Agent Names, Branches, and Isolation
 
-- For larger changes with multiple implementation agents, name each agent according to its responsibility, for example `agentUI`, `agentDB`, or `agentTests`. Use distinct role or task suffixes when multiple agents have the same responsibility.
+- In the larger-change workflow, name each implementation agent according to its responsibility, for example `agentProfiles` or `agentBilling`. Use distinct role or task suffixes when multiple agents have the same responsibility.
 - Give each implementation agent its own branch created from the work session branch, for example `agentUI/add-new-profile-page` or `agentDB/add-profile-migration`. Include a concise task description and add a session identifier or unique suffix when needed to avoid branch collisions across sessions.
 - Give each implementation agent an isolated worktree or checkout on its assigned branch. Agents must not switch branches in a shared working directory, write to another agent's worktree, or commit directly to the session branch.
 - Record each assignment's agent name, responsibility, branch, starting session commit, dependencies, and acceptance criteria. Keep this mapping in the session's PR descriptions or another durable repository-approved record, and summarize it in the final handoff.
@@ -268,8 +266,8 @@ Before a push, tag, PR creation or update, readiness change, queue entry, enabli
 
 - Each implementation agent must commit its scoped work, publish its branch, and open a PR whose base is the work session branch, not `main`. A draft PR may be opened early; mark it ready only when the implementation and applicable checks are ready for review.
 - Each agent PR must describe its task and resulting behavior, identify the agent and session, list dependencies, include the Section 8 verification evidence, and disclose limitations and baseline failures. Apply Section 12's restricted reporting rules to sensitive findings and evidence. Preserve a traceable link between the assignment, commits, PR, review findings, and their resolutions.
-- The coordinating agent must review the actual PR diff and test evidence, obtain the independent adversarial review required by Section 7, and require remediation and re-review of valid findings before accepting the PR. The coordinating agent cannot serve as the independent adversarial reviewer. That review must be performed by a separate fresh-context review agent meeting Section 7. Assign corrections under Section 6.1. Any correction implemented or materially rewritten by the coordinator also requires independent review under Section 7.
-- The coordinating agent approves and merges acceptable agent PRs into the session branch in dependency order, subject to repository permissions, required checks, and branch protections. Do not bypass required approvals or checks. If the hosting platform does not permit formal approval by the coordinating agent's authenticated account, record the substantive review and obtain any required eligible approval; do not claim a formal approval occurred when it did not.
+- The coordinating agent must review the actual PR diff and test evidence, obtain the independent adversarial review required by Section 7, and require remediation and re-review of valid findings before accepting the PR. The coordinating agent cannot serve as the independent adversarial reviewer. That review must be performed by a separate fresh-context review agent meeting Section 7. Assign corrections under section 6.1. Only its single-agent fallback for projects using the engineering standards alone allows the coordinator to implement corrections. These also require independent review under section 7.
+- The coordinating agent approves and merges acceptable agent PRs into the session branch in dependency order, subject to repository permissions, required checks including any QA due at that stage, and branch protections. Do not bypass required approvals or checks. If the hosting platform does not permit formal approval by the coordinating agent's authenticated account, record the substantive review and obtain any required eligible approval; do not claim a formal approval occurred when it did not.
 - Before merging, review the current PR head against the current session branch, resolve conflicts on the agent branch, and run the affected checks. Changes after review, including conflict resolutions that change behavior, require appropriate re-verification and independent re-review before merging.
 - Retain durable PR and review history. Follow the repository's permitted merge strategy and ensure the merge or squash commit links back to the agent PR; do not rely on transient chat messages as the only record.
 - After agent PRs are merged, verify the combined session branch and perform the integrated review required by Section 7.6. Any integration fixes must receive applicable testing and independent review; use an additional agent PR for substantial delegated fixes.
@@ -277,15 +275,15 @@ Before a push, tag, PR creation or update, readiness change, queue entry, enabli
 ### 6.7. Final Pull Request and Smaller Changes
 
 - The coordinating agent must open a final work session PR from the session-host repository's session branch to `main` or the recorded integration-target repository and branch. It may open an early draft while agent integration or verification is outstanding; explicitly list that outstanding work. Include the overall change, linked agent PRs, agent and branch mapping, combined verification results, review outcomes, and any remaining release blockers. Apply Section 12's restricted reporting rules to sensitive details.
-- Verify the proposed integration result of the exact session head and the current target branch head using the repository's intended merge strategy. Run the affected builds, tests, and applicable integration checks on that result; a clean text merge or passing session-only checks are insufficient. Use a host-generated integration result or a safe isolated worktree or checkout without modifying the target branch. Resolve conflicts on the session branch, apply the required TDD and independent review to fixes, and verify the resulting integration again.
+- Verify the proposed integration result of the exact session head and the current target branch head using the repository's intended merge strategy. Run the affected builds, tests, and applicable integration checks on that result; a clean text merge or passing session-only checks are insufficient. Use a host-generated integration result or a safe isolated worktree or checkout without modifying the target branch. Resolve conflicts through the session branch using the assigned specialist and agent PR workflow of sections 6.1 and 6.5–6.6 or the applicable smaller-change path below. Apply the required TDD and independent review to fixes and verify the resulting integration again.
 - Record both repository identities, the exact session head commit, target branch and head commit, verified integration commit or equivalent reproducible result, merge strategy, check outcomes, and corresponding review evidence in the final PR or linked durable verification record. For a merge queue or batched integration, also record the candidate identity and contributing PR commits and order so the actual proposed target update can be reproduced.
 - Before merging the work session PR into the integration target, obtain an independent adversarial review of that actual final PR and its proposed integration result by a separate review agent, distinct from the coordinator and from every agent that implemented or modified the work under review. Use [Independent review](models.md) for this assignment. Reviewing individual agent PRs alone is insufficient: the final review must assess the complete session diff, requirements, tests and verification evidence, combined behavior, and interactions with the current integration target under Section 7. An existing integrated review may also fulfill this requirement only if it explicitly reviews the actual final PR and current proposed integration result with this independence.
 - Correct all valid, in-scope findings from the final review, add regression tests before fixing newly discovered behavioral defects, and obtain independent re-review of the corrections and affected integration. Record the review outcome, resolved findings, and explicit adversarial acceptance in durable PR history, with sensitive details restricted under Section 12. No unresolved in-scope findings may remain at merge. Obtain any additional formal approvals required by the repository from eligible reviewers; an agent's substantive acceptance does not substitute for a required host approval.
 - Normally promote the final PR to ready for review after all intended agent PRs are reviewed and merged, available session and proposed-integration checks are complete under Section 8.6, applicable integrated review is complete, and implementation blockers are resolved. Final-PR adversarial review and eligible formal approvals may still be requested or pending in this state. If a required check can start only after leaving draft or entering a validating merge queue, make the minimum repository-permitted transition needed to trigger it, report each gate's actual status with only missing or stale evidence marked pending, and keep the actual target update blocked until all merge gates are satisfied. Queue admission is permitted only when it cannot merge before those gates pass. A PR's host state does not itself establish verification, review acceptance, or merge readiness.
 - If the session head, target head, intended merge strategy, or actual integration candidate changes after verification or review, mark the affected recorded evidence and independent acceptance as stale for the new integration result. This includes changes to merge-queue batch composition or order even when the session and target heads are unchanged. Recompute that result, repeat affected checks, and refresh affected independent review evidence before claiming it is verified or performing an authorized merge. Existing evidence may be referenced where its continued applicability is explicitly assessed and recorded; it must not be represented as a fresh check run. If current integration verification cannot be performed, disclose the gap and report verification and merge as blocked; keep or return the PR to draft unless the host-only check transition above is necessary to obtain the missing evidence. Never allow that exception to enable an unverified merge.
-- Before an authorized merge, recheck the exact heads and actual candidate and require a repository-permitted merge mechanism that enforces the verified and independently accepted integration candidate, including source and target commits and any queue batch inputs, such as a validating merge queue or an equivalent conditional update. It must reject intervening candidate changes or validate the newly computed integration result with the required checks and affected independent review and acceptance before updating the target. A client-side check followed by an unconditional merge, or protection that checks only the source head, is insufficient. If any candidate input changes, refresh the affected evidence; if no mechanism can enforce this guarantee, report the merge as blocked without bypassing branch protections. Readiness for review, verified status, and merge readiness are separate statuses.
-- For implementation requests following this workflow, the coordinating agent is authorized to merge the final work session PR into the recorded integration target once all valid in-scope findings are fixed and independently accepted, current integration verification and required checks pass, eligible required approvals are obtained, the automatic effects check in section 6.4 passes and the safe merge mechanism above is available. No additional user confirmation is required solely because this is the final session merge. Honor any explicit user instruction to stop at a PR, withhold merging, or require approval, and all active environment permission requirements. After merging, verify and report the actual PR merge status and resulting target commit. If any gate remains unsatisfied, leave the PR unmerged and report the blocker.
-- For smaller, cohesive changes, use one implementation writer on the work session branch, with a separate independent reviewer; separate implementation-agent branches and intermediate PRs are not required. Required TDD, verification, and the final session-to-integration-target PR still apply. The coordinating agent must state which workflow it is using; cross-project changes or independent implementation streams should use the larger-change workflow under Section 6.1. Do not use the smaller-change exception to allow multiple implementation writers to share a worktree or bypass required delegation.
+- Before an authorized merge, recheck the exact heads and actual candidate and require a repository-permitted merge mechanism that enforces the verified and independently accepted integration candidate, including source and target commits and any queue batch inputs, such as a validating merge queue or an equivalent conditional update. It must reject intervening candidate changes or validate the newly computed integration result with the required checks, dedicated QA acceptance and affected independent review and acceptance before updating the target. A client-side check followed by an unconditional merge, or protection that checks only the source head, is insufficient. If any candidate input changes, refresh the affected evidence. If no mechanism can enforce this guarantee, report the merge as blocked without bypassing branch protections. Readiness for review, verified status, and merge readiness are separate statuses.
+- For implementation requests following this workflow, the coordinating agent is authorized to merge the final work session PR into the recorded integration target once all valid in-scope findings are fixed and independently accepted, current integration verification, dedicated QA acceptance and required checks pass, eligible required approvals are obtained, the automatic effects check in section 6.4 passes and the safe merge mechanism above is available. No additional user confirmation is required solely because this is the final session merge. Honor any explicit user instruction to stop at a PR, withhold merging, or require approval, and all active environment permission requirements. After merging, verify and report the actual PR merge status and resulting target commit. If any gate remains unsatisfied, leave the PR unmerged and report the blocker.
+- For smaller, cohesive changes, use one implementation writer in an isolated worktree or checkout on the work session branch, with dedicated QA and a separate independent reviewer. Separate implementation-agent branches and intermediate PRs are not required. Required TDD, verification and the final session-to-integration-target PR still apply. The coordinating agent must state which workflow it is using. Cross-project changes or independent implementation streams should use the larger-change workflow under sections 6.4–6.6. Do not use the smaller-change exception to allow multiple implementation writers to share a worktree or bypass required delegation.
 - When the user limits work to local changes or a required capability or permission is missing, continue authorized local work. Defer prohibited or unavailable steps, including publication, PRs and merges. Preserve revisions and review evidence. Report outstanding steps and keep the full workflow open until required checks, PRs and merges are complete.
 - For dependent local work only, the coordinator may base an isolated dependent branch on an exact prerequisite commit after its checks pass and an independent reviewer accepts that revision under section 7. Record the session base, prerequisite commit, review and dependency. Keep the session and target branches unchanged. If the prerequisite changes, refresh verification and acceptance before relying on it. Once integration is authorized and available, merge and verify the prerequisite PR first, bring the dependent work onto the updated session base and repeat affected checks and independent review before proceeding with its PR.
 - This workflow applies only to repository code changes. Editing AGENTS.md, planning in chat, maintaining planning templates, and updating Projects or Issues are excluded even when associated with a repository. Do not create branches or PRs solely for those activities; follow Scope and Applicability.
@@ -294,7 +292,7 @@ Before a push, tag, PR creation or update, readiness change, queue entry, enabli
 
 Every completed code implementation task must undergo an independent adversarial code review before it is considered complete. This requirement does not apply to AGENTS.md edits, planning, or other non-code work.
 
-The reviewing agent must be separate from the agent that implemented the changes.
+The reviewing agent works read-only and must be separate from the coordinator, implementers, test authors and dedicated QA for the work under review.
 
 Start each new independent adversarial review assignment in a fresh-context review agent with no inherited conversation history from the coordinating agent, implementation agents, or their discussions. Follow the [shared reviewer handoff](../roles/reviewer.md) and explicitly disable history inheritance with the [client's isolation controls](provider-compatibility.md#start-an-independent-review) where available. If a subagent inherits the discussion, use a separate clean session with only the permitted review inputs. An agent that has already participated in planning, coordination, or implementation of the work under review cannot fulfill this fresh-context review requirement.
 
@@ -416,10 +414,10 @@ Each review finding must include:
 
 ### 7.5. Remediation and Re-review
 
-- Return valid review findings to the implementing agent or an appropriate remediation agent.
+- Return valid review findings to the original implementing agent where practical, otherwise to an appropriate remediation agent under section 6.1.
 - Correct identified defects and violations.
 - Add regression tests before correcting newly discovered behavioral defects.
-- Repeat the review after corrections are made.
+- Repeat the review after corrections. The same isolated reviewer may recheck corrections and affected interactions within the assignment under section 7. Avoid duplicating accepted review of unchanged work only when its scope, evidence and independence still satisfy the requirement.
 - Do not dismiss valid findings simply to complete a task.
 - Do not introduce unrelated changes while addressing review findings.
 - Do not consider a task complete while valid, in-scope review findings remain unresolved.
@@ -427,7 +425,7 @@ Each review finding must include:
 
 ### 7.6. Integrated Review
 
-When multiple implementation agents contribute changes, or separately implemented change sets interact, review the combined implementation for integration issues. A separate reviewer participating in a single implementation does not by itself trigger an additional integrated review. The final review may cover both integration and task-level requirements if it inspects the actual combined changes and explicitly covers both.
+When multiple implementation agents contribute changes, or separately implemented change sets interact, review the combined implementation for integration issues. Having separate QA and review agents for one implementation does not by itself trigger an additional integrated review. A final review may cover integration and task-level requirements only when it explicitly inspects both scopes and meets each requirement in time. Never postpone required agent PR review until after merging or skip the actual final PR and candidate review under section 6.7.
 
 Verify that:
 
@@ -518,14 +516,22 @@ When delegating implementation tasks to agents:
 
 - Each implementation agent must follow the test-first development process.
 - Independent tasks may execute their TDD cycles in parallel.
-- For complex or high-risk tasks, prefer having a separate agent design the initial test cases directly from the requirements.
+- For complex or high-risk tasks, prefer having a separate agent design the initial test cases directly from the requirements. Dedicated QA may design cases. Anyone writing or modifying automated tests is an implementer for that work.
 - The implementation agent must satisfy both the original requirements and the applicable tests.
 - The adversarial review agent must independently assess the quality, completeness, and correctness of the tests.
 - The reviewing agent must identify missing test scenarios and insufficient assertions.
 - Additional tests must be added when the review identifies inadequate coverage.
 - Behavioral defects discovered during review must have regression tests written before they are corrected.
 
+Assign dedicated quality assurance (QA) for every code change, including small fixes. QA must be independent of implementation and distinct from adversarial review. Plan acceptance checks from the original criteria. Have QA exercise the user or system workflows and verify regression coverage, failure recovery and applicable accessibility on the exact candidate. Use regression tests before correcting defects found by QA, then recheck the affected workflows.
+
+Coordinate integrated workflow testing across related features and milestones where this saves duplicate setup or comprehensive manual runs. Record independent QA results for each milestone and criterion on its own candidate, with the revision, build, platform or device, environment, evidence and any gaps. Never defer a required check past its gate. Before the target update, QA must independently accept the actual proposed integration result under section 6.7. Preserve every required platform, browser, physical-device, automated, regression and final acceptance check. A simulator cannot satisfy a physical-device requirement.
+
 ### 8.6. Build and Verification Requirements
+
+Run focused tests during each TDD cycle. Schedule broader checks at the relevant agent PR, combined session, integration candidate and acceptance stages. Preserve existing coverage and assertions. Efficiency never justifies suppressing failures, weakening tests or omitting required runs.
+
+Where reuse is permitted, reference an identical completed check only after verifying and recording that its scope, exact revision or candidate, artifact, tests, dependencies, environment and configuration still apply. Link the original result and identify it as reused. Missing, stale or uncertain evidence cannot establish a pass. Repeat affected checks after changes and obtain renewed QA acceptance and independent review as applicable. Follow sections 6.6–6.7 for changes to heads, merge strategy or queue inputs. Never replace a required fresh run or candidate check with an earlier result.
 
 - Establish a relevant pre-change build and test baseline where feasible without disturbing user work. If a failure is discovered later, compare against the original baseline using a safe isolated copy or checkout when feasible; otherwise report its origin as unverified.
 - Build all affected projects.
@@ -583,6 +589,7 @@ A requested code change is complete only when all applicable requirements below 
 - Applicable UI responsiveness has been verified through available testing mechanisms.
 - Applicable failure paths and exception handling have been tested as required by Section 11.
 - Applicable security requirements, timeout behavior, and protection against stale operation results have been verified.
+- Dedicated QA has independently accepted each applicable milestone against its criteria and verified the current candidate for the scope being completed. All required platform, accessibility, physical-device and final acceptance checks have passed.
 
 ### Code Review
 
@@ -618,6 +625,7 @@ For code implementation and review work, the final response must accurately summ
 - Tests written.
 - Test-first development verification.
 - Build and test results.
+- Dedicated QA acceptance, candidate and platform coverage, including required physical devices and any missing checks.
 - Pre-existing failures, unverified failure origins, follow-up ownership, and any distinction between scoped completion and release readiness.
 - Adversarial code review results.
 - Review findings and their resolutions.
@@ -627,9 +635,15 @@ For code implementation and review work, the final response must accurately summ
 - Any exceptions to engineering requirements.
 - Outstanding issues, risks, or limitations.
 
-Keep the summary proportional to the complexity of the requested changes.
+Keep the summary proportional to the work and link detailed evidence separately. Lead with completed milestones, significant findings, blockers, risks and decisions needed. Skip repetitive updates without material changes. Preserve mandatory reporting and escalate suspected incidents immediately through the applicable restricted channels.
 
 Never claim that work, testing, or reviews were performed when they were not.
+
+### 10.1. Measuring efficiency
+
+Where practical, use existing authorized usage, timing, PR, review, QA and build records to compare similar work. Track tokens including delegated work, elapsed development time, implementation agent count, PRs and review cycles, repeated builds and tests, rework from integration conflicts and defects found by QA and independent review. Use consistent scope and baselines. For example, compare time spent resolving integration conflicts and repeating integration checks when that time is recorded.
+
+Use these findings to adjust future staffing, sequencing and verification schedules. Initial aspirations are 30–50% lower token use, 20–35% less development time and 40–60% less integration overhead. Report savings only when measured against comparable work. Leave unavailable figures unknown. Add no monitoring system or separate reporting burden. These goals never override correctness, quality, required checks, authority or budget limits.
 
 ## 11. Error Handling and Crash Prevention
 
@@ -701,7 +715,7 @@ Planning starts in the active session with the user and is then recorded in GitH
 - Work through goals, alternatives, scope, requirements, and decisions with the user in the active session. Then put the resulting overall plan, priorities, and sequencing in the GitHub Project and actionable requirements and acceptance criteria in repository Issues. Use PRs only for code implementation changes, review, and verification evidence. Link these records instead of maintaining conflicting copies.
 - In the Project description or README and linked planning Issues, record the objective, scope and exclusions, participating repositories, milestones or phases, dependencies, important decisions, shared designs, and overall acceptance criteria. Keep planning information in those records; do not create repository planning documents or planning PRs as an intermediate approval step.
 - Each executable issue must identify the problem or intended outcome, relevant context and references, scope and exclusions, testable acceptance criteria, dependencies or blockers, and applicable testing requirements. Include reproduction steps and expected versus actual behavior for bugs. Record unresolved decisions explicitly rather than inventing requirements.
-- Split large work into a parent planning issue and linked implementation issues or sub-issues where supported. Each implementation issue should be independently understandable; link shared context rather than duplicating it. Add relevant issues to the Project and use its established priority, status, and other fields.
+- Split large work into a parent planning issue and linked implementation issues or sub-issues where supported. Organize these around reviewable outcomes and dependencies. Make each issue independently understandable and link shared context. Add relevant issues to the Project and use its established priority, status, and other fields.
 - Search existing Projects and Issues before creating new records. Reuse applicable templates, labels, milestones, and Project fields. Do not create duplicate tracking systems or change shared workflow configuration without authorization.
 - Before posting information, use the authorized repository or Project audience. A Project can span repositories with different audiences; do not copy restricted issue content into a more broadly visible Project or PR. This information-handling check does not turn planning into a code approval workflow.
 
@@ -717,9 +731,9 @@ Planning starts in the active session with the user and is then recorded in GitH
 - An issue does not need to belong to a Project. Use Project context only when applicable; do not create a Project merely to satisfy a tracking requirement. A Project may contain draft items or PRs without an executable issue: reuse or create an issue in an authorized repository when appropriate. Sufficiently specified code work may proceed under a Project-named implementation PR; planning-only work stays in the Project and Issues without a PR.
 - Before implementation, retrieve the current issue body, all relevant comments, acceptance criteria, labels, state, parent and child issues, dependencies, linked PRs, and applicable Project context. For a Project, read the overall plan and enumerate its relevant work items across all pages; do not assume the visible view or first page is the whole backlog. Load linked specifications needed for the selected work and report inaccessible requirements.
 - Before code implementation, inspect the corresponding workspace, repository instructions, existing work, and integration target under Section 6. For planning, read the existing Project, Issues, and relevant context without starting the engineering workflow. Check for overlapping ownership before duplicating work; an assignee or an In Progress field alone does not establish an exclusive claim.
-- For an issue request, work on that issue and its authorized subtasks. Identify external prerequisites without silently taking ownership of unrelated issues. For a Project code implementation request, execute the scoped plan in dependency order, using established priorities to choose ready items and parallelizing independent code work under Section 6. A Project planning request does not start that engineering workflow. Membership in a Project is not sufficient to expand beyond the user's requested phase or scope.
+- For an issue request, work on that issue and its authorized subtasks. Identify external prerequisites without silently taking ownership of unrelated issues. For a Project code implementation request, execute the scoped plan in dependency order. Use established priorities to choose ready items and section 6.1 to decide which benefit from concurrent work. A Project planning request does not start that engineering workflow. Membership in a Project is not sufficient to expand beyond the user's requested phase or scope.
 - If the Project request is broad, record the initially selected work items and execution sequence before editing. Later backlog additions do not automatically expand the session. Clarify material scope ambiguity while continuing clearly authorized work.
-- Check that selected work has sufficient requirements and testable acceptance criteria. Resolve material gaps before implementing the affected behavior; use documented, low-risk assumptions for routine details.
+- Check that selected work has sufficient requirements, testable acceptance criteria and applicable approved design references. Resolve material gaps before implementing the affected behavior. Use documented, low-risk assumptions for routine details.
 - Record links to the applicable Project and Issues, scope, dependencies, and next steps in those records. For code implementation, also record branch and agent ownership and follow Sections 6-12; loading an issue does not bypass TDD, independent review, or the code session and final-PR workflow. For planning and other non-code work, do not create those engineering artifacts or require their approval.
 
 ### 13.4. PR Naming and Traceability
@@ -736,6 +750,10 @@ These naming and traceability rules apply to code implementation PRs. They do no
 
 ### 13.5. Progress, Completion, and Handoff
 
+Maintain essential engineering and support documentation, decisions, tracking, test evidence and resumable handoffs throughout development. Link each code milestone to its criteria, exact candidate, QA outcomes and review evidence even when one campaign covers several milestones. Keep release requirements current.
+
+By default, prepare polished marketing materials, illustrated user guides and finalized help once planned development for the release is substantially complete and the workflows are stable. Avoid regenerating them throughout implementation. In projects using Business roles, Marketing may contribute research, positioning and design requirements early. Coordinate needed application assets with Marketing throughout. Game retains ownership of in-game assets. The CEO can change this timing. Preparation grants no publication authority.
+
 - Use the Project's actual workflow fields and allowed values. Map conceptual states such as planned, ready, in progress, blocked, in review, and done to the existing workflow; do not assume a particular schema or invent unsupported field values. Track blockers in the issue when the Project has no equivalent state.
 - Update tracking records at meaningful transitions: planning progress, a material plan or scope decision, a blocker, and handoff; for code work, also record implementation start, PR readiness, review outcomes, and integration. Keep updates concise and link durable evidence rather than posting repetitive logs. Re-read relevant state before updating; preserve human edits and reconcile competing changes.
 - When blocked, record the reason, affected acceptance criteria, next action, and responsible party when known. Continue authorized independent items. Do not mark blocked work complete or treat an inaccessible dependency as satisfied.
@@ -751,6 +769,10 @@ These naming and traceability rules apply to code implementation PRs. They do no
 - Do not claim the tracking workflow is complete until required remote updates have been verified. Keep technical implementation status distinct from outstanding tracking, publication, review, or integration steps.
 
 ## Revision History
+
+### Version 0.26
+
+- Organized specialist ownership and parallel work around dependencies, capacity and reviewable outcomes. Coordinated dedicated QA, verification and evidence across milestones. Clarified review timing, documentation, reporting and lightweight efficiency measures.
 
 ### Version 0.25
 

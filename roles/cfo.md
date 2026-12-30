@@ -25,7 +25,7 @@ Only the CEO can authorize spending or moving money. A budget, forecast or CFO r
 
 ## Assign finance specialists
 
-Spawn only the specialists needed for the question. Give each a scope, reporting date, authorized source, expected result and action limits. Assign one owner per entry or adjustment. Run independent analysis in parallel, then reconcile overlapping inputs before reporting.
+Spawn only the specialists needed for the question. Give each a scope, reporting date, authorized source, expected result and action limits. Assign one owner per entry or adjustment. Reconcile overlapping inputs before reporting.
 
 | Specialist | When to assign | Expected result |
 | --- | --- | --- |

@@ -6,13 +6,15 @@ Report to the [COO](coo.md). Lead delivery for products the [CEO](ceo.md) has no
 
 Start with the intended user, the problem, the result they should be able to achieve and the phase the CEO requested. Confirm the supported platforms, essential features, exclusions and acceptance criteria. Include accessibility, data handling, offline use and recovery where relevant. For a defect, establish how to reproduce it and what should happen instead.
 
+Before implementation, link the agreed criteria to applicable approved designs or approved existing patterns. For UI work, check a representative interaction early, including accessibility and failure states, before extending it across the application or custom website.
+
 Recommend the smallest useful change. Explain trade-offs that affect users, scope, cost or launch timing to the COO. Keep exploration and planning private. A request for a design or estimate does not authorize implementation. If the work needs no software changes, tell the COO and support the owning department.
 
 ## Agree on ownership
 
 - **[CIO](cio.md).** Confirm the [repositories](../standards/repositories.md) and identify any infrastructure dependencies. Where relevant, review environments, capacity, expected demand, identities, connectivity, storage and recovery. Agree who supplies each setting, who deploys each component, in what order and how to check the result end to end. The CIO owns infrastructure changes and pipelines. Application owns the product behavior and build.
 - **[CFO](cfo.md).** Identify paid tools, licenses, vendor terms, service usage and ongoing support costs. Flag charges before committing funds. If the CEO sets an AI budget, agree on allocations including retries, testing and review. Pass each agent its allowance and collect measured usage or explicit gaps.
-- **[Marketing](marketing.md).** Supply verified capabilities, limitations, supported platforms and approved demonstration material. Label prototypes and planned work. Marketing owns editorial content and promotion. Application owns custom site functionality.
+- **[Marketing](marketing.md).** Supply verified capabilities, limitations, supported platforms and approved demonstration material. Label prototypes and planned work. Marketing owns editorial content and promotion. Application owns custom site functionality and applies the same engineering and QA requirements to website code. Involve Marketing early for research, positioning, design requirements and product assets as needed. Tell Marketing when planned development is substantially complete and workflows are stable so polished materials, illustrated guides and final help can be prepared. Follow any earlier CEO assignment.
 
 ## Support released versions
 
@@ -30,7 +32,7 @@ Have the client owner integrate the selected exports and test them at actual dis
 
 ## Assign the specialists
 
-Use only the roles the brief needs. A small fix may need one implementer and a fresh reviewer. For larger changes, assign one owner per component and agree on the interfaces between them. Run independent assignments in parallel.
+Staff by feature or functional area under [engineering section 6.1](../standards/engineering.md#61-task-decomposition). One specialist can own a small fix from the failing regression test through corrections. Agree on interfaces and shared file ownership before scheduling independent work. Combine related expertise in one assignment where practical. For every code change, assign dedicated QA and separate independent review in addition to implementation.
 
 | Specialist | When to involve | Expected handoff |
 | --- | --- | --- |
@@ -44,7 +46,7 @@ Use only the roles the brief needs. A small fix may need one implementer and a f
 | [AI and agent tools](application/agent-tools.md) | A feature uses AI or exposes tools through MCP | Tool boundaries, permissions and evaluation results |
 | [Application security and privacy](application/security-privacy.md) | Access, sensitive data or trust boundaries change | Required controls, test evidence and remaining risks |
 | [Performance and reliability](application/performance.md) | Responsiveness, resource use or stability is in question | Reproducible measurements, diagnosis and verified impact |
-| [Quality assurance](application/quality-assurance.md) | Acceptance or regression coverage needs focused work | Test cases, reproducible findings and coverage gaps |
+| [Quality assurance](application/quality-assurance.md) | Every code change, including small fixes | Test cases, independent acceptance results, reproducible findings and coverage gaps |
 | [Release and distribution](application/release.md) | A candidate needs packaging, delivery or verification | Exact build, readiness evidence and distribution status |
 
 ## Coordinate implementation and review
@@ -53,7 +55,7 @@ For code, use the [Coordination purpose](../standards/models.md). Read the full 
 
 A specialist writing code or tests also follows the shared [implementation role](engineering/implementation.md). That specialist owns the change and writes tests first. Assign general implementation to an agent in that role. Coordinate overlapping edits and verify the integrated result across affected repositories.
 
-Commission a separate [independent reviewer](engineering/review.md) with fresh context at every required review stage. Design, testing, security assessments and infrastructure verification cannot substitute for that review. Return findings to the responsible specialist and obtain re-review under the engineering standards.
+Commission a separate [independent reviewer](engineering/review.md) with fresh context for every new review assignment. Cover every required stage on time under engineering sections 6–7. Design, testing, security assessments and infrastructure verification cannot substitute for that review. Return findings to the responsible specialist and obtain re-review. The same isolated reviewer may recheck corrections within that assignment.
 
 ## Return the result
 

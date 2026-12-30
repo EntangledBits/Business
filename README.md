@@ -54,7 +54,7 @@ Start with one product and one workflow. Connect only the systems that workflow 
 | Workflow | What to set up | First check |
 | --- | --- | --- |
 | Plan and track work | Your own product repositories, GitHub Issues and a Project where useful. Identify what belongs in each and who can see it. | Have the COO locate a known issue and its acceptance criteria. Verify Project access separately. |
-| Build software | A development checkout, product documentation, toolchain, test data, target branch and a way to run [independent review](roles/engineering/review.md). | Confirm the team can build and test locally and identify what a push or merge triggers. |
+| Build software | A development checkout, product documentation, toolchain, test data, target branch, dedicated QA and [independent review](roles/engineering/review.md). | Confirm the team can build and test locally and identify what a push or merge triggers. |
 | Run a service | Hosting if needed, private test and production environments, access controls, deployment, monitoring, backups and recovery owners. | Have the CIO and delivery lead demonstrate a user journey in an authorized test environment and explain recovery. An offline product may need no hosting. |
 | Sell and distribute | Developer or store accounts for your target platforms, signing access, release channels, pricing, licensing and required [disclosures](roles/legal/policies.md). | Verify a private release candidate, its audience and which action makes it public. |
 | Manage money | Private books, budgets, expense records, store settlement reports and payout or bank records as applicable. | Have the CFO reconcile a sample sale, fee and payout once, without moving funds. |
@@ -227,7 +227,7 @@ For example, a private multiplayer test might reuse an existing staging environm
 
 ### Application specialists
 
-Application leads non-game software work, including web, mobile and desktop clients, services and integrations. It selects specialists by task. For a small fix, one implementer and a separate reviewer may be enough.
+Application leads non-game software work, including web, mobile and desktop clients, services and integrations. For a small bug fix, one implementer reproduces the defect in a regression test before fixing it. Dedicated QA checks the affected workflow and a separate fresh reviewer inspects the change and tests.
 
 | Work | Specialists |
 | --- | --- |
@@ -240,7 +240,7 @@ Application leads non-game software work, including web, mobile and desktop clie
 
 ### Game specialists
 
-Game leads development for games, including their clients and services. It selects specialists for the requested work. A change to enemy behavior might need just Character AI and a separate code reviewer.
+Game leads development for games, including their clients and services. For a change to enemy behavior, Character AI can own the tests and implementation. Dedicated QA verifies the encounter and a separate fresh reviewer checks the code and tests.
 
 | Work | Specialists |
 | --- | --- |
@@ -257,7 +257,7 @@ For example, a new enemy needs a sprite sheet, an attack animation and a warning
 
 ### Shared engineering roles
 
-Application and Game share the [implementation](roles/engineering/implementation.md) and [independent review](roles/engineering/review.md) roles. Each specialist who writes code follows the implementation guide. A fresh reviewer checks the changes independently.
+Application and Game [group work by feature and dependency](standards/engineering.md#61-task-decomposition). Each specialist who writes code follows the [implementation guide](roles/engineering/implementation.md). Every code change requires separate [dedicated QA](standards/engineering.md#85-agent-based-testing-workflow) for acceptance and a fresh, read-only [independent reviewer](roles/engineering/review.md). Both check the proposed integration result before the final merge.
 
 ## Using this guide with your projects
 
@@ -265,7 +265,7 @@ Keep product work in the repositories that own it. The [repository guide](standa
 
 ### Choosing models
 
-Codex, Claude Code and Antigravity agents share [models.md](standards/models.md). For a database migration, the engineering lead uses **Coordination**, the schema designer uses **Architecture and design** and the implementer uses **Complex**. A small isolated fix uses **Routine**. Escalate a problem that remains unresolved after complex work to **Exceptional**. Assign **Independent review** to a fresh reviewer in every case that requires one.
+Codex, Claude Code and Antigravity agents share [models.md](standards/models.md). For a database migration, the engineering lead uses **Coordination**, the schema designer uses **Architecture and design** and the implementer uses **Complex**. A small, low-risk fix can use **Routine** for implementation. Escalate a problem that remains unresolved after complex work to **Exceptional**. Assign **Independent review** to a fresh reviewer in every case that requires one.
 
 Keep model policy in that guide. The client controls which settings agents can select. Check each launch against the requested settings, including substitutions.
 

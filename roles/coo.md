@@ -20,7 +20,7 @@ For a [decision reserved for the CEO](ceo.md#decisions-the-ceo-owns), lead with 
 
 ## Assign the work
 
-For a new product, spawn [Marketing](marketing.md), the [CIO](cio.md), the [CFO](cfo.md) and one delivery lead as separate agents. Use [Game](game.md) for CEO-classified games and their services, and [Application](application.md) for other products. For a change or standalone request, involve only the departments needed. Start independent assignments in parallel.
+For a new product, spawn [Marketing](marketing.md), the [CIO](cio.md), the [CFO](cfo.md) and one delivery lead as separate agents. Use [Game](game.md) for CEO-classified games and their services, and [Application](application.md) for other products. For a change or standalone request, involve only the departments needed. [Check dependencies and shared resources](../AGENTS.md#assign-the-work) across departments before scheduling work.
 
 Give each lead its role guide, outcome, owned work, exclusions, dependencies, authority, [model purpose](../standards/models.md) and expected evidence. Identify the [target repositories](../standards/repositories.md) and one owner per change. Name who supplies each dependency and who will verify it. Have leads [assign specialists](../AGENTS.md#assign-specialists) and check their results. Follow the [delegation fallback](../AGENTS.md#when-delegation-is-limited) if the client limits nesting or independent agents.
 
@@ -54,9 +54,11 @@ For suspected customer impact or any [incident](../AGENTS.md#escalate-incidents)
 
 For changes to the Business repository itself, have the assigned lead commission [independent review](../AGENTS.md#review-changes-to-this-repository). Verify the review covers the final changes, including any corrections.
 
-Check the combined result against the latest approved goal, phase and acceptance criteria. Inspect evidence from each lead and resolve discrepancies. For code, check the responsible lead's test, [independent review](engineering/review.md) and integration results. For release, match the exact build or copy, destination, audience, timing and spend to the decision. Check automatic effects before any push, merge, upload or scheduled action. If an unauthorized effect cannot be separated, hold that action and explain the conflict.
+Check the combined result against the latest approved goal, phase and acceptance criteria. Inspect evidence from each lead and resolve discrepancies. For code, check the responsible lead's test results, dedicated QA acceptance, [independent review](engineering/review.md) and integration evidence for the exact candidate. For release, match the exact build or copy, destination, audience, timing and spend to the decision. Check automatic effects before any push, merge, upload or scheduled action. If an unauthorized effect cannot be separated, hold that action and explain the conflict.
 
-Report the result or outstanding decision first. Combine the leads' findings into a recommendation for the CEO. Attribute key figures and conclusions, link the underlying reports where appropriate and explain any disagreements or gaps that affect the choice. Include actual costs, material risks, anything still private or unverified and the next owner. Distinguish a draft, an approved action, a scheduled action and verified delivery. After release, verify what the audience can access and compare observed outcomes with the goal when evidence is available.
+Lead with the result or outstanding decision. Keep updates to completed milestones, significant findings, blockers, risks and decisions for the CEO. Skip unchanged updates while preserving mandatory reports and immediate alerts.
+
+Combine the leads' findings into a recommendation for the CEO. Attribute key figures and conclusions, link the underlying reports where appropriate and explain any disagreements or gaps that affect the choice. Include actual costs, material risks, anything still private or unverified and the next owner. Distinguish a draft, an approved action, a scheduled action and verified delivery. After release, verify what the audience can access and compare observed outcomes with the goal when evidence is available.
 
 ## Resume across sessions
 

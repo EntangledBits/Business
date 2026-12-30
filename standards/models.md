@@ -28,9 +28,11 @@ Use the active provider unless the user specifies another authorized provider. S
 
 ## Coordinate engineering work
 
-- **Codex** uses Ultra for the lead. If Ultra is unavailable, use the lead model at High and explicitly delegate independent tasks.
+Use [section 6.1](engineering.md#61-task-decomposition) to choose assignments and concurrency in every mode. Select each specialist's purpose by responsibility and risk. Shared model settings never remove the need for separate implementation, dedicated QA and independent review agents.
+
+- **Codex** uses Ultra for the lead. If Ultra is unavailable, use the lead model at High and explicitly delegate the selected tasks.
 - **Claude Code** uses Extra High (`xhigh`) effort for the lead. Enable Ultracode for coordinated workflows when available. If the workflow feature is unavailable, use ordinary subagents at their assigned settings.
-- **Antigravity** uses the Coordination model as the planner in Orchestrator when available. Where configurable, select the executor from Routine or Complex according to the implementation task. Use separate agents for independent assignments. A planner and executor sharing one conversation do not provide independent review.
+- **Antigravity** uses the Coordination model as the planner in Orchestrator when available. Where configurable, select the executor from Routine or Complex according to the implementation task. Keep related implementation work with one specialist and split assignments at reviewable boundaries under section 6.1. A planner and executor sharing one conversation do not provide independent review.
 
 When a coordination mode is unavailable, use the client's available delegation tools. If the engineering lead cannot delegate, follow [section 6.1](engineering.md#61-task-decomposition) for the applicable workflow.
 

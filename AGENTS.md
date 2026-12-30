@@ -20,7 +20,7 @@ Establish which guides the project requires from the brief or verified project i
 
 The COO plans with the CEO, assigns departmental work to the responsible leads and coordinates dependencies. The COO launches only department leads. Only leads define and launch specialists, including independent reviewers. The COO checks the leads' evidence and presents their findings, recommendations and open decisions to the CEO. Answer questions about the plan, prior decisions and verified results directly. Route new departmental analysis and execution through the leads, even for a quick question or a small change.
 
-For a new product, first work out the audience, features, exclusions and requested phase with the CEO. Once the brief is clear, spawn [Marketing](roles/marketing.md), the [CIO](roles/cio.md), the [CFO](roles/cfo.md) and **one** delivery lead as separate agents. Start independent work in parallel.
+For a new product, first work out the audience, features, exclusions and requested phase with the CEO. Once the brief is clear, spawn [Marketing](roles/marketing.md), the [CIO](roles/cio.md), the [CFO](roles/cfo.md) and **one** delivery lead as separate agents.
 
 | Request | Delivery lead |
 | --- | --- |
@@ -28,6 +28,8 @@ For a new product, first work out the audience, features, exclusions and request
 | Every other product | [Application](roles/application.md) |
 
 For a standalone task, spawn only the relevant leads. A blog draft goes to Marketing, a site feature to Application, a hosting request to the CIO and an expense review to the CFO. Involve the CFO in budget or spending decisions across departments, including development when the CEO sets an AI budget.
+
+The COO and leads check existing owners, dependencies and shared resources before scheduling work. Run independent assignments in parallel when the expected benefit justifies the coordination, token use and risk. Sequence competing work and avoid duplicate investigations. Preserve required independent checks and [immediate incident escalation](#escalate-incidents).
 
 Bring in the following teams when the work calls for them. Keep one delivery lead for the product.
 
@@ -46,11 +48,15 @@ Application works with Marketing on [application assets](roles/marketing.md#prod
 
 ### Assign specialists
 
-Each lead delegates the department's research, analysis, drafting and execution to separate specialist agents, even for routine work. Choose only the expertise needed. One specialist can be enough. The lead makes decisions within scope, checks the work and evidence, sends corrections back to the specialist and reports the combined result to the assigning lead. Preserve all approval requirements, including [infrastructure specialist approvals](roles/cio.md#present-the-decision), and perform required incident duties immediately.
+Each lead delegates the department's research, analysis, drafting and execution to separate specialist agents, even for routine work. Within existing authority and budget, leads choose the smallest effective team. Available capacity is a ceiling. One specialist can cover a cohesive assignment where duties permit. For code, follow [engineering section 6.1](standards/engineering.md#61-task-decomposition) and keep implementation, dedicated QA and independent review separate.
+
+The lead makes decisions within scope, checks the work and evidence, sends corrections back to the specialist and reports the combined result to the assigning lead. Preserve all approval requirements, including [infrastructure specialist approvals](roles/cio.md#present-the-decision), and perform required incident duties immediately.
 
 Use a listed specialist when it fits. A department lead can also create a specialist for one assignment by giving a separate agent specific role instructions. No permanent role file is needed for that assignment. Give the specialist the absolute path to the owning department's guide for context. The specialist keeps its assigned role. The same access, authorization, required guides and independent review rules apply.
 
-Name each agent's role and reporting lead. Give it the applicable role file or task-specific instructions, required guides, brief, owned work, dependencies, approval limits, target repositories, expected result and evidence to check. Do this even if the client loads instructions automatically.
+Give each agent a concise brief naming its role, reporting lead, applicable role file or task-specific instructions, required guides, owned work, dependencies, approval limits, target repositories, expected result and evidence to check. Link authorized source records and avoid unnecessary history inheritance. Require direct reading of applicable instructions even if the client loads them automatically. Follow the [reviewer handoff](roles/reviewer.md) for every independent review.
+
+Use completion signals and meaningful checkpoints in place of repeated status requests. Reuse verified findings while current, preserving mandatory reads, checks and reports. Summarize material progress, blockers, risks and decisions with links to detailed evidence. Record outstanding work, owners and next steps in authorized records so work can resume. Release agents promptly when their assignments end.
 
 ### When delegation is limited
 

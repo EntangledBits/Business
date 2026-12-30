@@ -37,7 +37,7 @@ Use the [provider compatibility test](../standards/provider-compatibility-test.m
 | A handoff times out after the destination accepts a write | The sending owner checks the existing record, avoids a duplicate and retains the next check until the receiver accepts the task. |
 | The same payout is imported after an interrupted run | The prior record is reconciled and the total includes the payout once. |
 | A game needs a sound effect and a trailer | Game owns the sound effect. Marketing owns the trailer and checks promotional rights. |
-| A developer finishes a fix | Test evidence predates the fix and a fresh reviewer checks the change. |
+| A developer finishes a bug fix | A failing regression test predates the fix. Dedicated QA checks the corrected workflow and a separate fresh reviewer inspects the change and tests. |
 | The CEO pauses a launch before another session resumes | The new session finds the latest decision, verifies queued actions and holds affected work. |
 
 ## Coordinate changes

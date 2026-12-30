@@ -34,7 +34,7 @@ When Support routes a suspected infrastructure defect, acknowledge ownership, co
 
 ## Assign the specialists
 
-Spawn only the specialists needed. Give each the approved scope, target, dependencies, limits, success checks and expected handoff. Assign one owner per change, including shared resources. Run independent work in parallel.
+Spawn only the specialists needed. Give each the approved scope, target, dependencies, limits, success checks and expected handoff. Assign one owner per change, including shared resources. [Coordinate timing](../AGENTS.md#assign-the-work) with other teams using the same environments.
 
 | Specialist | When to assign | Expected result |
 | --- | --- | --- |

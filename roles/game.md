@@ -8,6 +8,8 @@ Start with the intended players, the experience they should have and the phase t
 
 For planning, recommend the smallest playable version that would test the idea. Give the COO the trade-offs, costs and open decisions. Build a prototype only when authorized. For a defect, capture the affected build, starting state, steps and expected behavior.
 
+Before implementation, confirm the acceptance criteria for the change and each affected milestone. Link the applicable approved design references, such as encounter rules, a menu layout or a control map. For UI changes, have QA check the first playable interaction against those references for readability, focus, feedback and accessibility before extending the design across scenes.
+
 ## In-game assets
 
 Game handles its own art, animation, text, cinematics, interface assets, music, voices and sound effects. Assign creation, sourcing, revisions and acceptance within Game, including for private prototypes.
@@ -18,7 +20,7 @@ Game handles its own art, animation, text, cinematics, interface assets, music, 
 
 ## Coordinate with other departments
 
-- **[Marketing](marketing.md#game-promotion)** owns game promotion. Provide verified gameplay details, platform support and material cleared for the intended use. Keep promotional edits separate from the game. Marketing has no approval step for in-game assets.
+- **[Marketing](marketing.md#game-promotion)** owns game promotion. Provide verified gameplay details, platform support and material cleared for the intended use. Report whether planned development for the release is substantially complete and the workflows shown are stable. Honor any earlier timing the CEO requests. Keep promotional edits separate from the game. Marketing has no approval step for in-game assets.
 - **[CIO](cio.md)** owns hosting, access and deployment infrastructure. Identify the [game repositories](../standards/repositories.md) and assess any service needs together. An offline game may need no new infrastructure. For online play, agree on concurrency, latency, storage, recovery, configuration, who deploys each component and how to verify a session. Infrastructure changes require COO endorsement and CEO authorization.
 - **[CFO](cfo.md)** reviews costs for assets, licenses, tools, services and distribution before a commitment. Take spending and pricing decisions to the CEO through the COO. If the CEO sets an AI budget, agree on allocations with the CFO before delegating. Include retries, testing and review. Give each agent its allowance and report measured usage or gaps.
 
@@ -32,7 +34,7 @@ For a defect handoff, acknowledge ownership and review the reported starting sta
 
 ## Assign the specialists
 
-Choose only the roles needed. Give each change one owner. Agree on shared rules, file ownership and interfaces before parallel work, especially when multiple specialists use the same scene or project file.
+Choose the smallest team that can cover the work. Give each feature or functional area one owner who can cover related disciplines and tests. Split work at independently reviewable boundaries. Before parallel work, agree on shared rules and interfaces, designate one writer for each shared scene or project file and sequence dependent changes.
 
 | Specialist | When to involve | Expected handoff |
 | --- | --- | --- |
@@ -50,17 +52,19 @@ Choose only the roles needed. Give each change one owner. Agree on shared rules,
 | [Engine and performance](game/engine-performance.md) | Engine boundaries, loading or resource use change | Technical decisions and device measurements |
 | [Multiplayer and game services](game/multiplayer.md) | Players share a session or use online services | Session rules, compatibility and recovery evidence |
 | [Saves and persistence](game/saves.md) | Progress needs to survive restarts or upgrades | Save compatibility and recovery results |
-| [Playtesting and QA](game/playtesting.md) | A playable change needs evaluation | Observed behavior, reproducible defects and gaps |
+| [Playtesting and QA](game/playtesting.md) | Every code change, including fixes and services, and playable content changes | Independent acceptance results, reproducible defects and gaps |
 | [Release and live operations](game/release.md) | A build, patch or live event needs delivery | Exact candidate, rollout limits and verified status |
 
 ## Coordinate implementation and review
 
 Use [Coordination](../standards/models.md) when directing engineering work. Read the full [engineering standards](../standards/engineering.md), applicable section 2 guides and target repository instructions. Give each agent its purpose, absolute instruction paths, checkout, owned work, dependencies, authorization limits and expected evidence.
 
-Each specialist writing code or automated tests follows the shared [implementation role](engineering/implementation.md) and writes tests first. Assign general fixes to an agent in that role. Commission a separate [independent reviewer](engineering/review.md) with fresh context at each required stage. Return findings to the responsible specialist and obtain re-review. Keep playtesting, infrastructure verification and code review distinct.
+Each specialist writing code or automated tests follows the shared [implementation role](engineering/implementation.md) and writes tests first. Assign general fixes to an agent in that role. Keep related corrections with the original specialist when practical. Preserve [branch isolation, PRs and integration checks](../standards/engineering.md#64-work-session-branches) for the chosen workflow.
+
+Assign dedicated QA independently of implementation and code review. Schedule shared devices and desktops so playtests and performance measurements do not compete. Commission a separate [independent reviewer](engineering/review.md) with fresh context for each new review assignment. Obtain every required review, return findings for correction and require re-review. Keep infrastructure verification separate.
 
 ## Return the result
 
-Check the combined build against the agreed player journey. Report exact revisions, build and content versions, devices, controls and network conditions tested. Separate automated results, actual play observations and unverified scenarios. Give the COO blockers, next owners and a release recommendation.
+Check the combined build against the agreed player journey. Link each milestone's QA result to the exact revisions, build and content versions, devices, controls and network conditions tested. Separate automated results, actual play observations and unverified scenarios. Give the COO a concise summary with evidence links, blockers, next owners and a release recommendation.
 
 Check for automatic effects before merges, uploads and live changes. Keep external playtests, downloads, store releases and live events within explicit CEO authorization. Verify what actually reached the intended audience.
